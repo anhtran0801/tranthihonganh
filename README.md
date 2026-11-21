@@ -2,9 +2,6 @@
 
 Hồ sơ năng lực (Portfolio) cá nhân chuyên ngành Digital Marketing & Brand Communications.
 
-## 🔗 Liên kết
-- **GitHub Repository**: [https://github.com/anhtran0801/Portfolio](https://github.com/anhtran0801/Portfolio)
-
 ## 📁 Cấu trúc thư mục
 - `portfolio-website/`: Mã nguồn website portfolio (HTML, Tailwind CSS, JavaScript)
   - `index.html`: Trang chủ chính giới thiệu mục tiêu, học vấn, kinh nghiệm, kỹ năng, hoạt động, chứng chỉ, dự án và liên hệ
