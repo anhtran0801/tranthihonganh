@@ -10,3 +10,7 @@ $RECYCLE.BIN/
 .idea/
 *.swp
 *.swo
+
+# Large local course reference PDFs (not used by website)
+SP25_DOM1071_DM1902_NHÓM 02 .docx (1).pdf
+SU25_DOM1082_DM1902_NHÓM 1.docx (5).pdf
