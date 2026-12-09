@@ -9,6 +9,26 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo%20portfolio.png">
     <link rel="apple-touch-icon" href="assets/images/logo%20portfolio.png">
+
+    <!-- Clean URLs (remove .html on web, keep working locally) -->
+    <script>
+        if (location.protocol !== 'file:') {
+            if (location.pathname.endsWith('/index.html')) {
+                history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+            } else if (location.pathname.endsWith('.html')) {
+                history.replaceState(null, '', location.pathname.slice(0, -5) + location.search + location.hash);
+            }
+        } else {
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+                    var href = a.getAttribute('href');
+                    if (href === '/') a.setAttribute('href', 'index.html');
+                    else if (href.startsWith('/#')) a.setAttribute('href', 'index.html' + href.slice(1));
+                    else if (!href.includes('.')) a.setAttribute('href', href.slice(1) + '.html');
+                });
+            });
+        }
+    </script>
     <meta name="description" content="Case study chi tiết dự án Website Luna Stationary - Thiết kế giao diện, tối ưu SEO và phân tích dữ liệu Google Analytics.">
 
     <!-- Google Fonts -->
@@ -725,7 +745,7 @@
 
                 <!-- CTA -->
                 <div class="text-center mt-16 reveal-up">
-                    <a href="index.html#kinh-nghiem"
+                    <a href="/#kinh-nghiem"
                         class="inline-flex items-center gap-3 px-10 py-4 rounded-full text-white font-bold tracking-wide shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group"
                         style="background: linear-gradient(135deg, #6366F1, #818CF8); box-shadow: 0 8px 32px rgba(99,102,241,0.4);">
                         <span class="relative z-10">Quay lại Portfolio</span>

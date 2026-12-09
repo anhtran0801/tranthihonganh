@@ -10,6 +10,26 @@
     <link rel="icon" type="image/png" href="assets/images/logo%20portfolio.png">
     <link rel="apple-touch-icon" href="assets/images/logo%20portfolio.png">
 
+    <!-- Clean URLs (remove .html on web, keep working locally) -->
+    <script>
+        if (location.protocol !== 'file:') {
+            if (location.pathname.endsWith('/index.html')) {
+                history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+            } else if (location.pathname.endsWith('.html')) {
+                history.replaceState(null, '', location.pathname.slice(0, -5) + location.search + location.hash);
+            }
+        } else {
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+                    var href = a.getAttribute('href');
+                    if (href === '/') a.setAttribute('href', 'index.html');
+                    else if (href.startsWith('/#')) a.setAttribute('href', 'index.html' + href.slice(1));
+                    else if (!href.includes('.')) a.setAttribute('href', href.slice(1) + '.html');
+                });
+            });
+        }
+    </script>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -392,7 +412,7 @@
 
                     <!-- Item 1: LUNA STATIONARY -->
                     <article class="reveal-up group">
-                        <a href="luna-stationary.html" class="flex flex-col sm:flex-row h-full rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1 transition-all duration-300" style="text-decoration: none; color: inherit;">
+                        <a href="/luna-stationary" class="flex flex-col sm:flex-row h-full rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1 transition-all duration-300" style="text-decoration: none; color: inherit;">
                             <div class="sm:w-44 md:w-48 h-44 sm:h-auto shrink-0 bg-white flex items-center justify-center p-5 relative border-b sm:border-b-0 sm:border-r border-sand-200 overflow-hidden">
                                 <img src="assets/images/luna -9.png" alt="LUNA Stationary" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out">
                                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white bg-primary shadow-sm">
@@ -419,7 +439,7 @@
 
                     <!-- Item 2: HERVA FASHION -->
                     <article class="reveal-up group" style="transition-delay: 100ms;">
-                        <a href="herva-fashion.html" class="flex flex-col sm:flex-row h-full rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1 transition-all duration-300" style="text-decoration: none; color: inherit;">
+                        <a href="/herva-fashion" class="flex flex-col sm:flex-row h-full rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1 transition-all duration-300" style="text-decoration: none; color: inherit;">
                             <div class="sm:w-44 md:w-48 h-44 sm:h-auto shrink-0 bg-white flex items-center justify-center p-5 relative border-b sm:border-b-0 sm:border-r border-sand-200 overflow-hidden">
                                 <img src="assets/images/herva-6.png" alt="HERVA Fashion" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out">
                                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white bg-primary shadow-sm">
@@ -992,7 +1012,7 @@
 
                     <!-- Project 1: Website Luna Stationary -->
                     <article class="h-full reveal-up delay-100">
-                        <a href="luna-stationary.html"
+                        <a href="/luna-stationary"
                             class="flex flex-col h-full bg-sand rounded-3xl overflow-hidden border border-sand-200 shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1.5 transition-all duration-500 group" style="text-decoration: none; color: inherit;">
                             <div class="relative aspect-[16/9] overflow-hidden bg-white border-b border-sand-200">
                                 <img src="assets/images/luna-logo.png"
@@ -1038,7 +1058,7 @@
 
                     <!-- Project 3: HERVA FASHION Branding -->
                     <article class="h-full reveal-up delay-100">
-                        <a href="herva-fashion.html"
+                        <a href="/herva-fashion"
                             class="flex flex-col h-full bg-sand rounded-3xl overflow-hidden border border-sand-200 shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1.5 transition-all duration-500 group" style="text-decoration: none; color: inherit;">
                             <div class="relative aspect-[16/9] overflow-hidden bg-background border-b border-sand-200">
                                 <img src="assets/images/herva-fashion-1.png"
