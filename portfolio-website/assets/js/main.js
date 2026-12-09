@@ -7,6 +7,12 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             menu.classList.toggle('hidden');
         });
+
+        menu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
     }
 
     // Navbar Scroll Effect
@@ -33,6 +39,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     };
+
+    // Ensure hero content is visible immediately on mobile & desktop
+    document.querySelectorAll('#hero .reveal-up, #hero .reveal-left, #hero .reveal-right').forEach((el) => {
+        el.classList.add('active');
+    });
 
     // Initial check in case elements are already visible on load
     revealOnScroll();

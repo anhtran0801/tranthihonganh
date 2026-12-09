@@ -5,6 +5,10 @@ html {
     scroll-behavior: smooth;
 }
 
+body {
+    overflow-x: clip;
+}
+
 /* Animations */
 @keyframes blob {
     0% { transform: scale(1) rotate(-6deg); }
