@@ -24,27 +24,29 @@
                 extend: {
                     colors: {
                         primary: {
-                            DEFAULT: '#FF6B35',
-                            50: '#FFF4EF', 100: '#FFE6DB', 200: '#FFC9B3', 300: '#FFA47F', 400: '#FF8555',
-                            500: '#FF6B35', 600: '#EB5520', 700: '#C44116', 800: '#9C3415', 900: '#7A2C14'
+                            DEFAULT: '#1D3CE8',
+                            50: '#EEF2FF', 100: '#E0E7FF', 200: '#C2D1FF', 300: '#93B0FF', 400: '#5C82FF',
+                            500: '#1D3CE8', 600: '#1933CC', 700: '#1629A8', 800: '#172585', 900: '#1B1F8A'
                         },
                         accent: {
-                            DEFAULT: '#FBBF24',
-                            50: '#FFFBEB', 100: '#FEF3C7', 200: '#FDE68A', 300: '#FCD34D', 400: '#FBBF24',
-                            500: '#F59E0B', 600: '#D97706', 700: '#B45309', 800: '#92400E', 900: '#78350F'
+                            DEFAULT: '#3B82F6',
+                            50: '#EFF6FF', 100: '#DBEAFE', 200: '#BFDBFE', 300: '#93C5FD', 400: '#60A5FA',
+                            500: '#3B82F6', 600: '#2563EB', 700: '#1D4ED8', 800: '#1E40AF', 900: '#1E3A8A'
                         },
                         sand: {
-                            DEFAULT: '#F5EFE6',
-                            50: '#FBF8F3', 100: '#F5EFE6', 200: '#EBE1D3', 300: '#DDCFBC'
+                            DEFAULT: '#F2F5FF',
+                            50: '#F8FAFF', 100: '#F2F5FF', 200: '#DCE4FF', 300: '#C3D0FF'
                         },
-                        /* Warm neutrals replace Tailwind's cool grays */
+                        surface: '#F2F5FF',
+                        highlight: '#3B82F6',
+                        /* Cool navy neutrals replace Tailwind's warm grays */
                         gray: {
-                            50: '#FAF7F2', 100: '#F5EFE6', 200: '#E8E0D5', 300: '#D6CCBF', 400: '#A89C90',
-                            500: '#7D726A', 600: '#5E5651', 700: '#45403C', 800: '#332F2D', 900: '#262322'
+                            50: '#F8FAFF', 100: '#F2F5FF', 200: '#DCE4FF', 300: '#C3CCE8', 400: '#8F9AC2',
+                            500: '#646F96', 600: '#4B5578', 700: '#333C5E', 800: '#1E274B', 900: '#0F163A'
                         },
-                        background: '#FFFDF9',
-                        textMain: '#262322',
-                        textLight: '#5E5651'
+                        background: '#FFFFFF',
+                        textMain: '#0F163A',
+                        textLight: '#4B5578'
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
@@ -173,11 +175,11 @@
                     </div>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#projects" class="px-8 py-4 rounded-full bg-primary text-white font-bold tracking-wide shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+                        <a href="#du-an" class="px-8 py-4 rounded-full btn-cta-gradient text-white font-bold tracking-wide shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
                             <span class="relative z-10">Xem Dự Án</span>
                             <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-shimmer"></div>
                         </a>
-                        <a href="#contact" class="px-8 py-4 rounded-full bg-sand text-primary font-bold tracking-wide shadow-md hover:shadow-lg border border-gray-100 hover:-translate-y-1 transition-all duration-300">
+                        <a href="#lien-he" class="px-8 py-4 rounded-full bg-sand text-primary font-bold tracking-wide shadow-md hover:shadow-lg border border-sand-200 hover:-translate-y-1 transition-all duration-300">
                             Liên hệ ngay
                         </a>
                     </div>
@@ -244,275 +246,254 @@
         </section>
 
         <!-- Học vấn -->
-        <section id="hoc-van" class="py-24 bg-background relative overflow-hidden">
+        <section id="hoc-van" class="py-16 sm:py-20 bg-background relative overflow-hidden">
             <!-- Decorative Elements -->
-            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-b from-accent-100/70 to-transparent rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-t from-primary/5 to-transparent rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-[360px] h-[360px] bg-gradient-to-b from-accent-100/70 to-transparent rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-[360px] h-[360px] bg-gradient-to-t from-primary/5 to-transparent rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="text-center mb-16 reveal-up">
-                    <h2 class="font-heading text-4xl sm:text-5xl font-black text-gray-900 uppercase">Học vấn</h2>
-                    <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-6 rounded-full"></div>
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-10 reveal-up">
+                    <h2 class="font-heading text-3xl sm:text-4xl font-black text-gray-900 uppercase">Học vấn</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full"></div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Item 1: FPT Polyschool -->
-                    <div class="relative bg-sand rounded-[32px] p-8 sm:p-10 shadow-xl shadow-gray-200/50 border border-sand-200 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-2 group overflow-hidden flex flex-col h-full reveal-left">
+                    <div class="relative bg-sand rounded-2xl p-6 sm:p-7 shadow-lg shadow-gray-200/50 border border-sand-200 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1 group overflow-hidden flex flex-col h-full reveal-left">
                         <!-- Watermark Icon -->
-                        <div class="absolute -bottom-10 -right-10 text-[150px] text-background opacity-70 group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-700 pointer-events-none">
+                        <div class="absolute -bottom-6 -right-6 text-[100px] text-background opacity-70 group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-700 pointer-events-none">
                             <i class="fas fa-graduation-cap"></i>
                         </div>
                         
                         <!-- Header -->
-                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-8 relative z-10">
-                            <div class="flex items-center gap-5">
-                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-500 to-primary flex items-center justify-center shadow-lg shadow-primary-500/30 group-hover:scale-110 transition-transform duration-500 shrink-0">
-                                    <i class="fas fa-university text-white text-2xl"></i>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5 pb-4 border-b border-sand-200/80 relative z-10">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-primary-500 to-primary flex items-center justify-center shadow-lg shadow-primary-500/30 group-hover:scale-110 transition-transform duration-500 shrink-0">
+                                    <i class="fas fa-university text-white text-lg"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight mb-2 group-hover:text-primary transition-colors">FPT Polyschool<br/><span class="text-xl text-gray-600 font-medium">Đà Nẵng</span></h3>
+                                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 leading-snug group-hover:text-primary transition-colors">FPT Polyschool<br/><span class="text-sm text-gray-600 font-medium">Đà Nẵng</span></h3>
                                 </div>
                             </div>
-                            <div class="inline-flex items-center justify-center px-4 py-2 bg-background text-primary text-sm font-bold rounded-full shrink-0 border border-primary-100 shadow-sm">
-                                <i class="far fa-calendar-alt mr-2"></i> 2023 - 2025
+                            <div class="inline-flex items-center justify-center px-3 py-1 bg-background text-primary text-xs font-bold rounded-full shrink-0 border border-primary-100 shadow-sm w-max">
+                                <i class="far fa-calendar-alt mr-1.5"></i> 2023 - 2025
                             </div>
                         </div>
 
                         <!-- Content List -->
-                        <ul class="space-y-5 mt-auto relative z-10">
+                        <ul class="space-y-3.5 relative z-10">
                             <li class="flex items-start">
-                                <div class="mt-1 mr-4 flex-shrink-0 w-8 h-8 rounded-full bg-background flex items-center justify-center border border-primary-100 group-hover:bg-primary group-hover:border-primary transition-colors duration-300">
-                                    <i class="fas fa-bullseye text-primary group-hover:text-white transition-colors duration-300 text-sm"></i>
+                                <div class="mt-0.5 mr-3 flex-shrink-0 w-7 h-7 rounded-full bg-background flex items-center justify-center border border-primary-100 group-hover:bg-primary group-hover:border-primary transition-colors duration-300">
+                                    <i class="fas fa-bullseye text-primary group-hover:text-white transition-colors duration-300 text-xs"></i>
                                 </div>
                                 <div>
-                                    <span class="block text-sm text-gray-500 font-medium mb-1">Chuyên ngành</span>
-                                    <strong class="text-gray-900 text-lg">Digital Marketing</strong>
+                                    <span class="block text-xs text-gray-500 font-medium mb-0.5">Chuyên ngành</span>
+                                    <strong class="text-gray-900 text-base">Digital Marketing</strong>
                                 </div>
                             </li>
                             <li class="flex items-start">
-                                <div class="mt-1 mr-4 flex-shrink-0 w-8 h-8 rounded-full bg-background flex items-center justify-center border border-accent-100 group-hover:bg-accent-400 group-hover:border-accent-400 transition-colors duration-300">
-                                    <i class="fas fa-star text-accent-500 group-hover:text-white transition-colors duration-300 text-sm"></i>
+                                <div class="mt-0.5 mr-3 flex-shrink-0 w-7 h-7 rounded-full bg-background flex items-center justify-center border border-accent-100 group-hover:bg-accent-400 group-hover:border-accent-400 transition-colors duration-300">
+                                    <i class="fas fa-star text-accent-500 group-hover:text-white transition-colors duration-300 text-xs"></i>
                                 </div>
                                 <div>
-                                    <span class="block text-sm text-gray-500 font-medium mb-1">Thành tích nổi bật</span>
-                                    <span class="text-gray-700 font-medium">Top 100 kỳ Fall 2023, Spring 2024, Summer 2024, Fall 2024, Spring 2025</span>
+                                    <span class="block text-xs text-gray-500 font-medium mb-0.5">Thành tích nổi bật</span>
+                                    <span class="text-gray-700 text-sm leading-snug font-medium block">Top 100 kỳ Fall 2023, Spring 2024, Summer 2024, Fall 2024, Spring 2025</span>
                                 </div>
                             </li>
                             <li class="flex items-start">
-                                <div class="mt-1 mr-4 flex-shrink-0 w-8 h-8 rounded-full bg-background flex items-center justify-center border border-primary-100 group-hover:bg-primary-500 group-hover:border-primary-500 transition-colors duration-300">
-                                    <i class="fas fa-award text-primary-500 group-hover:text-white transition-colors duration-300 text-sm"></i>
+                                <div class="mt-0.5 mr-3 flex-shrink-0 w-7 h-7 rounded-full bg-background flex items-center justify-center border border-primary-100 group-hover:bg-primary-500 group-hover:border-primary-500 transition-colors duration-300">
+                                    <i class="fas fa-award text-primary-500 group-hover:text-white transition-colors duration-300 text-xs"></i>
                                 </div>
                                 <div>
-                                    <span class="block text-sm text-gray-500 font-medium mb-1">Giải thưởng</span>
-                                    <span class="text-gray-700 font-medium">Top 3 sinh viên xuất sắc nhất chuyên ngành Digital Marketing</span>
+                                    <span class="block text-xs text-gray-500 font-medium mb-0.5">Giải thưởng</span>
+                                    <span class="text-gray-700 text-sm leading-snug font-medium block">Top 3 sinh viên xuất sắc nhất chuyên ngành Digital Marketing</span>
                                 </div>
                             </li>
                             <li class="flex items-start">
-                                <div class="mt-1 mr-4 flex-shrink-0 w-8 h-8 rounded-full bg-background flex items-center justify-center border border-accent-100 group-hover:bg-accent-500 group-hover:border-accent-500 transition-colors duration-300">
-                                    <i class="fas fa-chart-line text-accent-600 group-hover:text-white transition-colors duration-300 text-sm"></i>
+                                <div class="mt-0.5 mr-3 flex-shrink-0 w-7 h-7 rounded-full bg-background flex items-center justify-center border border-accent-100 group-hover:bg-accent-500 group-hover:border-accent-500 transition-colors duration-300">
+                                    <i class="fas fa-chart-line text-accent-600 group-hover:text-white transition-colors duration-300 text-xs"></i>
                                 </div>
                                 <div>
-                                    <span class="block text-sm text-gray-500 font-medium mb-1">Điểm trung bình (GPA)</span>
-                                    <strong class="text-xl text-primary">3.87 <span class="text-sm text-gray-400">/ 4.0</span></strong>
+                                    <span class="block text-xs text-gray-500 font-medium mb-0.5">Điểm trung bình (GPA)</span>
+                                    <strong class="text-lg text-accent font-extrabold">3.87 <span class="text-xs text-gray-400 font-medium">/ 4.0</span></strong>
                                 </div>
                             </li>
                         </ul>
                     </div>
 
                     <!-- Item 2: BTEC FPT -->
-                    <div class="relative bg-sand rounded-[32px] p-8 sm:p-10 shadow-xl shadow-gray-200/50 border border-sand-200 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-2 group overflow-hidden flex flex-col h-full reveal-right">
+                    <div class="relative bg-sand rounded-2xl p-6 sm:p-7 shadow-lg shadow-gray-200/50 border border-sand-200 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1 group overflow-hidden flex flex-col h-full reveal-right">
                         <!-- Watermark Icon -->
-                        <div class="absolute -bottom-10 -right-10 text-[150px] text-background opacity-70 group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-700 pointer-events-none">
+                        <div class="absolute -bottom-6 -right-6 text-[100px] text-background opacity-70 group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-700 pointer-events-none">
                             <i class="fas fa-globe-americas"></i>
                         </div>
                         
                         <!-- Header -->
-                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-8 relative z-10">
-                            <div class="flex items-center gap-5">
-                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent-400 to-accent-600 flex items-center justify-center shadow-lg shadow-accent-500/30 group-hover:scale-110 transition-transform duration-500 shrink-0">
-                                    <i class="fas fa-university text-white text-2xl"></i>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5 pb-4 border-b border-sand-200/80 relative z-10">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-accent-400 to-accent-600 flex items-center justify-center shadow-lg shadow-accent-500/30 group-hover:scale-110 transition-transform duration-500 shrink-0">
+                                    <i class="fas fa-university text-white text-lg"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight mb-2 group-hover:text-accent-600 transition-colors">BTEC FPT<br/><span class="text-xl text-gray-600 font-medium">Đà Nẵng</span></h3>
+                                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 leading-snug group-hover:text-accent-600 transition-colors">BTEC FPT<br/><span class="text-sm text-gray-600 font-medium">Đà Nẵng</span></h3>
                                 </div>
                             </div>
-                            <div class="inline-flex items-center justify-center px-4 py-2 bg-background text-accent-700 text-sm font-bold rounded-full shrink-0 border border-accent-100 shadow-sm">
-                                <i class="far fa-calendar-alt mr-2"></i> 2025 - Nay
+                            <div class="inline-flex items-center justify-center px-3 py-1 bg-background text-accent-700 text-xs font-bold rounded-full shrink-0 border border-accent-100 shadow-sm w-max">
+                                <i class="far fa-calendar-alt mr-1.5"></i> 2025 - Nay
                             </div>
                         </div>
 
                         <!-- Content List -->
-                        <ul class="space-y-5 mt-auto relative z-10">
+                        <ul class="space-y-3.5 relative z-10">
                             <li class="flex items-start">
-                                <div class="mt-1 mr-4 flex-shrink-0 w-8 h-8 rounded-full bg-background flex items-center justify-center border border-accent-100 group-hover:bg-accent-600 group-hover:border-accent-600 transition-colors duration-300">
-                                    <i class="fas fa-bullseye text-accent-600 group-hover:text-white transition-colors duration-300 text-sm"></i>
+                                <div class="mt-0.5 mr-3 flex-shrink-0 w-7 h-7 rounded-full bg-background flex items-center justify-center border border-accent-100 group-hover:bg-accent-600 group-hover:border-accent-600 transition-colors duration-300">
+                                    <i class="fas fa-bullseye text-accent-600 group-hover:text-white transition-colors duration-300 text-xs"></i>
                                 </div>
                                 <div>
-                                    <span class="block text-sm text-gray-500 font-medium mb-1">Chuyên ngành</span>
-                                    <strong class="text-gray-900 text-lg">Marketing <span class="text-sm text-gray-500 font-normal">(Cao đẳng Anh Quốc)</span></strong>
-                                </div>
-                            </li>
-                            <li class="flex items-start mt-6">
-                                <div class="p-6 bg-gradient-to-r from-accent-50 to-background rounded-2xl border border-accent-100/50 w-full">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></div>
-                                        <span class="font-bold text-accent-900">Đang theo học</span>
-                                    </div>
+                                    <span class="block text-xs text-gray-500 font-medium mb-0.5">Chuyên ngành</span>
+                                    <strong class="text-gray-900 text-base">Marketing <span class="text-xs text-gray-500 font-normal">(Cao đẳng Anh Quốc)</span></strong>
                                 </div>
                             </li>
                         </ul>
+                        <div class="mt-auto pt-5 relative z-10">
+                            <div class="px-4 py-3 bg-gradient-to-r from-accent-50 to-background rounded-xl border border-accent-100/50 text-sm w-full">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></div>
+                                    <span class="font-bold text-accent-900">Đang theo học</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Kinh nghiệm -->
-        <section id="kinh-nghiem" class="py-24 bg-sand relative overflow-hidden">
+        <section id="kinh-nghiem" class="py-20 bg-sand relative overflow-hidden">
             <!-- Background decorations -->
-            <div class="absolute top-0 left-0 w-96 h-96 rounded-full opacity-[0.12]" style="background: radial-gradient(circle, #FF6B35, transparent 70%);"></div>
-            <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full opacity-[0.12]" style="background: radial-gradient(circle, #FBBF24, transparent 70%);"></div>
+            <div class="absolute top-0 left-0 w-96 h-96 rounded-full opacity-[0.12]" style="background: radial-gradient(circle, #1D3CE8, transparent 70%);"></div>
+            <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full opacity-[0.12]" style="background: radial-gradient(circle, #3B82F6, transparent 70%);"></div>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-                <div class="reveal-up text-center mb-14">
+                <div class="reveal-up text-center mb-12">
                     <span class="inline-block px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.25em] text-primary bg-primary/5 border border-primary/10 mb-5">Portfolio</span>
                     <h2 class="font-heading text-4xl sm:text-5xl text-primary font-black uppercase mb-4">
                         Kinh nghiệm
                     </h2>
-                    <p class="text-textLight max-w-xl mx-auto">Các sự kiện và dự án tôi đã tham gia, từ tổ chức sự kiện, xây dựng thương hiệu đến nghiên cứu khởi nghiệp.</p>
+                    <p class="text-textLight max-w-xl mx-auto">Các dự án nổi bật tôi đã tham gia, từ thiết kế website, xây dựng thương hiệu đến nghiên cứu khởi nghiệp.</p>
                 </div>
 
-                <!-- Bento Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 2x2 Horizontal Split-Card Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-                    <!-- Item 1: Nắng Trao Tay (Featured - spans 2 columns) -->
-                    <article class="reveal-up md:col-span-2 group">
-                        <div class="h-full grid grid-cols-1 sm:grid-cols-2 rounded-3xl overflow-hidden border border-accent-200 bg-gradient-to-br from-background via-primary-50 to-accent-100 shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1.5 transition-all duration-500">
-                            <div class="relative overflow-hidden h-56 sm:h-full">
-                                <img src="assets/images/nang-trao-tay-2.jpg" alt="Nắng Trao Tay" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
-                                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/25 via-transparent to-transparent"></div>
-                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-textMain shadow-lg bg-accent">
-                                    <i class="fas fa-star mr-1"></i>Nổi bật
-                                </span>
-                            </div>
-                            <div class="p-6 lg:p-8 flex flex-col justify-center">
-                                <div class="flex items-center gap-2 mb-3">
-                                    <div class="w-8 h-1 rounded-full bg-gradient-to-r from-primary to-accent"></div>
-                                    <span class="text-primary-600 font-bold uppercase tracking-[0.2em] text-[10px]">CLB F-Volunteer</span>
-                                </div>
-                                <h3 class="font-heading text-2xl lg:text-3xl font-black leading-tight mb-2 text-textMain">Sự kiện "Nắng Trao Tay"</h3>
-                                <p class="text-gray-500 font-medium text-xs mb-4"><i class="fas fa-calendar-alt mr-1.5"></i>04/2023 - 04/2025</p>
-                                <div class="inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold mb-5 bg-accent/25 text-textMain border border-accent/60">
-                                    <i class="fas fa-crown text-primary"></i>Leader Ban Sự Kiện
-                                </div>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-lightbulb text-primary"></i>Lên ý tưởng sáng tạo</span>
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-clipboard-list text-primary"></i>Lên kế hoạch chi tiết</span>
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-clock text-primary"></i>Lập timeline sự kiện</span>
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-wallet text-primary"></i>Quản lý ngân sách</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Item 2: LUNA STATIONARY -->
-                    <article class="reveal-up group" style="transition-delay: 100ms;">
-                        <div class="h-full flex flex-col rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1.5 transition-all duration-500">
-                            <div class="relative h-44 overflow-hidden bg-sand">
-                                <img src="assets/images/luna -9.png" alt="LUNA Stationary" class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-700 ease-out">
-                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white shadow-lg bg-primary">
+                    <!-- Item 1: LUNA STATIONARY -->
+                    <article class="reveal-up group">
+                        <a href="luna-stationary.html" class="flex flex-col sm:flex-row h-full rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1 transition-all duration-300" style="text-decoration: none; color: inherit;">
+                            <div class="sm:w-44 md:w-48 h-44 sm:h-auto shrink-0 bg-white flex items-center justify-center p-5 relative border-b sm:border-b-0 sm:border-r border-sand-200 overflow-hidden">
+                                <img src="assets/images/luna -9.png" alt="LUNA Stationary" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out">
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white bg-primary shadow-sm">
                                     <i class="fas fa-globe mr-1"></i>Website
                                 </span>
                             </div>
-                            <div class="p-6 flex flex-col flex-1">
+                            <div class="p-5 sm:p-6 flex flex-col flex-1 min-w-0">
                                 <div class="flex items-center justify-between gap-2 mb-2">
-                                    <span class="text-primary-600 font-bold uppercase tracking-[0.2em] text-[10px]">Văn phòng phẩm</span>
-                                    <span class="text-gray-500 font-medium text-[11px] whitespace-nowrap"><i class="fas fa-calendar-alt mr-1"></i>03/2025 - 04/2025</span>
+                                    <span class="text-primary-600 font-bold uppercase tracking-[0.18em] text-[10px]">Văn phòng phẩm</span>
+                                    <span class="text-gray-500 font-semibold text-[11px] whitespace-nowrap"><i class="fas fa-calendar-alt mr-1"></i>03/2025 - 04/2025</span>
                                 </div>
-                                <h3 class="font-heading text-xl font-black leading-snug mb-4 text-textMain">LUNA <span class="font-script font-normal text-3xl text-primary">Stationary</span></h3>
-                                <div class="flex flex-wrap gap-2 mt-auto">
+                                <h3 class="font-heading text-lg sm:text-xl font-black leading-snug mb-3 text-textMain group-hover:text-primary transition-colors">LUNA Stationary</h3>
+                                <div class="flex flex-wrap gap-1.5 mb-4">
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-desktop text-primary"></i>Giao diện website</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-mobile-alt text-primary"></i>Tương thích di động</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-image text-primary"></i>Thiết kế hình ảnh</span>
                                 </div>
+                                <div class="mt-auto pt-3 border-t border-sand-200/80">
+                                    <span class="inline-flex items-center gap-2 text-xs font-bold text-primary group-hover:gap-3 transition-all">Xem case study <i class="fas fa-arrow-right"></i></span>
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     </article>
 
-                    <!-- Item 3: HERVA FASHION -->
-                    <article class="reveal-up group">
-                        <a href="herva-fashion.html" class="h-full flex flex-col rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1.5 transition-all duration-500">
-                            <div class="relative h-44 overflow-hidden bg-sand">
-                                <img src="assets/images/herva-6.png" alt="HERVA Fashion" class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-700 ease-out">
-                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white shadow-lg bg-primary">
+                    <!-- Item 2: HERVA FASHION -->
+                    <article class="reveal-up group" style="transition-delay: 100ms;">
+                        <a href="herva-fashion.html" class="flex flex-col sm:flex-row h-full rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1 transition-all duration-300" style="text-decoration: none; color: inherit;">
+                            <div class="sm:w-44 md:w-48 h-44 sm:h-auto shrink-0 bg-white flex items-center justify-center p-5 relative border-b sm:border-b-0 sm:border-r border-sand-200 overflow-hidden">
+                                <img src="assets/images/herva-6.png" alt="HERVA Fashion" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out">
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white bg-primary shadow-sm">
                                     <i class="fas fa-tshirt mr-1"></i>Thời trang
                                 </span>
                             </div>
-                            <div class="p-6 flex flex-col flex-1">
+                            <div class="p-5 sm:p-6 flex flex-col flex-1 min-w-0">
                                 <div class="flex items-center justify-between gap-2 mb-2">
-                                    <span class="text-primary-600 font-bold uppercase tracking-[0.2em] text-[10px]">Thương hiệu</span>
-                                    <span class="text-gray-500 font-medium text-[11px] whitespace-nowrap"><i class="fas fa-calendar-alt mr-1"></i>02/2025 - 06/2025</span>
+                                    <span class="text-primary-600 font-bold uppercase tracking-[0.18em] text-[10px]">Thương hiệu</span>
+                                    <span class="text-gray-500 font-semibold text-[11px] whitespace-nowrap"><i class="fas fa-calendar-alt mr-1"></i>02/2025 - 06/2025</span>
                                 </div>
-                                <h3 class="font-heading text-xl font-black leading-snug mb-4 text-textMain">Dự án "HERVA FASHION"</h3>
-                                <div class="flex flex-wrap gap-2 mb-5">
+                                <h3 class="font-heading text-lg sm:text-xl font-black leading-snug mb-3 text-textMain group-hover:text-primary transition-colors">Dự án "HERVA FASHION"</h3>
+                                <div class="flex flex-wrap gap-1.5 mb-4">
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-palette text-primary"></i>Logo &amp; hình ảnh</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-code text-primary"></i>Thiết kế website</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-pen-fancy text-primary"></i>Tạo content</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-chart-line text-primary"></i>Tối ưu website</span>
                                 </div>
-                                <span class="mt-auto inline-flex items-center gap-2 text-xs font-bold text-primary group-hover:gap-3 transition-all">Xem case study <i class="fas fa-arrow-right"></i></span>
+                                <div class="mt-auto pt-3 border-t border-sand-200/80">
+                                    <span class="inline-flex items-center gap-2 text-xs font-bold text-primary group-hover:gap-3 transition-all">Xem case study <i class="fas fa-arrow-right"></i></span>
+                                </div>
                             </div>
                         </a>
                     </article>
 
-                    <!-- Item 4: Edunauts - Edu Assistant -->
-                    <article class="reveal-up group" style="transition-delay: 100ms;">
-                        <div class="h-full flex flex-col rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1.5 transition-all duration-500">
-                            <div class="relative h-44 overflow-hidden">
-                                <img src="assets/images/edunauts-5.jpg" alt="Edunauts - Edu Assistant" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
-                                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/25 via-transparent to-transparent"></div>
-                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white shadow-lg bg-primary">
+                    <!-- Item 3: Edunauts - Edu Assistant -->
+                    <article class="reveal-up group">
+                        <div class="flex flex-col sm:flex-row h-full rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1 transition-all duration-300">
+                            <div class="sm:w-44 md:w-48 h-44 sm:h-auto shrink-0 bg-white flex items-center justify-center p-5 relative border-b sm:border-b-0 sm:border-r border-sand-200 overflow-hidden">
+                                <img src="assets/images/edunauts-5.jpg" alt="Edunauts - Edu Assistant" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out">
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white bg-primary shadow-sm">
                                     <i class="fas fa-robot mr-1"></i>AI Startup
                                 </span>
                             </div>
-                            <div class="p-6 flex flex-col flex-1">
+                            <div class="p-5 sm:p-6 flex flex-col flex-1 min-w-0">
                                 <div class="flex items-center justify-between gap-2 mb-2">
-                                    <span class="text-primary-600 font-bold uppercase tracking-[0.2em] text-[10px]">Khởi nghiệp</span>
-                                    <span class="text-gray-500 font-medium text-[11px] whitespace-nowrap"><i class="fas fa-calendar-alt mr-1"></i>07/2025 - 09/2025</span>
+                                    <span class="text-primary-600 font-bold uppercase tracking-[0.18em] text-[10px]">Khởi nghiệp</span>
+                                    <span class="text-gray-500 font-semibold text-[11px] whitespace-nowrap"><i class="fas fa-calendar-alt mr-1"></i>07/2025 - 09/2025</span>
                                 </div>
-                                <h3 class="font-heading text-xl font-black leading-snug mb-4 text-textMain">Dự án "Edunauts - Edu Assistant"</h3>
-                                <div class="flex flex-wrap gap-2 mt-auto">
+                                <h3 class="font-heading text-lg sm:text-xl font-black leading-snug mb-3 text-textMain group-hover:text-primary transition-colors">Dự án "Edunauts - Edu Assistant"</h3>
+                                <div class="flex flex-wrap gap-1.5 mb-4">
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-search text-primary"></i>Nghiên cứu thị trường</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-poll text-primary"></i>Khảo sát nhu cầu</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-pen-nib text-primary"></i>Content website</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-bullhorn text-primary"></i>Quảng cáo fanpage</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-th-large text-primary"></i>Business model canvas</span>
                                 </div>
+                                <div class="mt-auto pt-3 border-t border-sand-200/80">
+                                    <span class="text-xs font-medium text-gray-500">Dự án nghiên cứu &amp; khởi nghiệp</span>
+                                </div>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Item 5: Smart Mini Storage -->
-                    <article class="reveal-up group" style="transition-delay: 200ms;">
-                        <div class="h-full flex flex-col rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1.5 transition-all duration-500">
-                            <div class="relative h-44 overflow-hidden">
-                                <img src="assets/images/image.png" alt="Smart Mini Storage" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
-                                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/25 via-transparent to-transparent"></div>
-                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white shadow-lg bg-primary">
+                    <!-- Item 4: Smart Mini Storage -->
+                    <article class="reveal-up group" style="transition-delay: 100ms;">
+                        <div class="flex flex-col sm:flex-row h-full rounded-3xl overflow-hidden border border-sand-200 bg-background shadow-lg shadow-gray-900/5 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-1 transition-all duration-300">
+                            <div class="sm:w-44 md:w-48 h-44 sm:h-auto shrink-0 bg-white flex items-center justify-center p-5 relative border-b sm:border-b-0 sm:border-r border-sand-200 overflow-hidden">
+                                <img src="assets/images/image.png" alt="Smart Mini Storage" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out">
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white bg-primary shadow-sm">
                                     <i class="fas fa-rocket mr-1"></i>Startup
                                 </span>
                             </div>
-                            <div class="p-6 flex flex-col flex-1">
+                            <div class="p-5 sm:p-6 flex flex-col flex-1 min-w-0">
                                 <div class="flex items-center justify-between gap-2 mb-2">
-                                    <span class="text-primary-600 font-bold uppercase tracking-[0.2em] text-[10px]">Khởi nghiệp</span>
-                                    <span class="text-gray-500 font-medium text-[11px] whitespace-nowrap"><i class="fas fa-calendar-alt mr-1"></i>06/2026 - 08/2026</span>
+                                    <span class="text-primary-600 font-bold uppercase tracking-[0.18em] text-[10px]">Khởi nghiệp</span>
+                                    <span class="text-gray-500 font-semibold text-[11px] whitespace-nowrap"><i class="fas fa-calendar-alt mr-1"></i>06/2026 - 08/2026</span>
                                 </div>
-                                <h3 class="font-heading text-xl font-black leading-snug mb-4 text-textMain">Dự án "Smart Mini Storage"</h3>
-                                <div class="flex flex-wrap gap-2 mt-auto">
+                                <h3 class="font-heading text-lg sm:text-xl font-black leading-snug mb-3 text-textMain group-hover:text-primary transition-colors">Dự án "Smart Mini Storage"</h3>
+                                <div class="flex flex-wrap gap-1.5 mb-4">
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-search text-primary"></i>Nghiên cứu thị trường</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-clipboard-check text-primary"></i>Khảo sát nhu cầu</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-file-invoice-dollar text-primary"></i>Báo cáo chi phí 2 năm</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-th-large text-primary"></i>Business model canvas</span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-road text-primary"></i>Kế hoạch phát triển</span>
+                                </div>
+                                <div class="mt-auto pt-3 border-t border-sand-200/80">
+                                    <span class="text-xs font-medium text-gray-500">Dự án nghiên cứu &amp; khởi nghiệp</span>
                                 </div>
                             </div>
                         </div>
@@ -533,7 +514,7 @@
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="text-center mb-16 reveal-up">
-                    <span class="text-accent font-bold tracking-widest uppercase text-sm mb-2 block">Năng lực</span>
+                    <span class="text-accent-300 font-bold tracking-widest uppercase text-sm mb-2 block">Năng lực</span>
                     <h2 class="font-heading text-4xl sm:text-5xl font-black text-white uppercase">Kỹ năng</h2>
                     <div class="w-20 h-1 bg-gradient-to-r from-accent to-primary mx-auto mt-6 rounded-full"></div>
                 </div>
@@ -567,12 +548,12 @@
                             <h3 class="text-2xl font-bold text-white ml-5">Kỹ năng mềm</h3>
                         </div>
                         <div class="flex flex-wrap gap-3">
-                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-textMain hover:border-accent transition-all shadow-sm cursor-default">Lãnh đạo & làm việc nhóm</span>
-                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-textMain hover:border-accent transition-all shadow-sm cursor-default">Thuyết trình</span>
-                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-textMain hover:border-accent transition-all shadow-sm cursor-default">Lắng nghe</span>
-                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-textMain hover:border-accent transition-all shadow-sm cursor-default">Giao tiếp</span>
-                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-textMain hover:border-accent transition-all shadow-sm cursor-default">Tư vấn</span>
-                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-textMain hover:border-accent transition-all shadow-sm cursor-default">Giải quyết vấn đề</span>
+                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all shadow-sm cursor-default">Lãnh đạo & làm việc nhóm</span>
+                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all shadow-sm cursor-default">Thuyết trình</span>
+                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all shadow-sm cursor-default">Lắng nghe</span>
+                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all shadow-sm cursor-default">Giao tiếp</span>
+                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all shadow-sm cursor-default">Tư vấn</span>
+                            <span class="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all shadow-sm cursor-default">Giải quyết vấn đề</span>
                         </div>
                     </div>
                 </div>
@@ -580,116 +561,303 @@
         </section>
 
         <!-- Hoạt động -->
-        <section id="hoat-dong" class="py-24 bg-background relative overflow-hidden">
+        <section id="hoat-dong" class="py-14 lg:py-16 bg-background relative overflow-hidden">
             <!-- Decorative Element -->
             <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-primary/5 to-transparent rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-accent/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="text-center mb-14 reveal-up">
-                    <span class="inline-block px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.25em] text-primary bg-primary/5 border border-primary/10 mb-5">Quá trình tham gia</span>
-                    <h2 class="font-heading text-4xl sm:text-5xl font-black text-gray-900 uppercase">Hoạt động</h2>
-                    <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-5 rounded-full"></div>
+                <div class="text-center mb-8 reveal-up">
+                    <span class="inline-block px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.25em] text-primary bg-primary/5 border border-primary/10 mb-4">Quá trình tham gia</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 uppercase">Hoạt động</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full"></div>
                 </div>
 
-                <!-- Row 1: 2 Featured Startup Competition Award Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <!-- Award 1: FPT Biz Talent -->
-                    <article class="reveal-up group h-full">
-                        <div class="bg-sand rounded-3xl p-6 sm:p-7 border border-sand-200 shadow-lg shadow-gray-900/5 hover:shadow-xl hover:shadow-primary/15 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden flex flex-col h-full">
-                            <div class="absolute -bottom-6 -right-6 text-[110px] text-primary opacity-[0.06] group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-500 pointer-events-none">
-                                <i class="fas fa-trophy"></i>
-                            </div>
+                <!-- Accordion Container -->
+                <div class="space-y-2.5 reveal-up">
 
-                            <div class="flex items-start justify-between gap-4 mb-5 relative z-10">
-                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-primary-600 text-white shadow-md shadow-primary/25 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform duration-300">
+                    <!-- Item 1: Tham gia CLB F-Volunteer (open by default) -->
+                    <article class="activity-item is-open bg-sand rounded-2xl border border-sand-200 overflow-hidden">
+                        <button type="button" class="activity-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-left focus:outline-none" aria-expanded="true">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="activity-icon w-9 h-9 rounded-lg bg-background border border-sand-200 text-primary flex items-center justify-center text-sm shrink-0 transition-all duration-300">
+                                    <i class="fas fa-hands-helping"></i>
+                                </div>
+                                <h3 class="font-heading text-sm sm:text-base font-bold text-textMain truncate">Tham gia CLB F-Volunteer</h3>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="bg-primary-50 text-primary-700 border border-primary-100 text-[11px] font-bold px-2.5 py-0.5 rounded-full">2023 - 2025</span>
+                                <span class="activity-chevron w-8 h-8 rounded-lg bg-background border border-sand-200 text-primary flex items-center justify-center shrink-0">
+                                    <i class="fas fa-chevron-down text-[11px]"></i>
+                                </span>
+                            </div>
+                        </button>
+                        <div class="activity-panel">
+                            <div class="activity-panel-inner">
+                                <div class="px-4 sm:px-5 pb-4">
+                                    <div class="bg-background rounded-xl p-3.5 sm:p-4 border border-sand-200 space-y-3">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-bold bg-primary-50 text-primary-900 border border-primary-100">
+                                                <i class="fas fa-crown text-primary"></i>Leader Ban Sự Kiện — Sự kiện "Nắng Trao Tay"
+                                            </span>
+                                            <span class="text-xs font-medium text-gray-500">Hoạt động tình nguyện &amp; sự kiện cộng đồng</span>
+                                        </div>
+
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-lightbulb text-primary"></i>Lên ý tưởng sáng tạo</span>
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-clipboard-list text-primary"></i>Lên kế hoạch chi tiết</span>
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-clock text-primary"></i>Lập timeline sự kiện</span>
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand text-textMain border border-sand-200"><i class="fas fa-wallet text-primary"></i>Quản lý ngân sách</span>
+                                        </div>
+
+                                        <div class="activity-photo-marquee">
+                                            <div class="activity-photo-track">
+                                                <div class="activity-photo-group">
+                                                    <a href="assets/images/nang-trao-tay-2.jpg" target="_blank" class="group/img relative w-52 sm:w-56 h-32 sm:h-36 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/nang-trao-tay-2.jpg" alt="Sự kiện Nắng Trao Tay 1" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/nang-trao-tay-1.jpg" target="_blank" class="group/img relative w-52 sm:w-56 h-32 sm:h-36 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/nang-trao-tay-1.jpg" alt="Sự kiện Nắng Trao Tay 2" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/nang-trao-tay-3.jpg" target="_blank" class="group/img relative w-52 sm:w-56 h-32 sm:h-36 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/nang-trao-tay-3.jpg" alt="Sự kiện Nắng Trao Tay 3" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/nang-trao-tay-4.jpg" target="_blank" class="group/img relative w-52 sm:w-56 h-32 sm:h-36 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/nang-trao-tay-4.jpg" alt="Sự kiện Nắng Trao Tay 4" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                </div>
+                                                <div class="activity-photo-group" aria-hidden="true">
+                                                    <a href="assets/images/nang-trao-tay-2.jpg" target="_blank" class="group/img relative w-52 sm:w-56 h-32 sm:h-36 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/nang-trao-tay-2.jpg" alt="Sự kiện Nắng Trao Tay 1" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/nang-trao-tay-1.jpg" target="_blank" class="group/img relative w-52 sm:w-56 h-32 sm:h-36 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/nang-trao-tay-1.jpg" alt="Sự kiện Nắng Trao Tay 2" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/nang-trao-tay-3.jpg" target="_blank" class="group/img relative w-52 sm:w-56 h-32 sm:h-36 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/nang-trao-tay-3.jpg" alt="Sự kiện Nắng Trao Tay 3" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/nang-trao-tay-4.jpg" target="_blank" class="group/img relative w-52 sm:w-56 h-32 sm:h-36 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/nang-trao-tay-4.jpg" alt="Sự kiện Nắng Trao Tay 4" class="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 2: Chung kết cuộc thi khởi nghiệp FPT Biz Talent -->
+                    <article class="activity-item bg-sand rounded-2xl border border-sand-200 overflow-hidden">
+                        <button type="button" class="activity-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-left focus:outline-none" aria-expanded="false">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="activity-icon w-9 h-9 rounded-lg bg-background border border-sand-200 text-primary flex items-center justify-center text-sm shrink-0 transition-all duration-300">
                                     <i class="fas fa-trophy"></i>
                                 </div>
-                                <div class="flex flex-wrap items-center justify-end gap-2">
-                                    <span class="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">Giải Ba</span>
-                                    <span class="bg-background text-gray-600 border border-sand-200 text-xs font-semibold px-3 py-1 rounded-full"><i class="far fa-calendar-alt mr-1.5"></i>08/2025</span>
-                                </div>
+                                <h3 class="font-heading text-sm sm:text-base font-bold text-textMain truncate">Chung kết cuộc thi khởi nghiệp FPT Biz Talent</h3>
                             </div>
-
-                            <h3 class="font-heading text-xl font-bold text-textMain mb-3 group-hover:text-primary transition-colors relative z-10">
-                                Chung kết cuộc thi khởi nghiệp FPT Biz Talent
-                            </h3>
-
-                            <div class="mt-auto pt-4 border-t border-sand-200/80 text-sm text-gray-600 font-medium relative z-10">
-                                <i class="fas fa-map-marker-alt text-primary mr-1.5"></i>Địa điểm thi tại Hà Nội
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="bg-primary text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Giải Ba</span>
+                                <span class="bg-background text-gray-600 border border-sand-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">08/2025</span>
+                                <span class="activity-chevron w-8 h-8 rounded-lg bg-background border border-sand-200 text-primary flex items-center justify-center shrink-0">
+                                    <i class="fas fa-chevron-down text-[11px]"></i>
+                                </span>
+                            </div>
+                        </button>
+                        <div class="activity-panel">
+                            <div class="activity-panel-inner">
+                                <div class="px-4 sm:px-5 pb-4">
+                                    <div class="bg-background rounded-xl p-3.5 sm:p-4 border border-sand-200 space-y-3">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-bold bg-primary-50 text-primary border border-primary-100">
+                                                <i class="fas fa-trophy"></i>Giải Ba chung cuộc
+                                            </div>
+                                            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-textMain">
+                                                <i class="fas fa-map-marker-alt text-primary"></i>
+                                                <span>Địa điểm thi tại Hà Nội</span>
+                                            </div>
+                                        </div>
+                                        <p class="text-sm text-textLight leading-relaxed">
+                                            Chung kết cuộc thi khởi nghiệp FPT Biz Talent. Dự án Edunauts - Edu Assistant.
+                                        </p>
+                                        <div class="activity-photo-marquee">
+                                            <div class="activity-photo-track" style="animation-duration: 36s;">
+                                                <div class="activity-photo-group">
+                                                    <a href="assets/images/edu anh (1).jpg" target="_blank" class="group/img relative w-32 sm:w-36 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (1).jpg" alt="FPT Biz Talent - Giải Ba Bảng B Edunauts" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (2).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (2).jpg" alt="FPT Biz Talent - Vòng Bán Kết" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (3).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (3).jpg" alt="FPT Biz Talent - Chung kết toàn quốc 1" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (4).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (4).jpg" alt="FPT Biz Talent - Thuyết trình dự án" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (5).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (5).jpg" alt="FPT Biz Talent - Chung kết tại Hà Nội" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (6).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (6).jpg" alt="FPT Biz Talent - Phần thi phản biện" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (7).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (7).jpg" alt="FPT Biz Talent - Sân khấu Chung kết" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (8).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (8).jpg" alt="FPT Biz Talent - Trình bày mô hình 5 lực lượng cạnh tranh" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                </div>
+                                                <div class="activity-photo-group" aria-hidden="true">
+                                                    <a href="assets/images/edu anh (1).jpg" target="_blank" class="group/img relative w-32 sm:w-36 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (1).jpg" alt="FPT Biz Talent - Giải Ba Bảng B Edunauts" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (2).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (2).jpg" alt="FPT Biz Talent - Vòng Bán Kết" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (3).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (3).jpg" alt="FPT Biz Talent - Chung kết toàn quốc 1" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (4).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (4).jpg" alt="FPT Biz Talent - Thuyết trình dự án" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (5).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (5).jpg" alt="FPT Biz Talent - Chung kết tại Hà Nội" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (6).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (6).jpg" alt="FPT Biz Talent - Phần thi phản biện" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (7).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (7).jpg" alt="FPT Biz Talent - Sân khấu Chung kết" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/edu anh (8).jpg" target="_blank" class="group/img relative w-60 sm:w-64 h-40 sm:h-44 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/edu anh (8).jpg" alt="FPT Biz Talent - Trình bày mô hình 5 lực lượng cạnh tranh" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Award 2: Chân Trần Khởi nghiệp mùa 3 -->
-                    <article class="reveal-up delay-100 group h-full">
-                        <div class="bg-gradient-to-br from-sand via-sand to-accent-50 rounded-3xl p-6 sm:p-7 border border-accent-200 shadow-lg shadow-gray-900/5 hover:shadow-xl hover:shadow-accent/20 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden flex flex-col h-full">
-                            <div class="absolute -bottom-6 -right-6 text-[110px] text-accent-600 opacity-[0.08] group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-500 pointer-events-none">
-                                <i class="fas fa-medal"></i>
-                            </div>
-
-                            <div class="flex items-start justify-between gap-4 mb-5 relative z-10">
-                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent-400 to-accent-600 text-white shadow-md shadow-accent/30 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform duration-300">
+                    <!-- Item 3: Chung kết cuộc thi "Chân Trần Khởi nghiệp" mùa 3 -->
+                    <article class="activity-item bg-sand rounded-2xl border border-sand-200 overflow-hidden">
+                        <button type="button" class="activity-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-left focus:outline-none" aria-expanded="false">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="activity-icon w-9 h-9 rounded-lg bg-background border border-sand-200 text-accent flex items-center justify-center text-sm shrink-0 transition-all duration-300">
                                     <i class="fas fa-medal"></i>
                                 </div>
-                                <div class="flex flex-wrap items-center justify-end gap-2">
-                                    <span class="bg-accent text-textMain text-xs font-bold px-3 py-1 rounded-full shadow-sm">Giải Nhì</span>
-                                    <span class="bg-background text-gray-600 border border-sand-200 text-xs font-semibold px-3 py-1 rounded-full"><i class="far fa-calendar-alt mr-1.5"></i>08/2026</span>
+                                <h3 class="font-heading text-sm sm:text-base font-bold text-textMain truncate">Chung kết cuộc thi "Chân Trần Khởi nghiệp" mùa 3</h3>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="bg-accent text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Giải Nhì</span>
+                                <span class="bg-background text-gray-600 border border-sand-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">08/2026</span>
+                                <span class="activity-chevron w-8 h-8 rounded-lg bg-background border border-sand-200 text-primary flex items-center justify-center shrink-0">
+                                    <i class="fas fa-chevron-down text-[11px]"></i>
+                                </span>
+                            </div>
+                        </button>
+                        <div class="activity-panel">
+                            <div class="activity-panel-inner">
+                                <div class="px-4 sm:px-5 pb-4">
+                                    <div class="bg-background rounded-xl p-3.5 sm:p-4 border border-sand-200 space-y-3">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-bold bg-accent-50 text-accent-700 border border-accent-200">
+                                                <i class="fas fa-medal text-accent"></i>Giải Nhì chung cuộc
+                                            </div>
+                                            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-textMain">
+                                                <i class="fas fa-map-marker-alt text-accent"></i>
+                                                <span>Khu vực Đà Nẵng</span>
+                                            </div>
+                                        </div>
+                                        <p class="text-sm text-textLight leading-relaxed">
+                                            Tham gia vòng Chung kết cuộc thi "Chân Trần Khởi nghiệp" mùa 3 với dự án Smart Mini Storage.
+                                        </p>
+                                        <div class="activity-photo-marquee">
+                                            <div class="activity-photo-track" style="animation-duration: 24s;">
+                                                <div class="activity-photo-group">
+                                                    <a href="assets/images/sms anh 1 (1).png" target="_blank" class="group/img relative w-64 sm:w-72 h-40 sm:h-48 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/sms anh 1 (1).png" alt="Chân Trần Khởi nghiệp mùa 3 - Ảnh 1" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/sms anh 1 (2).png" target="_blank" class="group/img relative w-28 sm:w-36 h-40 sm:h-48 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/sms anh 1 (2).png" alt="Chân Trần Khởi nghiệp mùa 3 - Ảnh 2" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/sms anh 1 (3).png" target="_blank" class="group/img relative w-64 sm:w-72 h-40 sm:h-48 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/sms anh 1 (3).png" alt="Chân Trần Khởi nghiệp mùa 3 - Ảnh 3" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/sms anh 1 (1).JPG" target="_blank" class="group/img relative w-64 sm:w-72 h-40 sm:h-48 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/sms anh 1 (1).JPG" alt="Đội thi Smart Mini Storage tại Chân Trần Khởi nghiệp mùa 3" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                </div>
+                                                <div class="activity-photo-group" aria-hidden="true">
+                                                    <a href="assets/images/sms anh 1 (1).png" target="_blank" class="group/img relative w-64 sm:w-72 h-40 sm:h-48 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/sms anh 1 (1).png" alt="Chân Trần Khởi nghiệp mùa 3 - Ảnh 1" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/sms anh 1 (2).png" target="_blank" class="group/img relative w-28 sm:w-36 h-40 sm:h-48 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/sms anh 1 (2).png" alt="Chân Trần Khởi nghiệp mùa 3 - Ảnh 2" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/sms anh 1 (3).png" target="_blank" class="group/img relative w-64 sm:w-72 h-40 sm:h-48 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/sms anh 1 (3).png" alt="Chân Trần Khởi nghiệp mùa 3 - Ảnh 3" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                    <a href="assets/images/sms anh 1 (1).JPG" target="_blank" class="group/img relative w-64 sm:w-72 h-40 sm:h-48 shrink-0 rounded-xl overflow-hidden border border-sand-200 bg-sand">
+                                                        <img src="assets/images/sms anh 1 (1).JPG" alt="Đội thi Smart Mini Storage tại Chân Trần Khởi nghiệp mùa 3" decoding="async" class="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500">
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+                        </div>
+                    </article>
 
-                            <h3 class="font-heading text-xl font-bold text-textMain mb-3 group-hover:text-primary transition-colors relative z-10">
-                                Chung kết cuộc thi "Chân Trần Khởi nghiệp" mùa 3
-                            </h3>
-
-                            <div class="mt-auto pt-4 border-t border-accent-200/70 text-sm text-gray-600 font-medium relative z-10">
-                                <i class="fas fa-map-marker-alt text-accent-600 mr-1.5"></i>Khu vực Đà Nẵng
+                    <!-- Item 4: Thành tích khác -->
+                    <article class="activity-item bg-sand rounded-2xl border border-sand-200 overflow-hidden">
+                        <button type="button" class="activity-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-left focus:outline-none" aria-expanded="false">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="activity-icon w-9 h-9 rounded-lg bg-background border border-sand-200 text-primary flex items-center justify-center text-sm shrink-0 transition-all duration-300">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <h3 class="font-heading text-sm sm:text-base font-bold text-textMain truncate">Thành tích khác</h3>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="bg-background text-gray-600 border border-sand-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Khác</span>
+                                <span class="activity-chevron w-8 h-8 rounded-lg bg-background border border-sand-200 text-primary flex items-center justify-center shrink-0">
+                                    <i class="fas fa-chevron-down text-[11px]"></i>
+                                </span>
+                            </div>
+                        </button>
+                        <div class="activity-panel">
+                            <div class="activity-panel-inner">
+                                <div class="px-4 sm:px-5 pb-4">
+                                    <div class="bg-background rounded-xl p-3.5 sm:p-4 border border-sand-200 space-y-3">
+                                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                            <div class="p-2.5 sm:p-3 rounded-xl bg-sand border border-sand-200 flex items-center gap-2.5">
+                                                <i class="fas fa-check-circle text-primary shrink-0"></i>
+                                                <span class="text-sm font-semibold text-textMain">Giải ba Gói bánh chưng</span>
+                                            </div>
+                                            <div class="p-2.5 sm:p-3 rounded-xl bg-sand border border-sand-200 flex items-center gap-2.5">
+                                                <i class="fas fa-check-circle text-accent shrink-0"></i>
+                                                <span class="text-sm font-semibold text-textMain">Casting Shine Your Voice</span>
+                                            </div>
+                                            <div class="p-2.5 sm:p-3 rounded-xl bg-sand border border-sand-200 flex items-center gap-2.5">
+                                                <i class="fas fa-check-circle text-primary shrink-0"></i>
+                                                <span class="text-sm font-semibold text-textMain">Giải khuyến khích Khơi nguồn Võ Việt</span>
+                                            </div>
+                                        </div>
+                                        <div class="rounded-xl border-2 border-dashed border-sand-300 bg-sand/60 py-3.5 px-4 flex flex-col items-center justify-center text-center text-gray-500">
+                                            <i class="far fa-images text-xl text-primary/50 mb-1"></i>
+                                            <span class="text-xs font-semibold">Khung hình ảnh thành tích</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </article>
-                </div>
 
-                <!-- Row 2: 3 Activity & Other Achievements Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Activity 1: CLB F-Volunteer -->
-                    <article class="reveal-up h-full flex flex-col bg-sand rounded-3xl p-6 border border-sand-200 shadow-md shadow-gray-900/5 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300 group">
-                        <div class="flex items-center justify-between gap-3 mb-5">
-                            <div class="w-11 h-11 rounded-xl bg-background border border-sand-200 text-primary flex items-center justify-center text-lg group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
-                                <i class="fas fa-hands-helping"></i>
-                            </div>
-                            <span class="bg-primary-50 text-primary-700 border border-primary-100 text-xs font-bold px-3 py-1 rounded-full">2023 - 2025</span>
-                        </div>
-                        <h3 class="font-heading text-lg font-bold text-textMain mb-2 group-hover:text-primary transition-colors">Tham gia CLB F-Volunteer</h3>
-                        <p class="mt-auto pt-3 border-t border-sand-200/80 text-xs font-medium text-gray-500">Hoạt động tình nguyện &amp; sự kiện cộng đồng</p>
-                    </article>
-
-                    <!-- Activity 2: Chiến dịch Người Phổ Cao Tử Tế -->
-                    <article class="reveal-up delay-100 h-full flex flex-col bg-sand rounded-3xl p-6 border border-sand-200 shadow-md shadow-gray-900/5 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300 group">
-                        <div class="flex items-center justify-between gap-3 mb-5">
-                            <div class="w-11 h-11 rounded-xl bg-background border border-sand-200 text-accent-600 flex items-center justify-center text-lg group-hover:bg-accent group-hover:text-textMain transition-colors shrink-0">
-                                <i class="fas fa-heart"></i>
-                            </div>
-                            <span class="bg-accent-50 text-accent-700 border border-accent-200 text-xs font-bold px-3 py-1 rounded-full">04/2024</span>
-                        </div>
-                        <h3 class="font-heading text-lg font-bold text-textMain mb-2 group-hover:text-primary transition-colors">Tham gia chiến dịch</h3>
-                        <p class="text-primary font-semibold text-base mt-auto">"Người Phổ Cao Tử Tế"</p>
-                    </article>
-
-                    <!-- Activity 3: Thành tích khác -->
-                    <article class="reveal-up delay-200 h-full flex flex-col bg-sand rounded-3xl p-6 border border-sand-200 shadow-md shadow-gray-900/5 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300 group">
-                        <div class="flex items-center justify-between gap-3 mb-5">
-                            <div class="w-11 h-11 rounded-xl bg-background border border-sand-200 text-primary flex items-center justify-center text-lg group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
-                                <i class="fas fa-award"></i>
-                            </div>
-                            <span class="bg-background text-gray-600 border border-sand-200 text-xs font-bold px-3 py-1 rounded-full">Khác</span>
-                        </div>
-                        <h3 class="font-heading text-lg font-bold text-textMain mb-3 group-hover:text-primary transition-colors">Thành tích khác</h3>
-                        <ul class="text-gray-600 text-sm space-y-2 mt-auto">
-                            <li class="flex items-start gap-2"><i class="fas fa-check-circle text-primary mt-0.5 text-xs shrink-0"></i><span>Giải ba Gói bánh chưng</span></li>
-                            <li class="flex items-start gap-2"><i class="fas fa-check-circle text-accent-600 mt-0.5 text-xs shrink-0"></i><span>Casting Shine Your Voice</span></li>
-                            <li class="flex items-start gap-2"><i class="fas fa-check-circle text-primary mt-0.5 text-xs shrink-0"></i><span>Giải khuyến khích Khơi nguồn Võ Việt</span></li>
-                        </ul>
-                    </article>
                 </div>
             </div>
         </section>
@@ -894,8 +1062,8 @@
         <!-- Liên hệ -->
         <section id="lien-he" class="py-14 sm:py-16 bg-textMain text-white relative overflow-hidden">
             <!-- Decorative shapes -->
-            <div class="absolute inset-0 opacity-[0.04] pointer-events-none"
-                style="background-image: radial-gradient(#FBBF24 1.5px, transparent 1.5px); background-size: 32px 32px;">
+            <div class="absolute inset-0 opacity-[0.08] pointer-events-none"
+                style="background-image: radial-gradient(#3B82F6 1.5px, transparent 1.5px); background-size: 32px 32px;">
             </div>
             <div class="absolute inset-0 overflow-hidden pointer-events-none">
                 <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary/20 rounded-full blur-[100px]"></div>
@@ -903,7 +1071,7 @@
             </div>
 
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                <span class="text-accent font-bold tracking-widest uppercase text-xs mb-1.5 block">Kết nối</span>
+                <span class="text-accent-300 font-bold tracking-widest uppercase text-xs mb-1.5 block">Kết nối</span>
                 <h2 class="font-heading text-3xl sm:text-4xl font-black text-white uppercase">Liên Hệ</h2>
                 <div class="w-16 h-1 bg-gradient-to-r from-accent to-primary mx-auto mt-3 mb-4 rounded-full"></div>
                 <p class="text-gray-300 max-w-lg mx-auto mb-8 text-base">Tôi luôn sẵn sàng cho những cơ hội và thử thách mới. Hãy kết nối
@@ -915,11 +1083,11 @@
                         class="group bg-white/5 backdrop-blur-md border border-white/10 p-4 sm:p-5 rounded-xl flex items-center justify-between gap-3 hover:bg-white/10 hover:border-primary/50 hover:-translate-y-1 transition-all duration-300">
                         <div class="flex items-center gap-3 min-w-0">
                             <div
-                                class="w-11 h-11 bg-gradient-to-br from-primary to-primary-600 text-white shadow-lg shadow-primary/25 rounded-xl flex items-center justify-center text-base shrink-0">
+                                class="w-11 h-11 btn-cta-gradient text-white shadow-lg shadow-primary/25 rounded-xl flex items-center justify-center text-base shrink-0">
                                 <i class="fas fa-phone-alt"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-xs text-accent font-bold uppercase tracking-wider mb-0.5">Số điện thoại</p>
+                                <p class="text-xs text-accent-300 font-bold uppercase tracking-wider mb-0.5">Số điện thoại</p>
                                 <p class="text-base sm:text-lg font-bold text-white group-hover:text-primary-300 transition-colors">0774515371</p>
                             </div>
                         </div>
@@ -930,11 +1098,11 @@
                         class="group bg-white/5 backdrop-blur-md border border-white/10 p-4 sm:p-5 rounded-xl flex items-center justify-between gap-3 hover:bg-white/10 hover:border-primary/50 hover:-translate-y-1 transition-all duration-300">
                         <div class="flex items-center gap-3 min-w-0">
                             <div
-                                class="w-11 h-11 bg-gradient-to-br from-primary to-primary-600 text-white shadow-lg shadow-primary/25 rounded-xl flex items-center justify-center text-base shrink-0">
+                                class="w-11 h-11 btn-cta-gradient text-white shadow-lg shadow-primary/25 rounded-xl flex items-center justify-center text-base shrink-0">
                                 <i class="fas fa-envelope"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-xs text-accent font-bold uppercase tracking-wider mb-0.5">Email</p>
+                                <p class="text-xs text-accent-300 font-bold uppercase tracking-wider mb-0.5">Email</p>
                                 <p class="text-sm sm:text-base font-bold text-white group-hover:text-primary-300 transition-colors break-all sm:break-normal">th.tranhonganh@gmail.com</p>
                             </div>
                         </div>
@@ -944,14 +1112,14 @@
 
                 <!-- Row 2: Social Profiles (3 cards) -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-                    <a href="https://github.com/anhtran0801/Portfolio-" target="_blank" rel="noopener noreferrer"
+                    <a href="https://github.com/anhtran0801/tranthihonganh" target="_blank" rel="noopener noreferrer"
                         class="group bg-white/5 backdrop-blur-md border border-white/10 p-3.5 sm:p-4 rounded-xl flex items-center gap-3 hover:bg-white/10 hover:border-accent/50 hover:-translate-y-1 transition-all duration-300">
                         <div
-                            class="w-10 h-10 rounded-lg bg-white/10 text-accent group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-primary-600 group-hover:text-white flex items-center justify-center text-base shrink-0 transition-all duration-300">
+                            class="w-10 h-10 rounded-lg bg-white/10 text-accent-300 group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-primary-600 group-hover:text-white flex items-center justify-center text-base shrink-0 transition-all duration-300">
                             <i class="fab fa-github"></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-[11px] text-accent font-bold uppercase tracking-wider mb-0.5">GitHub</p>
+                            <p class="text-[11px] text-accent-300 font-bold uppercase tracking-wider mb-0.5">GitHub</p>
                             <p class="text-sm sm:text-base font-semibold text-white group-hover:text-primary-300 transition-colors truncate">anhtran0801</p>
                         </div>
                     </a>
@@ -959,11 +1127,11 @@
                     <a href="#"
                         class="group bg-white/5 backdrop-blur-md border border-white/10 p-3.5 sm:p-4 rounded-xl flex items-center gap-3 hover:bg-white/10 hover:border-accent/50 hover:-translate-y-1 transition-all duration-300">
                         <div
-                            class="w-10 h-10 rounded-lg bg-white/10 text-accent group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-primary-600 group-hover:text-white flex items-center justify-center text-base shrink-0 transition-all duration-300">
+                            class="w-10 h-10 rounded-lg bg-white/10 text-accent-300 group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-primary-600 group-hover:text-white flex items-center justify-center text-base shrink-0 transition-all duration-300">
                             <i class="fab fa-linkedin-in"></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-[11px] text-accent font-bold uppercase tracking-wider mb-0.5">LinkedIn</p>
+                            <p class="text-[11px] text-accent-300 font-bold uppercase tracking-wider mb-0.5">LinkedIn</p>
                             <p class="text-sm sm:text-base font-semibold text-white group-hover:text-primary-300 transition-colors truncate">Trần Thị Hồng Ánh</p>
                         </div>
                     </a>
@@ -971,11 +1139,11 @@
                     <a href="#"
                         class="group bg-white/5 backdrop-blur-md border border-white/10 p-3.5 sm:p-4 rounded-xl flex items-center gap-3 hover:bg-white/10 hover:border-accent/50 hover:-translate-y-1 transition-all duration-300">
                         <div
-                            class="w-10 h-10 rounded-lg bg-white/10 text-accent group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-primary-600 group-hover:text-white flex items-center justify-center text-base shrink-0 transition-all duration-300">
+                            class="w-10 h-10 rounded-lg bg-white/10 text-accent-300 group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-primary-600 group-hover:text-white flex items-center justify-center text-base shrink-0 transition-all duration-300">
                             <i class="fab fa-instagram"></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-[11px] text-accent font-bold uppercase tracking-wider mb-0.5">Instagram</p>
+                            <p class="text-[11px] text-accent-300 font-bold uppercase tracking-wider mb-0.5">Instagram</p>
                             <p class="text-sm sm:text-base font-semibold text-white group-hover:text-primary-300 transition-colors truncate">_atraan_</p>
                         </div>
                     </a>

@@ -39,4 +39,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Check on scroll
     window.addEventListener('scroll', revealOnScroll);
+
+    // Activity Accordion
+    const activityItems = document.querySelectorAll('.activity-item');
+    activityItems.forEach((item) => {
+        const trigger = item.querySelector('.activity-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', () => {
+            const isCurrentlyOpen = item.classList.contains('is-open');
+
+            activityItems.forEach((other) => {
+                other.classList.remove('is-open');
+                const otherTrigger = other.querySelector('.activity-trigger');
+                if (otherTrigger) {
+                    otherTrigger.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            if (!isCurrentlyOpen) {
+                item.classList.add('is-open');
+                trigger.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
 });

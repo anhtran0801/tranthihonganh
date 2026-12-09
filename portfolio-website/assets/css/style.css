@@ -55,28 +55,28 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-    background: #FFFDF9; 
+    background: #FFFFFF; 
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #FFC9B3; 
+    background: #C2D1FF; 
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #FF6B35; 
+    background: #1D3CE8; 
 }
 
 /* Text selection in brand colour */
 ::selection {
-    background: #FF6B35;
-    color: #FFFDF9;
+    background: #1D3CE8;
+    color: #FFFFFF;
 }
 
 /* Navbar Scrolled State */
 .nav-scrolled {
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    background-color: rgba(255, 253, 249, 0.95);
+    background-color: rgba(255, 255, 255, 0.95);
 }
 
 /* Nắng Trao Tay Feature Block */
@@ -144,4 +144,118 @@ html {
 }
 .animate-shimmer {
     animation: shimmer 1.5s infinite;
+}
+
+/* Primary CTA Gradient (THA Logo) */
+.btn-cta-gradient {
+    background: linear-gradient(135deg, #1B1F8A, #1D3CE8, #2B59FF);
+}
+
+/* Interactive Accordion for Activities */
+.activity-item {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.activity-item.is-open {
+    border-color: #93B0FF;
+    box-shadow: 0 12px 30px -10px rgba(29, 60, 232, 0.14);
+}
+
+.activity-item.is-open .activity-icon {
+    background: linear-gradient(135deg, #1B1F8A, #1D3CE8, #2B59FF);
+    color: #FFFFFF;
+    border-color: transparent;
+}
+
+.activity-chevron {
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.activity-item.is-open .activity-chevron {
+    transform: rotate(180deg);
+    background: #1D3CE8;
+    color: #FFFFFF;
+    border-color: #1D3CE8;
+}
+
+.activity-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.activity-item.is-open .activity-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.activity-panel-inner {
+    overflow: hidden;
+}
+
+/* Continuous Horizontal Photo Marquee inside Activity Panels */
+@keyframes activity-photo-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.activity-photo-marquee {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: 4px 0;
+}
+
+.activity-photo-marquee::before,
+.activity-photo-marquee::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 36px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.activity-photo-marquee::before {
+    left: 0;
+    background: linear-gradient(to right, #FFFFFF, rgba(255, 255, 255, 0));
+}
+
+.activity-photo-marquee::after {
+    right: 0;
+    background: linear-gradient(to left, #FFFFFF, rgba(255, 255, 255, 0));
+}
+
+.activity-photo-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: activity-photo-scroll 22s linear infinite;
+}
+
+.activity-photo-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-right: 0.75rem;
+    flex-shrink: 0;
+}
+
+.activity-photo-marquee:hover .activity-photo-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .activity-photo-marquee {
+        overflow-x: auto;
+    }
+    .activity-photo-track {
+        animation: none;
+    }
 }

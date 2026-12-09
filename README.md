@@ -3,7 +3,7 @@
 Hồ sơ năng lực (Portfolio) cá nhân chuyên ngành Digital Marketing & Brand Communications.
 
 ## 🔗 Liên kết
-- **GitHub Repository**: [https://github.com/anhtran0801/Portfolio-](https://github.com/anhtran0801/Portfolio-)
+- **GitHub Repository**: [https://github.com/anhtran0801/tranthihonganh](https://github.com/anhtran0801/tranthihonganh)
 
 ## 📁 Cấu trúc thư mục
 - `portfolio-website/`: Mã nguồn website portfolio (HTML, Tailwind CSS, JavaScript)
