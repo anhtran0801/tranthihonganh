@@ -697,131 +697,104 @@
                     </div>
 
                     <!-- Hình ảnh gian hàng Shopee thực tế -->
-                    <div class="mt-8 space-y-6">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="mt-10">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-herva-700">
                                 <i class="fas fa-images text-herva-600"></i>
                                 <span>Giao diện gian hàng Shopee thực tế</span>
                             </div>
-                            <span class="text-xs text-herva-700/70">Nhấn vào từng ảnh để xem chi tiết kích thước lớn</span>
+                            <span class="text-xs text-herva-700/70 font-normal">Chọn ảnh bên dưới hoặc dùng nút chuyển để xem chi tiết từng màn hình</span>
                         </div>
 
-                        <!-- Row 1: Full-width Storefront & Vouchers -->
-                        <a href="assets/images/shopee.png" target="_blank" class="gallery-item block rounded-2xl overflow-hidden shadow-lg bg-white elegant-border group">
-                            <div class="p-3 bg-herva-50">
-                                <div class="flex items-center justify-between gap-2 mb-2.5 px-2">
-                                    <div class="flex items-center gap-2">
+                        <div id="shopeeShowcase" class="bg-white rounded-3xl overflow-hidden shadow-xl elegant-border">
+                            <!-- Top Browser & Controls Bar -->
+                            <div class="bg-herva-50 border-b border-herva-200/80 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="flex items-center gap-1.5 shrink-0">
                                         <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
                                         <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
                                         <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
-                                        <span class="text-[11px] text-herva-700/75 ml-1.5 font-mono">shopee.vn/hervafashion</span>
                                     </div>
-                                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-herva-700 opacity-80 group-hover:opacity-100">
-                                        <i class="fas fa-expand-alt"></i>Xem lớn
-                                    </span>
+                                    <span id="shopeeUrl" class="text-[11px] text-herva-700/80 font-mono truncate bg-white px-3 py-1 rounded-full border border-herva-200/80">shopee.vn/hervafashion</span>
+                                    <span id="shopeeCounter" class="text-[11px] font-bold text-herva-700 bg-herva-100 px-2.5 py-1 rounded-full border border-herva-200 shrink-0">01 / 06</span>
                                 </div>
-                                <div class="overflow-hidden rounded-xl border border-herva-200/70 bg-white">
-                                    <img src="assets/images/shopee.png" alt="Trang chủ gian hàng Shopee Herva Fashion và hệ thống Voucher" decoding="async" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
+
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button type="button" id="shopeePrev" aria-label="Ảnh trước" class="w-8 h-8 rounded-full bg-white border border-herva-200 text-herva-800 hover:bg-herva-100 hover:border-herva-400 transition-colors flex items-center justify-center">
+                                        <i class="fas fa-chevron-left text-xs"></i>
+                                    </button>
+                                    <button type="button" id="shopeeNext" aria-label="Ảnh tiếp theo" class="w-8 h-8 rounded-full bg-white border border-herva-200 text-herva-800 hover:bg-herva-100 hover:border-herva-400 transition-colors flex items-center justify-center">
+                                        <i class="fas fa-chevron-right text-xs"></i>
+                                    </button>
+                                    <a id="shopeeOpenFull" href="assets/images/shopee.png" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-herva-200 text-herva-800 text-[11px] font-semibold hover:bg-herva-100 transition-colors">
+                                        <i class="fas fa-expand-alt text-[10px]"></i>
+                                        <span>Xem lớn</span>
+                                    </a>
                                 </div>
                             </div>
-                            <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                <div>
-                                    <h4 class="font-heading font-bold text-herva-900 text-sm sm:text-base">Trang chủ gian hàng &amp; Hệ thống Voucher kích cầu</h4>
-                                    <p class="text-herva-700/75 text-xs sm:text-sm">Đồng bộ logo HF, thanh điều hướng 4 ngành hàng và cụm Voucher giảm 15% – 20% – 50% nổi bật đầu trang</p>
-                                </div>
-                                <span class="px-3 py-1 rounded-full bg-herva-100 text-herva-800 text-[11px] font-bold border border-herva-200 self-start sm:self-center shrink-0">Shopee Storefront</span>
+
+                            <!-- Main Stage (native-clarity preview, never over-upscaled) -->
+                            <div class="bg-gradient-to-b from-herva-50/40 to-white p-4 sm:p-6 flex items-center justify-center min-h-[240px] sm:min-h-[420px]">
+                                <a id="shopeeMainLink" href="assets/images/shopee.png" target="_blank" class="block group">
+                                    <img id="shopeeMainImg" src="assets/images/shopee.png" alt="Trang chủ gian hàng Shopee Herva Fashion và hệ thống Voucher" class="max-h-[440px] sm:max-h-[500px] w-auto max-w-full mx-auto object-contain rounded-xl border border-herva-200/80 shadow-sm bg-white transition-opacity duration-200">
+                                </a>
                             </div>
-                        </a>
 
-                        <!-- Row 2: 2-Column Banner & Catalog -->
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                            <a href="assets/images/herva-shopee-2.jpg" target="_blank" class="gallery-item flex flex-col rounded-2xl overflow-hidden shadow-lg bg-white elegant-border group">
-                                <div class="p-3 bg-herva-50">
-                                    <div class="overflow-hidden rounded-xl border border-herva-200/70 bg-white aspect-[4/3]">
-                                        <img src="assets/images/herva-shopee-2.jpg" alt="Banner Slideshow và phân khu Sản phẩm bán chạy trên Shopee" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                            <!-- Active Caption & Tags -->
+                            <div class="px-5 sm:px-6 py-4 bg-herva-50/70 border-t border-herva-200/70 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <span id="shopeeBadge" class="px-2.5 py-0.5 rounded-full bg-herva-100 text-herva-800 text-[11px] font-normal border border-herva-200">Gian hàng Shopee</span>
+                                        <h4 id="shopeeTitle" class="font-heading font-bold text-herva-900 text-sm sm:text-base">Trang chủ gian hàng &amp; Hệ thống Voucher kích cầu</h4>
                                     </div>
+                                    <p id="shopeeDesc" class="text-herva-800/80 text-xs sm:text-sm font-normal leading-relaxed">Đồng bộ logo HF, thanh điều hướng 4 ngành hàng và cụm Voucher giảm 15% – 20% – 50% nổi bật đầu trang.</p>
                                 </div>
-                                <div class="p-5 flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <h4 class="font-heading font-bold text-herva-900 text-sm sm:text-base mb-1">Banner Slideshow &amp; Sản phẩm bán chạy</h4>
-                                        <p class="text-herva-700/75 text-xs sm:text-sm leading-relaxed">Bố trí banner đồng bộ tông nâu be thương hiệu kết hợp dãy sản phẩm bán chạy thu hút ngay dưới đầu trang.</p>
-                                    </div>
+                                <div id="shopeeTags" class="flex flex-wrap gap-1.5 shrink-0">
+                                    <span class="px-2.5 py-1 rounded-lg bg-white text-herva-800 text-[11px] font-normal border border-herva-200">Logo HF</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white text-herva-800 text-[11px] font-normal border border-herva-200">4 ngành hàng</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white text-herva-800 text-[11px] font-normal border border-herva-200">Voucher 15–50%</span>
                                 </div>
-                            </a>
+                            </div>
 
-                            <a href="assets/images/herva-shopee-3.jpg" target="_blank" class="gallery-item flex flex-col rounded-2xl overflow-hidden shadow-lg bg-white elegant-border group">
-                                <div class="p-3 bg-herva-50">
-                                    <div class="overflow-hidden rounded-xl border border-herva-200/70 bg-white aspect-[4/3]">
-                                        <img src="assets/images/herva-shopee-3.jpg" alt="Danh mục 12 SKUs chuẩn hóa SEO trên Shopee Herva Fashion" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                            <!-- 6-Thumbnail Selector Strip -->
+                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 p-4 sm:p-5 bg-white border-t border-herva-200/70">
+                                <button type="button" class="shopee-thumb text-left rounded-xl p-1.5 border border-herva-600 ring-2 ring-herva-400/40 bg-herva-50 transition-all duration-200" data-index="0">
+                                    <div class="aspect-[16/10] rounded-lg overflow-hidden bg-herva-50 border border-herva-200/60 mb-1.5">
+                                        <img src="assets/images/shopee.png" alt="Trang chủ Shop" loading="lazy" class="w-full h-full object-cover object-top">
                                     </div>
-                                </div>
-                                <div class="p-5 flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <h4 class="font-heading font-bold text-herva-900 text-sm sm:text-base mb-1">Danh mục 12 SKUs chuẩn hóa SEO</h4>
-                                        <p class="text-herva-700/75 text-xs sm:text-sm leading-relaxed">Ảnh đại diện đồng chuẩn tỷ lệ 1:1, phân loại 4 danh mục rõ ràng cùng nhãn "20% Giảm" và "Hàng mới về".</p>
+                                    <p class="text-[11px] font-normal text-herva-900 truncate px-0.5">01. Trang chủ Shop</p>
+                                </button>
+                                <button type="button" class="shopee-thumb text-left rounded-xl p-1.5 border border-herva-200 bg-white hover:border-herva-400 hover:bg-herva-50/50 transition-all duration-200" data-index="1">
+                                    <div class="aspect-[16/10] rounded-lg overflow-hidden bg-herva-50 border border-herva-200/60 mb-1.5">
+                                        <img src="assets/images/herva-shopee-2.jpg" alt="Banner & Bán chạy" loading="lazy" class="w-full h-full object-cover object-top">
                                     </div>
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- Row 3: 3-Column Product Detail Pages -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                            <a href="assets/images/herva-shopee-4.jpg" target="_blank" class="gallery-item flex flex-col rounded-2xl overflow-hidden shadow-md bg-white elegant-border group">
-                                <div class="p-2.5 bg-herva-50">
-                                    <div class="overflow-hidden rounded-xl border border-herva-200/70 bg-white aspect-[16/10]">
-                                        <img src="assets/images/herva-shopee-4.jpg" alt="Trang chi tiết sản phẩm Chân váy lưới xếp dài 045 - Herva Fashion" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                                    <p class="text-[11px] font-normal text-herva-900 truncate px-0.5">02. Banner &amp; Bán chạy</p>
+                                </button>
+                                <button type="button" class="shopee-thumb text-left rounded-xl p-1.5 border border-herva-200 bg-white hover:border-herva-400 hover:bg-herva-50/50 transition-all duration-200" data-index="2">
+                                    <div class="aspect-[16/10] rounded-lg overflow-hidden bg-herva-50 border border-herva-200/60 mb-1.5">
+                                        <img src="assets/images/herva-shopee-3.jpg" alt="Danh mục 12 SKUs" loading="lazy" class="w-full h-full object-cover object-top">
                                     </div>
-                                </div>
-                                <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
-                                    <div>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider text-herva-600">Trang sản phẩm · SKU 045</span>
-                                        <h4 class="font-heading font-bold text-herva-900 text-sm mt-0.5">Chân váy lưới xếp dài</h4>
+                                    <p class="text-[11px] font-normal text-herva-900 truncate px-0.5">03. Danh mục 12 SKUs</p>
+                                </button>
+                                <button type="button" class="shopee-thumb text-left rounded-xl p-1.5 border border-herva-200 bg-white hover:border-herva-400 hover:bg-herva-50/50 transition-all duration-200" data-index="3">
+                                    <div class="aspect-[16/10] rounded-lg overflow-hidden bg-herva-50 border border-herva-200/60 mb-1.5">
+                                        <img src="assets/images/herva-shopee-4.jpg" alt="Chân váy 045" loading="lazy" class="w-full h-full object-cover object-top">
                                     </div>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <span class="px-2 py-0.5 rounded-md bg-herva-50 text-herva-800 text-[11px] font-semibold border border-herva-200">159.000đ</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-herva-50 text-herva-800 text-[11px] font-semibold border border-herva-200">Size S–XL</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-herva-50 text-herva-800 text-[11px] font-semibold border border-herva-200">Combo -20%</span>
+                                    <p class="text-[11px] font-normal text-herva-900 truncate px-0.5">04. Chân váy 045</p>
+                                </button>
+                                <button type="button" class="shopee-thumb text-left rounded-xl p-1.5 border border-herva-200 bg-white hover:border-herva-400 hover:bg-herva-50/50 transition-all duration-200" data-index="4">
+                                    <div class="aspect-[16/10] rounded-lg overflow-hidden bg-herva-50 border border-herva-200/60 mb-1.5">
+                                        <img src="assets/images/herva-shopee-5.jpg" alt="Sơ mi phồng 025" loading="lazy" class="w-full h-full object-cover object-top">
                                     </div>
-                                </div>
-                            </a>
-
-                            <a href="assets/images/herva-shopee-5.jpg" target="_blank" class="gallery-item flex flex-col rounded-2xl overflow-hidden shadow-md bg-white elegant-border group">
-                                <div class="p-2.5 bg-herva-50">
-                                    <div class="overflow-hidden rounded-xl border border-herva-200/70 bg-white aspect-[16/10]">
-                                        <img src="assets/images/herva-shopee-5.jpg" alt="Trang chi tiết sản phẩm Áo sơ mi tay ngắn phồng 025 - Herva Fashion" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                                    <p class="text-[11px] font-normal text-herva-900 truncate px-0.5">05. Sơ mi phồng 025</p>
+                                </button>
+                                <button type="button" class="shopee-thumb text-left rounded-xl p-1.5 border border-herva-200 bg-white hover:border-herva-400 hover:bg-herva-50/50 transition-all duration-200" data-index="5">
+                                    <div class="aspect-[16/10] rounded-lg overflow-hidden bg-herva-50 border border-herva-200/60 mb-1.5">
+                                        <img src="assets/images/herva-shopee-6.jpg" alt="Sơ mi croptop 027" loading="lazy" class="w-full h-full object-cover object-top">
                                     </div>
-                                </div>
-                                <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
-                                    <div>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider text-herva-600">Trang sản phẩm · SKU 025</span>
-                                        <h4 class="font-heading font-bold text-herva-900 text-sm mt-0.5">Áo sơ mi tay ngắn phồng</h4>
-                                    </div>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <span class="px-2 py-0.5 rounded-md bg-herva-50 text-herva-800 text-[11px] font-semibold border border-herva-200">127.200đ</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-herva-50 text-herva-800 text-[11px] font-semibold border border-herva-200">Voucher 15–50%</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-herva-50 text-herva-800 text-[11px] font-semibold border border-herva-200">Đổi trả 15 ngày</span>
-                                    </div>
-                                </div>
-                            </a>
-
-                            <a href="assets/images/herva-shopee-6.jpg" target="_blank" class="gallery-item flex flex-col rounded-2xl overflow-hidden shadow-md bg-white elegant-border group">
-                                <div class="p-2.5 bg-herva-50">
-                                    <div class="overflow-hidden rounded-xl border border-herva-200/70 bg-white aspect-[16/10]">
-                                        <img src="assets/images/herva-shopee-6.jpg" alt="Trang chi tiết sản phẩm Áo sơ mi croptop 027 - Herva Fashion" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
-                                    </div>
-                                </div>
-                                <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
-                                    <div>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider text-herva-600">Trang sản phẩm · SKU 027</span>
-                                        <h4 class="font-heading font-bold text-herva-900 text-sm mt-0.5">Áo sơ mi croptop</h4>
-                                    </div>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <span class="px-2 py-0.5 rounded-md bg-herva-50 text-herva-800 text-[11px] font-semibold border border-herva-200">125.000đ</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-herva-50 text-herva-800 text-[11px] font-semibold border border-herva-200">5 màu sắc</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-herva-50 text-herva-800 text-[11px] font-semibold border border-herva-200">Size S–XL</span>
-                                    </div>
-                                </div>
-                            </a>
+                                    <p class="text-[11px] font-normal text-herva-900 truncate px-0.5">06. Sơ mi croptop 027</p>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1112,6 +1085,115 @@
                 navbarCase.style.backgroundColor = 'rgba(251, 248, 244, 0.9)';
             }
         });
+
+        // Shopee Interactive Showcase Viewer
+        (function () {
+            const slides = [
+                {
+                    src: 'assets/images/shopee.png',
+                    alt: 'Trang chủ gian hàng Shopee Herva Fashion và hệ thống Voucher',
+                    url: 'shopee.vn/hervafashion',
+                    badge: 'Gian hàng Shopee',
+                    title: 'Trang chủ gian hàng & Hệ thống Voucher kích cầu',
+                    desc: 'Đồng bộ logo HF, thanh điều hướng 4 ngành hàng và cụm Voucher giảm 15% – 20% – 50% nổi bật đầu trang.',
+                    tags: ['Logo HF', '4 ngành hàng', 'Voucher 15–50%']
+                },
+                {
+                    src: 'assets/images/herva-shopee-2.jpg',
+                    alt: 'Banner Slideshow và phân khu Sản phẩm bán chạy trên Shopee',
+                    url: 'shopee.vn/hervafashion#banner',
+                    badge: 'Trang trí Shop',
+                    title: 'Banner Slideshow & Sản phẩm bán chạy',
+                    desc: 'Bố trí banner đồng bộ tông nâu be thương hiệu kết hợp dãy sản phẩm bán chạy thu hút ngay dưới đầu trang.',
+                    tags: ['Banner Slideshow', 'Sản phẩm bán chạy', 'Tông nâu be']
+                },
+                {
+                    src: 'assets/images/herva-shopee-3.jpg',
+                    alt: 'Danh mục 12 SKUs chuẩn hóa SEO trên Shopee Herva Fashion',
+                    url: 'shopee.vn/hervafashion/products',
+                    badge: '12 SKUs',
+                    title: 'Danh mục 12 SKUs chuẩn hóa SEO',
+                    desc: 'Ảnh đại diện đồng chuẩn tỷ lệ 1:1, phân loại 4 danh mục rõ ràng cùng nhãn "20% Giảm" và "Hàng mới về".',
+                    tags: ['Ảnh chuẩn 1:1', '4 danh mục', 'Chuẩn SEO']
+                },
+                {
+                    src: 'assets/images/herva-shopee-4.jpg',
+                    alt: 'Trang chi tiết sản phẩm Chân váy lưới xếp dài 045 - Herva Fashion',
+                    url: 'shopee.vn/hervafashion/product-045',
+                    badge: 'SKU 045',
+                    title: 'Chi tiết sản phẩm — Chân váy lưới xếp dài',
+                    desc: 'Phân loại rõ 2 màu sắc (be, hồng), đủ size S–XL, hiển thị Combo khuyến mãi Mua 500 & giảm 20% và chính sách trả hàng miễn phí 15 ngày.',
+                    tags: ['159.000đ', 'Size S–XL', 'Combo -20%']
+                },
+                {
+                    src: 'assets/images/herva-shopee-5.jpg',
+                    alt: 'Trang chi tiết sản phẩm Áo sơ mi tay ngắn phồng 025 - Herva Fashion',
+                    url: 'shopee.vn/hervafashion/product-025',
+                    badge: 'SKU 025',
+                    title: 'Chi tiết sản phẩm — Áo sơ mi tay ngắn phồng',
+                    desc: 'Tiêu đề chứa từ khóa tìm kiếm và tên thương hiệu, tích hợp đồng thời Voucher 15%–50%, Combo giảm 20% và 2 biến thể màu Trắng/Đen.',
+                    tags: ['127.200đ', 'Voucher 15–50%', 'Đổi trả 15 ngày']
+                },
+                {
+                    src: 'assets/images/herva-shopee-6.jpg',
+                    alt: 'Trang chi tiết sản phẩm Áo sơ mi croptop 027 - Herva Fashion',
+                    url: 'shopee.vn/hervafashion/product-027',
+                    badge: 'SKU 027',
+                    title: 'Chi tiết sản phẩm — Áo sơ mi croptop',
+                    desc: 'Trưng bày đủ 5 biến thể màu (Hồng, Vàng, Đen, Xanh lá, Trắng) cùng 4 kích cỡ S–XL và 100 sản phẩm có sẵn.',
+                    tags: ['125.000đ', '5 màu sắc', 'Size S–XL']
+                }
+            ];
+
+            const mainImg = document.getElementById('shopeeMainImg');
+            const mainLink = document.getElementById('shopeeMainLink');
+            const openFull = document.getElementById('shopeeOpenFull');
+            const urlEl = document.getElementById('shopeeUrl');
+            const counterEl = document.getElementById('shopeeCounter');
+            const badgeEl = document.getElementById('shopeeBadge');
+            const titleEl = document.getElementById('shopeeTitle');
+            const descEl = document.getElementById('shopeeDesc');
+            const tagsEl = document.getElementById('shopeeTags');
+            const prevBtn = document.getElementById('shopeePrev');
+            const nextBtn = document.getElementById('shopeeNext');
+            const thumbs = document.querySelectorAll('.shopee-thumb');
+            if (!mainImg || !thumbs.length) return;
+
+            let current = 0;
+
+            function renderSlide(idx) {
+                current = (idx + slides.length) % slides.length;
+                const s = slides[current];
+                mainImg.src = s.src;
+                mainImg.alt = s.alt;
+                mainLink.href = s.src;
+                openFull.href = s.src;
+                urlEl.textContent = s.url;
+                counterEl.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+                badgeEl.textContent = s.badge;
+                titleEl.textContent = s.title;
+                descEl.textContent = s.desc;
+                tagsEl.innerHTML = s.tags.map(function (t) {
+                    return '<span class="px-2.5 py-1 rounded-lg bg-white text-herva-800 text-[11px] font-normal border border-herva-200">' + t + '</span>';
+                }).join('');
+
+                thumbs.forEach(function (btn, i) {
+                    if (i === current) {
+                        btn.className = 'shopee-thumb text-left rounded-xl p-1.5 border border-herva-600 ring-2 ring-herva-400/40 bg-herva-50 transition-all duration-200';
+                    } else {
+                        btn.className = 'shopee-thumb text-left rounded-xl p-1.5 border border-herva-200 bg-white hover:border-herva-400 hover:bg-herva-50/50 transition-all duration-200';
+                    }
+                });
+            }
+
+            thumbs.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    renderSlide(Number(btn.getAttribute('data-index')) || 0);
+                });
+            });
+            if (prevBtn) prevBtn.addEventListener('click', function () { renderSlide(current - 1); });
+            if (nextBtn) nextBtn.addEventListener('click', function () { renderSlide(current + 1); });
+        })();
     </script>
 </body>
 
