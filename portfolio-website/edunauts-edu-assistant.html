@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edunauts – Edu Assistant | Case Study | Trần Thị Hồng Ánh</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
+    <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
+
+    <!-- Clean URLs (remove .html on web, keep working locally) -->
+    <script>
+        if (location.protocol !== 'file:') {
+            if (location.pathname.endsWith('/index.html')) {
+                history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+            } else if (location.pathname.endsWith('.html')) {
+                history.replaceState(null, '', location.pathname.slice(0, -5) + location.search + location.hash);
+            }
+        } else {
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+                    var href = a.getAttribute('href');
+                    if (href === '/') a.setAttribute('href', 'index.html');
+                    else if (href.startsWith('/#')) a.setAttribute('href', 'index.html' + href.slice(1));
+                    else if (!href.includes('.')) a.setAttribute('href', href.slice(1) + '.html');
+                });
+            });
+        }
+    </script>
+    <meta name="description"
+        content="Case Study Edunauts – Edu Assistant: Nền tảng trợ lý học tập AI cá nhân hóa Make in Vietnam ứng dụng RAG & Fine-tuning trên tri thức nội bộ nhà trường.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6D28D9',
+                        accent: '#2563EB',
+                        background: '#FFFFFF',
+                        textMain: '#0F163A',
+                        textLight: '#475072',
+                        edunauts: {
+                            50: '#F6F4FF',
+                            100: '#EDE9FE',
+                            200: '#DDD6FE',
+                            300: '#C4B5FD',
+                            500: '#7C3AED',
+                            600: '#6D28D9',
+                            700: '#5B21B6',
+                            800: '#2E1065',
+                            950: '#0E0A1F'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0F163A;
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .edunauts-hero-bg {
+            background:
+                radial-gradient(62% 52% at 18% 20%, rgba(124, 58, 237, 0.28) 0%, rgba(124, 58, 237, 0) 70%),
+                radial-gradient(50% 45% at 88% 25%, rgba(6, 182, 212, 0.18) 0%, rgba(6, 182, 212, 0) 70%),
+                linear-gradient(135deg, #0E0A1F 0%, #171033 55%, #1F1347 100%);
+        }
+
+        .edunauts-cosmic-card {
+            background:
+                radial-gradient(55% 65% at 90% 15%, rgba(37, 99, 235, 0.25) 0%, rgba(37, 99, 235, 0) 70%),
+                radial-gradient(50% 60% at 10% 85%, rgba(249, 115, 22, 0.14) 0%, rgba(249, 115, 22, 0) 70%),
+                linear-gradient(135deg, #0E0A1F 0%, #171033 58%, #23144F 100%);
+        }
+
+        .edunauts-card {
+            background: #FFFFFF;
+            border: 1px solid #E9E4FF;
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .edunauts-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 38px -18px rgba(109, 40, 217, 0.22);
+            border-color: #C4B5FD;
+        }
+
+        .edunauts-thumb {
+            border: 2px solid #E9E4FF;
+            background: #FFFFFF;
+            transition: all 0.25s ease;
+        }
+
+        .edunauts-thumb:hover {
+            border-color: #A78BFA;
+            transform: translateY(-2px);
+        }
+
+        .edunauts-thumb.is-active {
+            border-color: #6D28D9;
+            background: #F6F4FF;
+            box-shadow: 0 12px 26px -12px rgba(109, 40, 217, 0.35);
+        }
+
+        .navbar-case-scrolled {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #E9E4FF;
+            box-shadow: 0 8px 24px -16px rgba(15, 22, 58, 0.18);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-edunauts-500 selection:text-white">
+
+    <!-- Sticky Compact Topbar -->
+    <header id="navbar-case"
+        class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-edunauts-100 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="/"
+                class="inline-flex items-center gap-2.5 text-sm font-semibold text-textMain hover:text-primary transition-colors whitespace-nowrap">
+                <span
+                    class="w-8 h-8 rounded-full bg-edunauts-50 border border-edunauts-200 flex items-center justify-center text-primary">
+                    <i class="fas fa-arrow-left text-xs"></i>
+                </span>
+                <span>Quay lại Portfolio</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-textLight">
+                <a href="#tong-quan" class="hover:text-primary transition-colors whitespace-nowrap">Tổng quan</a>
+                <a href="#bai-toan" class="hover:text-primary transition-colors whitespace-nowrap">Bài toán</a>
+                <a href="#giai-phap" class="hover:text-primary transition-colors whitespace-nowrap">Giải pháp</a>
+                <a href="#chien-luoc" class="hover:text-primary transition-colors whitespace-nowrap">Chiến lược</a>
+                <a href="#lo-trinh" class="hover:text-primary transition-colors whitespace-nowrap">Lộ trình &amp; Tài chính</a>
+            </nav>
+
+            <span
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-edunauts-50 text-primary border border-edunauts-200 whitespace-nowrap">
+                <span class="w-2 h-2 rounded-full bg-gradient-to-r from-edunauts-500 to-cyan-500"></span>
+                Edunauts · Edu Assistant
+            </span>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             SECTION 1: TỔNG QUAN DỰ ÁN (HERO SECTION + SCOPE)
+        ========================================================== -->
+        <section id="tong-quan">
+            <!-- Dark Cosmic Hero Band -->
+            <div class="edunauts-hero-bg text-white py-14 sm:py-20 relative overflow-hidden">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <!-- Left Column -->
+                        <div class="lg:col-span-7 reveal-up">
+                            <div class="flex flex-wrap items-center gap-2.5 mb-5">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-cyan-200 border border-white/15 backdrop-blur-sm">
+                                    <i class="fas fa-sparkles text-orange-400"></i>
+                                    EdTech Startup · Make in Vietnam
+                                </span>
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-edunauts-500/30 text-violet-100 border border-violet-300/25">
+                                    <i class="fas fa-trophy text-amber-300"></i>
+                                    FPT Biz Talent 2025
+                                </span>
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-orange-500/20 text-orange-200 border border-orange-400/30">
+                                    Mô hình B2B2C
+                                </span>
+                            </div>
+
+                            <h1 class="font-heading text-3xl sm:text-4xl lg:text-[44px] font-black leading-[1.16] tracking-tight text-white mb-4"
+                                style="text-wrap: balance;">
+                                Edunauts – Edu Assistant
+                            </h1>
+
+                            <p class="text-lg sm:text-xl font-medium text-cyan-200/95 leading-relaxed mb-4"
+                                style="text-wrap: balance;">
+                                Biến tri thức nội bộ của nhà trường thành trợ lý học tập AI 24/7 cho sinh viên và giảng viên.
+                            </p>
+
+                            <p class="text-sm sm:text-base font-normal text-slate-200/90 leading-relaxed mb-7">
+                                Nền tảng trợ lý học tập AI cá nhân hóa "Make in Vietnam" — dự án khởi nghiệp EdTech tham dự cuộc thi FPT Biz Talent 2025 (từ Vòng Khởi động đến Chung kết) và triển khai thử nghiệm thực tế (Pilot Project) tại FPT PolySchool Đà Nẵng.
+                            </p>
+
+                            <div class="grid sm:grid-cols-3 gap-3.5">
+                                <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3.5 backdrop-blur-sm">
+                                    <p class="text-[11px] font-medium uppercase tracking-wider text-violet-200 mb-1">Bối cảnh</p>
+                                    <p class="text-sm font-medium text-white leading-snug">FPT Biz Talent 2025 &amp; Pilot thực tế</p>
+                                </div>
+                                <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3.5 backdrop-blur-sm">
+                                    <p class="text-[11px] font-medium uppercase tracking-wider text-cyan-200 mb-1">Mô hình</p>
+                                    <p class="text-sm font-medium text-white leading-snug">B2B2C (Trường chi trả · SV dùng)</p>
+                                </div>
+                                <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3.5 backdrop-blur-sm">
+                                    <p class="text-[11px] font-medium uppercase tracking-wider text-orange-200 mb-1">Thử nghiệm</p>
+                                    <p class="text-sm font-medium text-white leading-snug">FPT PolySchool Đà Nẵng</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Logo Frame -->
+                        <div class="lg:col-span-5 reveal-up" style="transition-delay: 100ms;">
+                            <div
+                                class="rounded-[2rem] bg-white p-6 sm:p-8 shadow-2xl shadow-black/40 border border-white/20 max-w-md mx-auto">
+                                <div class="bg-white rounded-2xl p-4 flex items-center justify-center">
+                                    <img src="assets/images/edunauts-5.jpg" alt="Logo Edunauts Edu Assistant"
+                                        class="w-full max-w-[260px] h-auto object-contain mx-auto">
+                                </div>
+                                <div
+                                    class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs text-textLight">
+                                    <span class="font-medium text-textMain">Nền tảng Trợ lý Học tập AI</span>
+                                    <span
+                                        class="px-2.5 py-1 rounded-full bg-edunauts-50 text-primary font-medium border border-edunauts-200">
+                                        24/7 Learning AI
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI & Scope Overview Strip -->
+            <div class="py-12 sm:py-14 bg-white border-b border-edunauts-100">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <!-- 4 Highlight KPIs -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal-up">
+                        <div class="edunauts-card rounded-2xl p-5">
+                            <p class="font-heading text-2xl sm:text-3xl font-extrabold text-primary mb-1">221 mẫu</p>
+                            <p class="text-xs sm:text-sm font-normal text-textLight leading-relaxed">Khảo sát nhu cầu người dùng sơ cấp</p>
+                        </div>
+                        <div class="edunauts-card rounded-2xl p-5">
+                            <p class="font-heading text-2xl sm:text-3xl font-extrabold text-accent mb-1">99%</p>
+                            <p class="text-xs sm:text-sm font-normal text-textLight leading-relaxed">Độ chính xác mục tiêu bám sát giáo trình</p>
+                        </div>
+                        <div class="edunauts-card rounded-2xl p-5">
+                            <p class="font-heading text-2xl sm:text-3xl font-extrabold text-orange-500 mb-1">~4,7–5 tỷ USD</p>
+                            <p class="text-xs sm:text-sm font-normal text-textLight leading-relaxed">Quy mô thị trường EdTech Việt Nam</p>
+                        </div>
+                        <div class="edunauts-card rounded-2xl p-5">
+                            <p class="font-heading text-2xl sm:text-3xl font-extrabold text-emerald-600 mb-1">~471,6 triệu</p>
+                            <p class="text-xs sm:text-sm font-normal text-textLight leading-relaxed">Số dư tiền mặt tích lũy cuối Năm 2 (VND)</p>
+                        </div>
+                    </div>
+
+                    <!-- Business Model + Scope of Work -->
+                    <div class="grid lg:grid-cols-12 gap-6 reveal-up">
+                        <div class="lg:col-span-5 edunauts-card rounded-3xl p-6 sm:p-7 bg-edunauts-50/70">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span
+                                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-edunauts-600 to-accent text-white flex items-center justify-center shrink-0">
+                                    <i class="fas fa-sitemap"></i>
+                                </span>
+                                <h2 class="font-heading text-lg font-bold text-textMain" style="text-wrap: balance;">
+                                    Mô hình kinh doanh B2B2C
+                                </h2>
+                            </div>
+                            <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                                Nhà trường và giảng viên là đơn vị quyết định chi trả; sinh viên là người dùng cuối.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-7 edunauts-card rounded-3xl p-6 sm:p-7">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span
+                                    class="w-10 h-10 rounded-xl bg-edunauts-100 text-primary flex items-center justify-center shrink-0">
+                                    <i class="fas fa-briefcase"></i>
+                                </span>
+                                <h2 class="font-heading text-lg font-bold text-textMain" style="text-wrap: balance;">
+                                    Phạm vi công việc đảm nhiệm
+                                </h2>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <div class="flex items-center gap-3 rounded-2xl bg-edunauts-50/80 border border-edunauts-100 px-4 py-3">
+                                    <i class="fas fa-magnifying-glass-chart text-primary shrink-0"></i>
+                                    <span class="text-sm font-normal text-textMain">Nghiên cứu thị trường &amp; khảo sát người dùng</span>
+                                </div>
+                                <div class="flex items-center gap-3 rounded-2xl bg-edunauts-50/80 border border-edunauts-100 px-4 py-3">
+                                    <i class="fas fa-chess text-accent shrink-0"></i>
+                                    <span class="text-sm font-normal text-textMain">Xây dựng chiến lược kinh doanh &amp; định vị thương hiệu</span>
+                                </div>
+                                <div class="flex items-center gap-3 rounded-2xl bg-edunauts-50/80 border border-edunauts-100 px-4 py-3">
+                                    <i class="fas fa-route text-orange-500 shrink-0"></i>
+                                    <span class="text-sm font-normal text-textMain">Hoạch định kế hoạch Go-to-Market (GTM)</span>
+                                </div>
+                                <div class="flex items-center gap-3 rounded-2xl bg-edunauts-50/80 border border-edunauts-100 px-4 py-3">
+                                    <i class="fas fa-chart-line text-emerald-600 shrink-0"></i>
+                                    <span class="text-sm font-normal text-textMain">Dự báo tài chính</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: BÀI TOÁN & THẤU HIỂU KHÁCH HÀNG
+        ========================================================== -->
+        <section id="bai-toan" class="py-16 sm:py-20 bg-edunauts-50 border-b border-edunauts-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12 reveal-up">
+                    <span
+                        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-white text-primary border border-edunauts-200 mb-3">
+                        02 · Problem &amp; Insights
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-black text-textMain leading-tight mb-3"
+                        style="text-wrap: balance;">
+                        Bài Toán &amp; Thấu Hiểu Khách Hàng
+                    </h2>
+                    <p class="text-sm sm:text-base font-normal text-textLight leading-relaxed">
+                        Tổng hợp các phát hiện trọng tâm từ nghiên cứu thứ cấp và khảo sát sơ cấp trên 221 mẫu.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <!-- Insight 1: Nghịch lý thị trường toàn cầu -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="w-11 h-11 rounded-2xl bg-gradient-to-br from-edunauts-600 to-accent text-white flex items-center justify-center shrink-0">
+                                        <i class="fas fa-globe"></i>
+                                    </span>
+                                    <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain"
+                                        style="text-wrap: balance;">
+                                        Nghịch lý thị trường toàn cầu
+                                    </h3>
+                                </div>
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-medium bg-edunauts-50 text-primary border border-edunauts-200 whitespace-nowrap">
+                                    Nghiên cứu thứ cấp
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 mb-5">
+                                <div class="rounded-2xl bg-edunauts-50 border border-edunauts-100 p-4">
+                                    <p class="font-heading text-2xl sm:text-3xl font-extrabold text-primary mb-1">86%</p>
+                                    <p class="text-xs font-normal text-textLight leading-snug">Sinh viên đã sử dụng AI trong học tập</p>
+                                </div>
+                                <div class="rounded-2xl bg-orange-50/80 border border-orange-200 p-4">
+                                    <p class="font-heading text-2xl sm:text-3xl font-extrabold text-orange-600 mb-1">80%</p>
+                                    <p class="text-xs font-normal text-textLight leading-snug">Đánh giá công cụ đại trà chưa đáp ứng nhu cầu thực tế</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            86% sinh viên đã sử dụng AI trong học tập, nhưng 80% đánh giá các công cụ đại trà (như ChatGPT, Google) chưa đáp ứng đúng nhu cầu thực tế do thiếu bám sát giáo trình và tiến độ cá nhân.
+                        </p>
+                    </article>
+
+                    <!-- Insight 2: Nỗi đau của Sinh viên -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up"
+                        style="transition-delay: 80ms;">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center shrink-0">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </span>
+                                    <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain"
+                                        style="text-wrap: balance;">
+                                        Nỗi đau của Sinh viên
+                                    </h3>
+                                </div>
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-accent border border-blue-200 whitespace-nowrap">
+                                    Khảo sát 221 mẫu
+                                </span>
+                            </div>
+
+                            <!-- Visual comparison bar: 197 vs 53 (3.7x) -->
+                            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 mb-5 space-y-3">
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <span class="text-textMain font-medium">Tần suất tìm kiếm trợ giúp</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700 font-medium">Gấp 3,7 lần</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div>
+                                        <div class="flex justify-between text-xs text-textLight mb-1">
+                                            <span>Google / ChatGPT</span>
+                                            <span class="text-textMain font-medium">197 lượt</span>
+                                        </div>
+                                        <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                                            <div class="h-full rounded-full bg-gradient-to-r from-edunauts-600 to-accent" style="width: 100%;"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs text-textLight mb-1">
+                                            <span>Hỏi trực tiếp giảng viên</span>
+                                            <span class="text-textMain font-medium">53 lượt</span>
+                                        </div>
+                                        <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                                            <div class="h-full rounded-full bg-slate-400" style="width: 27%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2.5 mb-4">
+                                <div class="rounded-xl bg-edunauts-50 border border-edunauts-100 px-3 py-2.5 text-center">
+                                    <p class="font-heading text-lg font-extrabold text-primary">57,2%</p>
+                                    <p class="text-[11px] font-normal text-textLight leading-tight">Rời lớp còn thắc mắc</p>
+                                </div>
+                                <div class="rounded-xl bg-edunauts-50 border border-edunauts-100 px-3 py-2.5 text-center">
+                                    <p class="font-heading text-lg font-extrabold text-accent">58%</p>
+                                    <p class="text-[11px] font-normal text-textLight leading-tight">Cần hỗ trợ tức thì</p>
+                                </div>
+                                <div class="rounded-xl bg-edunauts-50 border border-edunauts-100 px-3 py-2.5 text-center">
+                                    <p class="font-heading text-lg font-extrabold text-orange-600">18%</p>
+                                    <p class="text-[11px] font-normal text-textLight leading-tight">Cần giải thích dễ hiểu</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            57,2% rời lớp với thắc mắc chưa được giải đáp; tần suất tìm đến Google/ChatGPT (197 lượt) cao gấp 3,7 lần so với hỏi trực tiếp giảng viên (53 lượt); nhu cầu lớn nhất là hỗ trợ tức thì (58%) và giải thích dễ hiểu (18%).
+                        </p>
+                    </article>
+
+                    <!-- Insight 3: Áp lực của Giảng viên -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-rose-500 text-white flex items-center justify-center shrink-0">
+                                        <i class="fas fa-chalkboard-user"></i>
+                                    </span>
+                                    <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain"
+                                        style="text-wrap: balance;">
+                                        Áp lực của Giảng viên
+                                    </h3>
+                                </div>
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
+                                    92% sẵn sàng dùng AI
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-3 mb-5">
+                                <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-3.5 text-center">
+                                    <p class="font-heading text-2xl font-extrabold text-rose-600 mb-0.5">92%</p>
+                                    <p class="text-[11px] font-normal text-textLight leading-snug">Trả lời tin nhắn ngoài giờ làm việc</p>
+                                </div>
+                                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-center">
+                                    <p class="font-heading text-2xl font-extrabold text-textMain mb-0.5">31%</p>
+                                    <p class="text-[11px] font-normal text-textLight leading-snug">Câu hỏi lặp đi lặp lại</p>
+                                </div>
+                                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-center">
+                                    <p class="font-heading text-2xl font-extrabold text-textMain mb-0.5">27%</p>
+                                    <p class="text-[11px] font-normal text-textLight leading-snug">Câu hỏi sát hạn nộp bài</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            92% phải trả lời sinh viên qua tin nhắn cá nhân ngoài giờ làm việc, chủ yếu xoay quanh câu hỏi lặp lại (31%) và câu hỏi sát hạn nộp bài (27%); đáng chú ý, 92% giảng viên sẵn sàng sử dụng chatbot AI nếu đảm bảo độ chính xác.
+                        </p>
+                    </article>
+
+                    <!-- Insight 4: Khoảng trống của Nhà trường -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up"
+                        style="transition-delay: 80ms;">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-900 text-white flex items-center justify-center shrink-0">
+                                        <i class="fas fa-school"></i>
+                                    </span>
+                                    <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain"
+                                        style="text-wrap: balance;">
+                                        Khoảng trống của Nhà trường
+                                    </h3>
+                                </div>
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">
+                                    Thiếu cảnh báo sớm
+                                </span>
+                            </div>
+
+                            <div class="grid sm:grid-cols-3 gap-3 mb-5">
+                                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+                                    <p class="text-[11px] uppercase tracking-wider font-medium text-slate-500 mb-1">Trong học kỳ</p>
+                                    <p class="text-xs font-normal text-textMain leading-relaxed">Thiếu công cụ đo lường quá trình tiếp thu</p>
+                                </div>
+                                <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-4">
+                                    <p class="text-[11px] uppercase tracking-wider font-medium text-rose-600 mb-1">Cuối học kỳ</p>
+                                    <p class="text-xs font-normal text-textMain leading-relaxed">Mới phát hiện nguy cơ trượt môn khi đã có điểm</p>
+                                </div>
+                                <div class="rounded-2xl bg-edunauts-50 border border-edunauts-200 p-4">
+                                    <p class="text-[11px] uppercase tracking-wider font-medium text-primary mb-1">Giải pháp cần</p>
+                                    <p class="text-xs font-normal text-textMain leading-relaxed">Theo dõi liên tục &amp; cảnh báo can thiệp sớm</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            Thiếu công cụ đo lường và cảnh báo sớm, thường chỉ phát hiện sinh viên có nguy cơ trượt môn khi đã có điểm cuối kỳ.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: GIẢI PHÁP, ĐỊNH VỊ GIÁ TRỊ & GIAO DIỆN THỰC TẾ
+        ========================================================== -->
+        <section id="giai-phap" class="py-16 sm:py-20 bg-white border-b border-edunauts-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12 reveal-up">
+                    <span
+                        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-edunauts-50 text-primary border border-edunauts-200 mb-3">
+                        03 · Solution &amp; Value Proposition
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-black text-textMain leading-tight mb-3"
+                        style="text-wrap: balance;">
+                        Giải Pháp &amp; Định Vị Giá Trị
+                    </h2>
+                    <p class="text-sm sm:text-base font-normal text-textLight leading-relaxed">
+                        Tạo phân khúc khác biệt so với công cụ AI phổ thông và hệ thống LMS truyền thống dựa trên tri thức nội bộ độc quyền.
+                    </p>
+                </div>
+
+                <!-- USP Spotlight Card -->
+                <div class="edunauts-cosmic-card rounded-[2rem] p-7 sm:p-10 text-white mb-10 shadow-xl reveal-up">
+                    <div class="grid lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-8">
+                            <span
+                                class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-orange-300 border border-white/15 mb-4">
+                                <i class="fas fa-microchip"></i>
+                                Điểm khác biệt cốt lõi (USP)
+                            </span>
+                            <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-white mb-3"
+                                style="text-wrap: balance;">
+                                Tri thức nội bộ độc quyền với công nghệ RAG &amp; Fine-tuning
+                            </h3>
+                            <p class="text-sm sm:text-base font-normal text-slate-200/95 leading-relaxed">
+                                Xây dựng hệ thống trợ lý dựa trên Tri thức nội bộ độc quyền thông qua công nghệ RAG &amp; Fine-tuning trực tiếp trên giáo trình, đề cương môn học (syllabus), thang chấm điểm (rubric) và bài giảng của từng trường.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+                            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-center">
+                                <i class="fas fa-book-open text-cyan-300 mb-1.5"></i>
+                                <p class="text-xs font-medium text-white">Giáo trình môn học</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-center">
+                                <i class="fas fa-list-check text-violet-300 mb-1.5"></i>
+                                <p class="text-xs font-medium text-white">Đề cương (Syllabus)</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-center">
+                                <i class="fas fa-scale-balanced text-orange-300 mb-1.5"></i>
+                                <p class="text-xs font-medium text-white">Thang chấm (Rubric)</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-center">
+                                <i class="fas fa-person-chalkboard text-emerald-300 mb-1.5"></i>
+                                <p class="text-xs font-medium text-white">Bài giảng nội bộ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-Column Stakeholder Value Cards -->
+                <div class="grid lg:grid-cols-3 gap-6 mb-14">
+                    <!-- Sinh viên -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col reveal-up">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span
+                                class="w-11 h-11 rounded-2xl bg-edunauts-50 text-primary border border-edunauts-200 flex items-center justify-center shrink-0">
+                                <i class="fas fa-user-graduate"></i>
+                            </span>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-medium bg-edunauts-50 text-primary border border-edunauts-200">
+                                Chính xác tới 99% · 24/7
+                            </span>
+                        </div>
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain mb-2.5"
+                            style="text-wrap: balance;">
+                            Giá trị cho Sinh viên
+                        </h3>
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            Hỗ trợ giải đáp 24/7 với độ chính xác mục tiêu lên tới 99% bám sát chương trình học, phân tích điểm mạnh/yếu, đề xuất lộ trình học tập cá nhân hóa và nhắc deadline.
+                        </p>
+                    </article>
+
+                    <!-- Giảng viên -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col reveal-up"
+                        style="transition-delay: 80ms;">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span
+                                class="w-11 h-11 rounded-2xl bg-blue-50 text-accent border border-blue-200 flex items-center justify-center shrink-0">
+                                <i class="fas fa-chalkboard-user"></i>
+                            </span>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-accent border border-blue-200">
+                                Giảm 80% ngoài giờ
+                            </span>
+                        </div>
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain mb-2.5"
+                            style="text-wrap: balance;">
+                            Giá trị cho Giảng viên
+                        </h3>
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            Giảm tới 80% khối lượng phản hồi ngoài giờ, tiết kiệm 15–30% thời gian chấm bài/trả lời câu hỏi lặp và cung cấp dashboard báo cáo định lượng để điều chỉnh bài giảng.
+                        </p>
+                    </article>
+
+                    <!-- Nhà trường -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col reveal-up"
+                        style="transition-delay: 160ms;">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span
+                                class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0">
+                                <i class="fas fa-shield-halved"></i>
+                            </span>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                NĐ 13/2023/NĐ-CP
+                            </span>
+                        </div>
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain mb-2.5"
+                            style="text-wrap: balance;">
+                            Giá trị cho Nhà trường
+                        </h3>
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            Cảnh báo sớm nguy cơ sinh viên sa sút để can thiệp kịp thời, nâng cao chất lượng đào tạo, đồng thời tuân thủ nghiêm ngặt quy định bảo vệ dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Interactive Product Showcase -->
+                <div id="edunautsShowcase"
+                    class="rounded-[2rem] bg-edunauts-50/70 border border-edunauts-200 p-5 sm:p-8 shadow-sm reveal-up">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-widest text-primary mb-1">Giao diện sản phẩm thực tế</p>
+                            <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain"
+                                style="text-wrap: balance;">
+                                Nền tảng Sinh viên &amp; Cổng Giảng viên Edunauts
+                            </h3>
+                        </div>
+
+                        <div class="flex items-center gap-2.5">
+                            <span id="edunautsCounter"
+                                class="px-3 py-1.5 rounded-full bg-white border border-edunauts-200 text-xs font-semibold text-primary">
+                                1 / 4
+                            </span>
+                            <button type="button" id="edunautsPrev" aria-label="Ảnh trước"
+                                class="w-9 h-9 rounded-full bg-white border border-edunauts-200 text-textMain hover:bg-primary hover:text-white hover:border-primary transition-colors flex items-center justify-center">
+                                <i class="fas fa-chevron-left text-xs"></i>
+                            </button>
+                            <button type="button" id="edunautsNext" aria-label="Ảnh tiếp theo"
+                                class="w-9 h-9 rounded-full bg-white border border-edunauts-200 text-textMain hover:bg-primary hover:text-white hover:border-primary transition-colors flex items-center justify-center">
+                                <i class="fas fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Browser Frame -->
+                    <div class="rounded-2xl bg-white border border-edunauts-200 overflow-hidden shadow-md">
+                        <div class="px-4 py-2.5 bg-slate-50 border-b border-edunauts-100 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                <span id="edunautsUrl"
+                                    class="ml-2 px-3 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-textLight truncate max-w-[240px] sm:max-w-xs">
+                                    edunauts.edu.vn
+                                </span>
+                            </div>
+                            <a id="edunautsOpenFull" href="assets/images/edunauts-3.jpg" target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:text-edunauts-700 whitespace-nowrap">
+                                <i class="fas fa-expand text-[11px]"></i>
+                                <span>Xem lớn</span>
+                            </a>
+                        </div>
+
+                        <div class="p-4 sm:p-6 bg-[#0F0B22] flex items-center justify-center">
+                            <img id="edunautsMainImg" src="assets/images/edunauts-3.jpg"
+                                alt="Trang chủ giới thiệu Edunauts – Edu Assistant"
+                                class="w-auto max-w-full max-h-[440px] sm:max-h-[500px] object-contain mx-auto rounded-xl">
+                        </div>
+
+                        <div class="px-5 py-4 bg-white border-t border-edunauts-100 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <p id="edunautsSlideTitle" class="font-heading text-sm sm:text-base font-bold text-textMain">
+                                    01. Trang chủ Edu Assistant — 6 Tính năng AI lõi
+                                </p>
+                                <p id="edunautsSlideCaption" class="text-xs sm:text-sm font-normal text-textLight mt-0.5">
+                                    Giới thiệu trợ lý học tập AI 24/7 với các tính năng giải đáp, phân tích tiến độ, nhắc deadline và lộ trình cá nhân hóa.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Thumbnail Switchers -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4">
+                        <button type="button"
+                            class="edunauts-thumb is-active rounded-2xl p-2.5 text-left"
+                            data-index="0"
+                            data-img="assets/images/edunauts-3.jpg"
+                            data-url="edunauts.edu.vn"
+                            data-title="01. Trang chủ Edu Assistant — 6 Tính năng AI lõi"
+                            data-caption="Giới thiệu trợ lý học tập AI 24/7 với các tính năng giải đáp, phân tích tiến độ, nhắc deadline và lộ trình cá nhân hóa.">
+                            <div class="aspect-[16/10] rounded-xl overflow-hidden bg-[#0F0B22] mb-2">
+                                <img src="assets/images/edunauts-3.jpg" alt="Trang chủ Edu Assistant"
+                                    class="w-full h-full object-cover object-center">
+                            </div>
+                            <p class="text-xs font-medium text-textMain truncate">01. Trang chủ Edu Assistant</p>
+                        </button>
+
+                        <button type="button"
+                            class="edunauts-thumb rounded-2xl p-2.5 text-left"
+                            data-index="1"
+                            data-img="assets/images/edunauts-4.jpg"
+                            data-url="instructor.edunauts.edu.vn/lop-hoc"
+                            data-title="02. Cổng Giảng viên — Quản lý lớp học"
+                            data-caption="Quản lý danh sách lớp học, lịch trình giảng dạy, môn học và tổng quan sĩ số sinh viên trong kỳ.">
+                            <div class="aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-2">
+                                <img src="assets/images/edunauts-4.jpg" alt="Quản lý lớp học Giảng viên"
+                                    class="w-full h-full object-cover object-top">
+                            </div>
+                            <p class="text-xs font-medium text-textMain truncate">02. Quản lý lớp học</p>
+                        </button>
+
+                        <button type="button"
+                            class="edunauts-thumb rounded-2xl p-2.5 text-left"
+                            data-index="2"
+                            data-img="assets/images/edunauts-1.jpg"
+                            data-url="instructor.edunauts.edu.vn/bao-cao"
+                            data-title="03. Báo cáo Kết quả Phân tích &amp; Định hướng Phát triển"
+                            data-caption="Phân tách trực quan Điểm mạnh, Điểm yếu và Đề xuất phát triển cho từng sinh viên theo môn học.">
+                            <div class="aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-2">
+                                <img src="assets/images/edunauts-1.jpg" alt="Báo cáo phân tích sinh viên"
+                                    class="w-full h-full object-cover object-top">
+                            </div>
+                            <p class="text-xs font-medium text-textMain truncate">03. Báo cáo Phân tích AI</p>
+                        </button>
+
+                        <button type="button"
+                            class="edunauts-thumb rounded-2xl p-2.5 text-left"
+                            data-index="3"
+                            data-img="assets/images/edunauts-2.jpg"
+                            data-url="instructor.edunauts.edu.vn/bao-cao"
+                            data-title="04. Chi tiết Đánh giá Cá nhân hóa Sinh viên"
+                            data-caption="Dashboard phân tích định lượng giúp giảng viên theo sát năng lực từng học viên và kịp thời hỗ trợ.">
+                            <div class="aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-2">
+                                <img src="assets/images/edunauts-2.jpg" alt="Chi tiết đánh giá sinh viên"
+                                    class="w-full h-full object-cover object-center">
+                            </div>
+                            <p class="text-xs font-medium text-textMain truncate">04. Chi tiết Đánh giá SV</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: TƯ DUY CHIẾN LƯỢC & PHÂN TÍCH THỊ TRƯỜNG
+        ========================================================== -->
+        <section id="chien-luoc" class="py-16 sm:py-20 bg-edunauts-50 border-b border-edunauts-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12 reveal-up">
+                    <span
+                        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-white text-primary border border-edunauts-200 mb-3">
+                        04 · Strategy &amp; Frameworks
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-black text-textMain leading-tight mb-3"
+                        style="text-wrap: balance;">
+                        Tư Duy Chiến Lược &amp; Phân Tích Thị Trường
+                    </h2>
+                    <p class="text-sm sm:text-base font-normal text-textLight leading-relaxed">
+                        Các kết luận chiến lược trọng tâm rút ra từ mô hình phân tích quy mô thị trường, PESTEL, Porter's 5 Forces, VRIO, SWOT/TOWS và Business Model Canvas.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <!-- Strategy 1: Market Sizing & PESTEL -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col reveal-up">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-edunauts-50 text-primary border border-edunauts-200">
+                                Market Sizing &amp; PESTEL
+                            </span>
+                            <i class="fas fa-chart-pie text-primary"></i>
+                        </div>
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain mb-4"
+                            style="text-wrap: balance;">
+                            Quy mô &amp; Xu hướng
+                        </h3>
+
+                        <div class="grid grid-cols-2 gap-2.5 mb-5">
+                            <div class="rounded-xl bg-edunauts-50 border border-edunauts-100 p-3">
+                                <p class="font-heading text-base font-extrabold text-primary">~4,7–5 tỷ USD</p>
+                                <p class="text-[11px] font-normal text-textLight">EdTech Việt Nam</p>
+                            </div>
+                            <div class="rounded-xl bg-edunauts-50 border border-edunauts-100 p-3">
+                                <p class="font-heading text-base font-extrabold text-accent">11–13%</p>
+                                <p class="text-[11px] font-normal text-textLight">CAGR dự báo</p>
+                            </div>
+                            <div class="rounded-xl bg-edunauts-50 border border-edunauts-100 p-3">
+                                <p class="font-heading text-base font-extrabold text-textMain">&gt; 2,9 triệu</p>
+                                <p class="text-[11px] font-normal text-textLight">Sinh viên cả nước</p>
+                            </div>
+                            <div class="rounded-xl bg-edunauts-50 border border-edunauts-100 p-3">
+                                <p class="font-heading text-base font-extrabold text-orange-600">242 trường</p>
+                                <p class="text-[11px] font-normal text-textLight">Đại học &amp; Cao đẳng</p>
+                            </div>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            Khai thác thị trường EdTech Việt Nam quy mô ~4,7–5 tỷ USD (CAGR dự báo 11–13%, hơn 2,9 triệu sinh viên và 242 trường ĐH/CĐ), đón đầu Đề án Chuyển đổi số giáo dục, Chiến lược AI Quốc gia và xu hướng Giáo dục xanh (Green Education).
+                        </p>
+                    </article>
+
+                    <!-- Strategy 2: Porter's 5 Forces & VRIO -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col reveal-up"
+                        style="transition-delay: 80ms;">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-accent border border-blue-200">
+                                Porter's 5 Forces &amp; VRIO
+                            </span>
+                            <i class="fas fa-award text-accent"></i>
+                        </div>
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain mb-4"
+                            style="text-wrap: balance;">
+                            Lợi thế cạnh tranh bền vững
+                        </h3>
+
+                        <div class="rounded-2xl bg-gradient-to-br from-edunauts-50 to-blue-50 border border-edunauts-200 p-4 mb-5">
+                            <p class="text-xs font-medium text-primary mb-1">Tài nguyên hiếm &amp; khó sao chép</p>
+                            <p class="text-sm font-medium text-textMain leading-snug">
+                                Case study &amp; dữ liệu triển khai thực tế tại FPT PolySchool Đà Nẵng
+                            </p>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            Giải quyết rào cản cạnh tranh khốc liệt bằng việc sở hữu case study và dữ liệu triển khai thực tế tại FPT PolySchool Đà Nẵng — nguồn lực hiếm và khó sao chép giúp xây dựng niềm tin với các trường đối tác tiếp theo.
+                        </p>
+                    </article>
+
+                    <!-- Strategy 3: SWOT/TOWS & BMC -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col reveal-up"
+                        style="transition-delay: 160ms;">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200">
+                                SWOT/TOWS &amp; BMC
+                            </span>
+                            <i class="fas fa-layer-group text-orange-500"></i>
+                        </div>
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain mb-4"
+                            style="text-wrap: balance;">
+                            Định hướng tăng trưởng
+                        </h3>
+
+                        <div class="space-y-2 mb-5">
+                            <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-textMain">
+                                Chiến lược ngách giáo trình nội bộ từng trường
+                            </div>
+                            <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-textMain">
+                                Tối ưu chi phí với multi-cloud / RAG caching
+                            </div>
+                            <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-textMain">
+                                Dòng tiền định kỳ Subscription B2B2C + Upsell
+                            </div>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            Tránh cạnh tranh trực diện về giá với các nền tảng đại chúng bằng chiến lược đánh vào thị trường ngách (giáo trình nội bộ từng trường), tối ưu chi phí vận hành bằng mô hình đa nhà cung cấp (multi-cloud/RAG caching) và tạo dòng tiền định kỳ qua gói thuê bao (Subscription B2B2C) kết hợp nâng cấp tính năng cao cấp (upsell).
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 5: KẾ HOẠCH GO-TO-MARKET, LỘ TRÌNH & TÀI CHÍNH
+        ========================================================== -->
+        <section id="lo-trinh" class="py-16 sm:py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12 reveal-up">
+                    <span
+                        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-edunauts-50 text-primary border border-edunauts-200 mb-3">
+                        05 · Execution &amp; Financial Projection
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-black text-textMain leading-tight mb-3"
+                        style="text-wrap: balance;">
+                        Kế Hoạch Go-to-Market, Lộ Trình &amp; Tài Chính
+                    </h2>
+                    <p class="text-sm sm:text-base font-normal text-textLight leading-relaxed">
+                        Lộ trình triển khai 3 giai đoạn từ MVP đến thương mại hóa cùng dự báo dòng tiền 2 năm đầu.
+                    </p>
+                </div>
+
+                <!-- 3-Phase Roadmap Grid -->
+                <div class="grid lg:grid-cols-3 gap-6 mb-12">
+                    <!-- Phase 1 -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-semibold bg-edunauts-50 text-primary border border-edunauts-200">
+                                    Giai đoạn 1
+                                </span>
+                                <span class="text-xs font-medium text-textLight">07/2025 – 09/2025</span>
+                            </div>
+                            <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain mb-3"
+                                style="text-wrap: balance;">
+                                Thử nghiệm MVP
+                            </h3>
+                            <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed mb-5">
+                                Ra mắt 3 tính năng lõi (Chatbot RAG cơ bản, Upload tài liệu, Dashboard tiến độ), mục tiêu độ chính xác AI trên 85%.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-edunauts-100 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-edunauts-50 text-primary">3 tính năng lõi</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700">Độ chính xác AI &gt; 85%</span>
+                        </div>
+                    </article>
+
+                    <!-- Phase 2 -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up"
+                        style="transition-delay: 80ms;">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-accent border border-blue-200">
+                                    Giai đoạn 2
+                                </span>
+                                <span class="text-xs font-medium text-textLight">09/2025 – 12/2025</span>
+                            </div>
+                            <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain mb-3"
+                                style="text-wrap: balance;">
+                                Pilot mở rộng &amp; Chứng minh ROI
+                            </h3>
+                            <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed mb-5">
+                                Fine-tuning theo dữ liệu thực tế; tổ chức Roadshow giới thiệu gói dùng thử 7 ngày tại FPT PolySchool Đà Nẵng và ưu đãi giảm 30% cho 10 giảng viên đầu tiên; KPI đạt tối thiểu 1 hợp đồng pilot, 200 sinh viên hoạt động tích cực và tỷ lệ giữ chân (retention rate) sau 3 tháng &gt; 60%.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-edunauts-100 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-accent">≥ 1 hợp đồng pilot</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-accent">200 SV tích cực</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700">Retention &gt; 60%</span>
+                        </div>
+                    </article>
+
+                    <!-- Phase 3 -->
+                    <article class="edunauts-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up"
+                        style="transition-delay: 160ms;">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200">
+                                    Giai đoạn 3
+                                </span>
+                                <span class="text-xs font-medium text-textLight">01/2026 – 06/2026</span>
+                            </div>
+                            <h3 class="font-heading text-lg sm:text-xl font-bold text-textMain mb-3"
+                                style="text-wrap: balance;">
+                                Thương mại hóa &amp; Mở rộng
+                            </h3>
+                            <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed mb-5">
+                                Triển khai gói Premium, đẩy mạnh marketing đa kênh và nhân rộng sang 5–10 trường đại học; mục tiêu tăng trưởng người dùng 20%/tháng và retention rate ≥ 70% sau 6 tháng.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-edunauts-100 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-orange-50 text-orange-700">5–10 trường ĐH</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-orange-50 text-orange-700">+20% user/tháng</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700">Retention ≥ 70%</span>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Financial Feasibility Dashboard Card -->
+                <div class="edunauts-cosmic-card rounded-[2rem] p-7 sm:p-10 text-white shadow-xl reveal-up">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
+                        <div>
+                            <span
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-cyan-200 border border-white/15 mb-2">
+                                <i class="fas fa-coins text-amber-300"></i>
+                                Dự báo 2 năm
+                            </span>
+                            <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-white"
+                                style="text-wrap: balance;">
+                                Tính khả thi tài chính
+                            </h3>
+                        </div>
+                        <span class="px-4 py-2 rounded-2xl bg-white/10 border border-white/15 text-xs sm:text-sm text-violet-100">
+                            Vốn đầu tư ban đầu: 150 triệu VND
+                        </span>
+                    </div>
+
+                    <!-- 4 Financial Metrics -->
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
+                        <div class="rounded-2xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm">
+                            <p class="text-xs font-medium text-violet-200 mb-1">Vốn đầu tư ban đầu</p>
+                            <p class="font-heading text-2xl font-extrabold text-white">150 triệu</p>
+                            <p class="text-xs text-slate-300 mt-1">VND khởi tạo MVP &amp; Pilot</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm">
+                            <p class="text-xs font-medium text-cyan-200 mb-1">Doanh thu Tháng 2 Năm 1</p>
+                            <p class="font-heading text-2xl font-extrabold text-cyan-300">~22,5 triệu</p>
+                            <p class="text-xs text-slate-300 mt-1">VND/tháng giai đoạn khởi đầu</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm">
+                            <p class="text-xs font-medium text-orange-200 mb-1">Doanh thu Tháng 12 Năm 2</p>
+                            <p class="font-heading text-2xl font-extrabold text-orange-300">~101 triệu</p>
+                            <p class="text-xs text-slate-300 mt-1">VND/tháng tăng trưởng đều</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm">
+                            <p class="text-xs font-medium text-emerald-200 mb-1">Tiền mặt tích lũy cuối Năm 2</p>
+                            <p class="font-heading text-2xl font-extrabold text-emerald-300">~471,6 triệu</p>
+                            <p class="text-xs text-slate-300 mt-1">VND (Cuối Năm 1: ~113,3 triệu)</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Trajectory Bars -->
+                    <div class="grid md:grid-cols-2 gap-5 mb-6">
+                        <div class="rounded-2xl bg-white/5 border border-white/15 p-5 space-y-3.5">
+                            <p class="text-sm font-semibold text-white">Tăng trưởng doanh thu tháng</p>
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-200 mb-1">
+                                    <span>Tháng 2 Năm 1</span>
+                                    <span>~22,5 triệu VND</span>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="h-full rounded-full bg-cyan-400" style="width: 22%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-200 mb-1">
+                                    <span>Tháng 12 Năm 2</span>
+                                    <span>~101 triệu VND</span>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-orange-400" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/5 border border-white/15 p-5 space-y-3.5">
+                            <p class="text-sm font-semibold text-white">Số dư tiền mặt tích lũy</p>
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-200 mb-1">
+                                    <span>Cuối Năm 1</span>
+                                    <span>~113,3 triệu VND</span>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="h-full rounded-full bg-violet-400" style="width: 24%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-200 mb-1">
+                                    <span>Cuối Năm 2</span>
+                                    <span>~471,6 triệu VND</span>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-violet-400 to-emerald-400" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-[15px] font-normal text-slate-200/95 leading-relaxed">
+                        Với vốn đầu tư ban đầu 150 triệu VND, doanh thu dự kiến tăng trưởng đều từ ~22,5 triệu VND (Tháng 2 Năm 1) lên ~101 triệu VND (Tháng 12 Năm 2), đưa số dư tiền mặt tích lũy đạt ~113,3 triệu VND cuối Năm 1 và ~471,6 triệu VND cuối Năm 2.
+                    </p>
+                </div>
+
+                <!-- Bottom CTA -->
+                <div class="mt-12 text-center reveal-up">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-3">
+                        <a href="/"
+                            class="px-6 py-3 rounded-full bg-edunauts-50 text-primary font-semibold text-sm border border-edunauts-200 hover:bg-edunauts-100 transition-colors inline-flex items-center gap-2">
+                            <i class="fas fa-arrow-left text-xs"></i>
+                            <span>Quay lại Portfolio</span>
+                        </a>
+                        <a href="/#lien-he"
+                            class="px-6 py-3 rounded-full text-white font-semibold text-sm shadow-lg shadow-edunauts-500/25 hover:opacity-95 transition-opacity inline-flex items-center gap-2"
+                            style="background: linear-gradient(135deg, #5B21B6, #6D28D9, #2563EB);">
+                            <span>Liên hệ với tôi</span>
+                            <i class="fas fa-paper-plane text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="py-8 bg-edunauts-950 text-center text-slate-400 text-xs border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4">
+            &copy; 2026 Trần Thị Hồng Ánh. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Floating Back To Top Button -->
+    <button id="backToTop" type="button" aria-label="Lên đầu trang"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full text-white shadow-lg shadow-edunauts-600/30 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300"
+        style="background: linear-gradient(135deg, #6D28D9, #2563EB);">
+        <i class="fas fa-arrow-up text-sm"></i>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Activate Hero blocks immediately
+            document.querySelectorAll('#tong-quan .reveal-up').forEach(function (el) {
+                el.classList.add('active');
+            });
+
+            // Scroll reveal
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-up').forEach(function (el) {
+                if (!el.classList.contains('active')) {
+                    observer.observe(el);
+                }
+            });
+
+            // Sticky navbar & Back-to-top
+            var navbar = document.getElementById('navbar-case');
+            var backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 32) {
+                    navbar.classList.add('navbar-case-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-case-scrolled');
+                }
+
+                if (window.scrollY > 400) {
+                    backToTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+                } else {
+                    backToTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+                }
+            });
+
+            backToTop.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Interactive Product Showcase
+            var thumbs = Array.from(document.querySelectorAll('#edunautsShowcase .edunauts-thumb'));
+            var mainImg = document.getElementById('edunautsMainImg');
+            var urlEl = document.getElementById('edunautsUrl');
+            var openFullEl = document.getElementById('edunautsOpenFull');
+            var titleEl = document.getElementById('edunautsSlideTitle');
+            var captionEl = document.getElementById('edunautsSlideCaption');
+            var counterEl = document.getElementById('edunautsCounter');
+            var prevBtn = document.getElementById('edunautsPrev');
+            var nextBtn = document.getElementById('edunautsNext');
+            var currentIndex = 0;
+
+            function setSlide(index) {
+                if (!thumbs.length) return;
+                currentIndex = (index + thumbs.length) % thumbs.length;
+                var activeThumb = thumbs[currentIndex];
+
+                thumbs.forEach(function (btn, idx) {
+                    btn.classList.toggle('is-active', idx === currentIndex);
+                });
+
+                var imgSrc = activeThumb.getAttribute('data-img');
+                var imgUrl = activeThumb.getAttribute('data-url');
+                var slideTitle = activeThumb.getAttribute('data-title');
+                var slideCaption = activeThumb.getAttribute('data-caption');
+
+                mainImg.src = imgSrc;
+                mainImg.alt = slideTitle;
+                urlEl.textContent = imgUrl;
+                openFullEl.href = imgSrc;
+                titleEl.textContent = slideTitle;
+                captionEl.textContent = slideCaption;
+                counterEl.textContent = (currentIndex + 1) + ' / ' + thumbs.length;
+            }
+
+            thumbs.forEach(function (btn, idx) {
+                btn.addEventListener('click', function () {
+                    setSlide(idx);
+                });
+            });
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function () {
+                    setSlide(currentIndex - 1);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function () {
+                    setSlide(currentIndex + 1);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
