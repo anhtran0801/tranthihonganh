@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Ensure hero content is visible immediately on mobile & desktop
-    document.querySelectorAll('#hero .reveal-up, #hero .reveal-left, #hero .reveal-right').forEach((el) => {
+    document.querySelectorAll('#trang-chu .reveal-up, #trang-chu .reveal-left, #trang-chu .reveal-right').forEach((el) => {
         el.classList.add('active');
     });
 
