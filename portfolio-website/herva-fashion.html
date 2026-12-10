@@ -29,7 +29,7 @@
             });
         }
     </script>
-    <meta name="description" content="Case Study dự án Herva Fashion - Brand Identity & Digital Campaign. Thiết kế thương hiệu thời trang, chiến dịch marketing số và content sáng tạo.">
+    <meta name="description" content="Case Study Xây dựng & Triển khai Kế hoạch Thương mại điện tử Herva Fashion - Hệ sinh thái đa kênh Website, Shopee, TikTok Shop, kiểm toán đối thủ và chiến lược Digital Marketing 4Ps.">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,7 +82,7 @@
     <style>
         /* Hero section */
         .hero-herva {
-            background: linear-gradient(160deg, #FBF8F4 0%, #F5EDE3 30%, #EBD9C8 60%, #DFC3A8 100%);
+            background: linear-gradient(160deg, #FBF8F4 0%, #F5EDE3 35%, #EBD9C8 70%, #DFC3A8 100%);
         }
 
         /* Floating decorative animation */
@@ -97,68 +97,30 @@
         .float-slow { animation: float-slow 8s ease-in-out infinite; }
         .float-reverse { animation: float-reverse 7s ease-in-out infinite; }
 
-        /* Gradient text */
-        .gradient-text-herva {
-            background: linear-gradient(135deg, #5E4630 0%, #96744A 50%, #C4A882 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Color swatch hover */
-        .color-swatch {
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
-        }
-        .color-swatch:hover {
-            transform: translateY(-8px) scale(1.05);
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15);
-        }
-
-        /* Image gallery hover */
+        /* Stat & gallery cards */
+        .stat-card,
         .gallery-item {
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
-        }
-        .gallery-item:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 30px 60px -15px rgba(196, 168, 130, 0.35);
-        }
-
-        /* Stat counter animation */
-        .stat-card {
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
         }
         .stat-card:hover {
             transform: translateY(-6px);
             box-shadow: 0 25px 50px -12px rgba(196, 168, 130, 0.3);
         }
-
-        /* Timeline line */
-        .timeline-dot {
-            position: relative;
-        }
-        .timeline-dot::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: -28px;
-            transform: translateY(-50%);
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #C4A882, #96744A);
-            box-shadow: 0 0 0 4px rgba(196, 168, 130, 0.25);
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 60px -15px rgba(196, 168, 130, 0.35);
         }
 
         /* Smooth image zoom on hover */
         .img-zoom-container {
             overflow: hidden;
-            border-radius: 1rem;
+            border-radius: 1.5rem;
         }
         .img-zoom-container img {
             transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
         .img-zoom-container:hover img {
-            transform: scale(1.05);
+            transform: scale(1.04);
         }
 
         /* Back to top button */
@@ -184,661 +146,765 @@
 
         /* Elegant card borders */
         .elegant-border {
-            border: 1px solid rgba(196, 168, 130, 0.25);
+            border: 1px solid rgba(196, 168, 130, 0.28);
         }
         .elegant-border:hover {
-            border-color: rgba(196, 168, 130, 0.5);
+            border-color: rgba(196, 168, 130, 0.55);
         }
     </style>
 </head>
 
-<body class="bg-background font-sans text-textMain antialiased leading-relaxed">
+<body class="bg-background font-sans text-herva-900 antialiased leading-relaxed">
 
+    <!-- Sticky Compact Case Study Topbar -->
+    <header id="navbar-case" class="fixed top-0 inset-x-0 z-50 backdrop-blur-md border-b border-herva-200/70 transition-all duration-300" style="background-color: rgba(251, 248, 244, 0.9);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white text-herva-900 text-xs sm:text-sm font-bold shadow-sm border border-herva-200 hover:bg-herva-100 hover:-translate-x-0.5 transition-all duration-300">
+                <i class="fas fa-arrow-left text-herva-600"></i>
+                <span>Quay lại Portfolio</span>
+            </a>
 
+            <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-herva-800/80">
+                <a href="#tong-quan" class="hover:text-herva-600 transition-colors">Tổng quan</a>
+                <a href="#dinh-vi" class="hover:text-herva-600 transition-colors">Định vị</a>
+                <a href="#doi-thu" class="hover:text-herva-600 transition-colors">Đối thủ</a>
+                <a href="#trien-khai" class="hover:text-herva-600 transition-colors">Triển khai</a>
+                <a href="#marketing-4ps" class="hover:text-herva-600 transition-colors">4Ps</a>
+                <a href="#de-xuat" class="hover:text-herva-600 transition-colors">Đề xuất</a>
+            </nav>
+
+            <span class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-herva-100 text-herva-800 text-xs font-bold border border-herva-200">
+                <span class="w-2 h-2 rounded-full bg-herva-600"></span>
+                E-Commerce Case Study
+            </span>
+        </div>
+    </header>
 
     <main>
 
         <!-- ===== HERO SECTION ===== -->
-        <section class="hero-herva relative min-h-screen flex items-center overflow-hidden pt-16">
+        <section class="hero-herva relative min-h-[92vh] flex items-center overflow-hidden pt-24 pb-12 lg:pt-28 lg:pb-16">
             <!-- Decorative Elements -->
-            <div class="absolute top-20 right-10 w-72 h-72 bg-herva-300/40 rounded-full blur-3xl float-slow"></div>
-            <div class="absolute bottom-20 left-10 w-96 h-96 bg-herva-200/50 rounded-full blur-3xl float-reverse"></div>
-            <div class="absolute top-1/3 left-1/4 w-48 h-48 bg-herva-400/15 rounded-full blur-2xl float-slow" style="animation-delay: 2s;"></div>
-            <div class="absolute bottom-1/4 right-1/4 w-32 h-32 bg-herva-300/20 rounded-full blur-2xl float-reverse" style="animation-delay: 3s;"></div>
+            <div class="absolute top-20 right-10 w-72 h-72 bg-herva-300/40 rounded-full blur-3xl float-slow pointer-events-none"></div>
+            <div class="absolute bottom-20 left-10 w-96 h-96 bg-herva-200/50 rounded-full blur-3xl float-reverse pointer-events-none"></div>
+            <div class="absolute top-1/3 left-1/4 w-48 h-48 bg-herva-400/15 rounded-full blur-2xl float-slow pointer-events-none" style="animation-delay: 2s;"></div>
 
             <!-- Subtle pattern overlay -->
-            <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle at 2px 2px, #5E4630 1px, transparent 0); background-size: 32px 32px;"></div>
+            <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #5E4630 1px, transparent 0); background-size: 32px 32px;"></div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-                    
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+
                     <!-- Left Content -->
-                    <div class="reveal-up">
-                        <div class="flex items-center gap-3 mb-6">
+                    <div class="reveal-up active">
+                        <div class="flex items-center gap-3 mb-5">
                             <div class="w-10 h-1 rounded-full bg-herva-600"></div>
-                            <span class="text-herva-700 font-bold uppercase tracking-[0.2em] text-xs">Thương hiệu thời trang</span>
+                            <span class="text-herva-700 font-bold uppercase tracking-[0.2em] text-xs">Xây dựng &amp; Triển khai Kế hoạch Thương mại điện tử</span>
                         </div>
 
-                        <h1 class="font-heading text-6xl sm:text-7xl lg:text-8xl font-black text-herva-900 tracking-tight leading-none mb-2">
+                        <h1 class="font-heading text-5xl sm:text-7xl lg:text-8xl font-black text-herva-900 tracking-tight leading-none mb-2">
                             HERVA
                         </h1>
-                        <h2 class="font-script text-5xl sm:text-6xl lg:text-7xl text-herva-600 mb-8 transform -rotate-2 origin-left inline-block" style="text-shadow: 2px 4px 12px rgba(196,168,130,0.2);">
+                        <h2 class="font-script text-5xl sm:text-6xl lg:text-7xl text-herva-600 mb-6 transform -rotate-2 origin-left inline-block" style="text-shadow: 2px 4px 12px rgba(196,168,130,0.2);">
                             Fashion.
                         </h2>
 
-                        <!-- Info Tags -->
-                        <div class="flex flex-wrap gap-3 mb-4">
-                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold shadow-sm bg-herva-100 text-herva-800">
-                                <i class="fas fa-calendar-alt text-herva-500"></i>
-                                02/2025 - 06/2025
-                            </div>
-                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold shadow-sm bg-emerald-100 text-emerald-700">
-                                <i class="fas fa-star text-emerald-600"></i>
-                                Vị trí: Leader dự án
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-3 mb-4">
-                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold shadow-sm bg-amber-100 text-amber-700">
-                                <i class="fas fa-info-circle"></i>
-                                Dự án thực tế
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-3 mb-8">
-                            <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm bg-herva-100/80 border border-herva-200 text-herva-900">
-                                <i class="fas fa-search text-herva-500"></i>
-                                Branding & Website Development
-                            </div>
+                        <!-- Info Badges -->
+                        <div class="flex flex-wrap gap-2.5 mb-6">
+                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold shadow-sm bg-white text-herva-800 border border-herva-200">
+                                <i class="fas fa-calendar-alt text-herva-600"></i>
+                                05 – 06/2025
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold shadow-sm bg-herva-100 text-herva-900 border border-herva-200">
+                                <i class="fas fa-users text-herva-600"></i>
+                                Dự án nhóm (5 thành viên)
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold shadow-sm bg-white text-herva-800 border border-herva-200">
+                                <i class="fas fa-tag text-herva-600"></i>
+                                Thời trang nữ nội địa (Local Brand)
+                            </span>
                         </div>
 
-                        <!-- Description -->
-                        <p class="text-herva-800/80 text-sm leading-relaxed mb-8 max-w-md font-medium">
-                            Thiết kế nhận diện thương hiệu và xây dựng website thương mại điện tử toàn diện cho thời trang nữ Herva Fashion. Tập trung vào tính thẩm mỹ, trải nghiệm người dùng và chuyển đổi.
+                        <!-- Overview Lead -->
+                        <p class="text-herva-900/80 text-sm sm:text-base leading-relaxed mb-7 max-w-xl font-medium">
+                            Thiết lập hệ sinh thái bán hàng đa kênh (<strong>Website</strong>, <strong>Shopee</strong>, <strong>TikTok Shop</strong>) từ con số 0 cho thương hiệu thời trang nữ Gen Z tại Đà Nẵng, kết hợp phân tích đối thủ, kiểm toán kỹ thuật Website và tối ưu trải nghiệm mua sắm.
                         </p>
 
-                        <!-- Skill/Stat Cards -->
-                        <div class="flex flex-wrap gap-4">
-                            <div class="bg-white rounded-2xl px-6 py-4 shadow-sm text-center min-w-[100px] elegant-border hover:-translate-y-1 transition-transform">
-                                <h4 class="font-bold text-herva-900 text-lg mb-1">BRAND</h4>
-                                <p class="text-[10px] font-bold text-herva-500 uppercase tracking-widest">Nhận diện</p>
-                            </div>
-                            <div class="bg-white rounded-2xl px-6 py-4 shadow-sm text-center min-w-[100px] elegant-border hover:-translate-y-1 transition-transform">
-                                <h4 class="font-bold text-herva-900 text-lg mb-1">WEB</h4>
-                                <p class="text-[10px] font-bold text-herva-500 uppercase tracking-widest">Thiết kế</p>
-                            </div>
-                            <div class="bg-white rounded-2xl px-6 py-4 shadow-sm text-center min-w-[100px] elegant-border hover:-translate-y-1 transition-transform">
-                                <h4 class="font-bold text-herva-900 text-lg mb-1">CONTENT</h4>
-                                <p class="text-[10px] font-bold text-herva-500 uppercase tracking-widest">Sáng tạo</p>
-                            </div>
+                        <!-- Quick Jump Pills -->
+                        <div class="flex flex-wrap gap-3">
+                            <a href="#tong-quan" class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-xs sm:text-sm text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300" style="background: linear-gradient(135deg, #96744A, #5E4630);">
+                                <span>Khám phá Case Study</span>
+                                <i class="fas fa-arrow-down text-xs"></i>
+                            </a>
+                            <a href="#trien-khai" class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-xs sm:text-sm text-herva-900 bg-white/90 border border-herva-200 shadow-sm hover:bg-white hover:-translate-y-0.5 transition-all duration-300">
+                                <i class="fas fa-store text-herva-600"></i>
+                                <span>Xem triển khai đa kênh</span>
+                            </a>
                         </div>
                     </div>
 
                     <!-- Right - Image Container -->
-                    <div class="reveal-right relative">
-                        <div class="bg-white rounded-[32px] p-8 lg:p-12 shadow-2xl relative overflow-hidden group border border-white/50">
-                            <!-- Background solid white for the container to match logo -->
+                    <div class="reveal-right active relative">
+                        <div class="bg-white rounded-[32px] p-8 lg:p-12 shadow-2xl relative overflow-hidden group border border-white/60">
                             <div class="absolute inset-0 bg-white"></div>
-                            
+
                             <!-- Badge -->
                             <div class="absolute top-6 right-6 z-20">
                                 <div class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest text-white shadow-md" style="background: linear-gradient(135deg, #C4A882, #96744A);">
-                                    <i class="fas fa-globe mr-1.5"></i>Thời trang
+                                    <i class="fas fa-map-marker-alt mr-1.5"></i>Local Brand · Đà Nẵng
                                 </div>
                             </div>
-                            
+
                             <!-- Logo image -->
-                            <div class="relative z-10 flex items-center justify-center min-h-[300px] lg:min-h-[400px]">
+                            <div class="relative z-10 flex items-center justify-center min-h-[280px] lg:min-h-[380px]">
                                 <img src="assets/images/herva-5.jpg" alt="Herva Fashion Logo" class="w-full max-w-sm h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-105">
                             </div>
-                            
-                            <!-- Decorative glow in the corner -->
+
+                            <!-- Decorative glow -->
                             <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-herva-300/30 rounded-full blur-3xl"></div>
                         </div>
                     </div>
-                    
+
                 </div>
             </div>
         </section>
 
-        <!-- ===== SECTION 1: TỔNG QUAN & BỐI CẢNH ===== -->
-        <section id="overview" class="py-24 bg-white relative overflow-hidden">
-            <!-- Decorative -->
+        <!-- ===== SECTION 1: TỔNG QUAN DỰ ÁN (KPIs + KÊNH & CÔNG CỤ) ===== -->
+        <section id="tong-quan" class="py-16 sm:py-24 bg-white relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-herva-400 to-transparent opacity-30"></div>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Section Header -->
-                <div class="text-center mb-16 reveal-up">
-                    <div class="inline-flex items-center gap-3 mb-4">
+                <div class="text-center mb-12 sm:mb-14 reveal-up">
+                    <div class="inline-flex items-center gap-3 mb-3">
                         <div class="w-10 h-[2px] bg-herva-400"></div>
                         <span class="text-herva-600 font-bold uppercase tracking-[0.2em] text-xs">Phần 01</span>
                         <div class="w-10 h-[2px] bg-herva-400"></div>
                     </div>
-                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-herva-900 mb-4">Tổng Quan & Bối Cảnh</h2>
-                    <p class="text-herva-700/60 max-w-2xl mx-auto text-lg">Hiểu về thương hiệu, thị trường mục tiêu và bài toán cần giải quyết</p>
+                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-herva-900 mb-3">Tổng Quan Dự Án</h2>
+                    <p class="text-herva-700/70 max-w-2xl mx-auto text-base sm:text-lg">Chỉ số nổi bật, kênh triển khai và bộ công cụ nghiên cứu – tối ưu thương mại điện tử</p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                    <!-- About Brand -->
-                    <div class="reveal-left">
-                        <div class="bg-gradient-to-br from-herva-50 to-herva-100 rounded-3xl p-8 lg:p-10 relative overflow-hidden">
-                            <div class="absolute top-0 right-0 w-40 h-40 bg-herva-200/50 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
-                            <div class="relative z-10">
-                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-herva-500 to-herva-700 flex items-center justify-center mb-6 shadow-lg">
-                                    <i class="fas fa-store text-white text-xl"></i>
-                                </div>
-                                <h3 class="font-heading text-2xl font-black text-herva-900 mb-4">Về Herva Fashion</h3>
-                                <p class="text-herva-800/70 leading-relaxed">
-                                    <strong class="text-herva-900">Herva</strong> hay còn được gọi là (<strong class="text-herva-900">Herva Fashion</strong>). Nhà kinh doanh chuyên cung cấp và buôn bán trong lĩnh vực thời trang nữ. Tên thương hiệu Herva Fashion không chỉ thể hiện lĩnh vực hoạt động trong ngành thời trang, mà còn truyền tải thông điệp về những sản phẩm mang phong cách hiện đại, cá tính và giàu tính thẩm mỹ - đồng hành cùng thế hệ Gen Z trong hành trình thể hiện bản thân, tự tin hơn trong học tập, công việc và cuộc sống hàng ngày.
-                                </p>
+                <!-- 4 Highlight KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10 reveal-up">
+                    <div class="stat-card bg-herva-50 rounded-2xl p-6 elegant-border shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-herva-500 to-herva-700 flex items-center justify-center mb-4 shadow-md">
+                            <i class="fas fa-sitemap text-white text-lg"></i>
+                        </div>
+                        <p class="font-heading text-3xl font-black text-herva-900 mb-1.5">3 Kênh</p>
+                        <p class="text-herva-800/75 text-sm leading-relaxed">Hệ sinh thái bán hàng đồng bộ (Website, Shopee, TikTok Shop)</p>
+                    </div>
+
+                    <div class="stat-card bg-herva-50 rounded-2xl p-6 elegant-border shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-herva-400 to-herva-600 flex items-center justify-center mb-4 shadow-md">
+                            <i class="fas fa-boxes text-white text-lg"></i>
+                        </div>
+                        <p class="font-heading text-3xl font-black text-herva-900 mb-1.5">12 SKUs</p>
+                        <p class="text-herva-800/75 text-sm leading-relaxed">Sản phẩm chuẩn hóa SEO &amp; phân loại biến thể trên Shopee</p>
+                    </div>
+
+                    <div class="stat-card bg-herva-50 rounded-2xl p-6 elegant-border shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-herva-600 to-herva-800 flex items-center justify-center mb-4 shadow-md">
+                            <i class="fab fa-tiktok text-white text-lg"></i>
+                        </div>
+                        <p class="font-heading text-3xl font-black text-herva-900 mb-1.5">1.041+</p>
+                        <p class="text-herva-800/75 text-sm leading-relaxed">Người theo dõi và 312 lượt thích ban đầu trên TikTok Shop</p>
+                    </div>
+
+                    <div class="stat-card bg-herva-50 rounded-2xl p-6 elegant-border shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-herva-700 to-herva-900 flex items-center justify-center mb-4 shadow-md">
+                            <i class="fas fa-laptop-medical text-white text-lg"></i>
+                        </div>
+                        <p class="font-heading text-3xl font-black text-herva-900 mb-1.5">5 Trang</p>
+                        <p class="text-herva-800/75 text-sm leading-relaxed">Phân tích chuyên sâu UX/UI, SEO &amp; hiệu năng Website đối thủ</p>
+                    </div>
+                </div>
+
+                <!-- 2-Column Metadata Bar: Channels & Tools -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal-up">
+                    <!-- Kênh triển khai -->
+                    <div class="bg-gradient-to-br from-herva-50 to-herva-100/70 rounded-2xl p-6 sm:p-7 elegant-border shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm text-herva-700">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <h3 class="font-heading text-lg font-black text-herva-900">Kênh triển khai</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-white rounded-xl p-3.5 border border-herva-200/80">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-herva-600 mb-1"><i class="fas fa-globe mr-1.5"></i>Website</p>
+                                <p class="text-xs font-bold text-herva-900 break-all">herva.hanamatcha.store</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-herva-200/80">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-herva-600 mb-1"><i class="fas fa-shopping-bag mr-1.5"></i>Shopee</p>
+                                <p class="text-xs font-bold text-herva-900">Herva Fashion</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-herva-200/80">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-herva-600 mb-1"><i class="fab fa-tiktok mr-1.5"></i>TikTok Shop</p>
+                                <p class="text-xs font-bold text-herva-900">@herva_strore</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Target Audience & Positioning -->
-                    <div class="space-y-6 reveal-right">
-                        <!-- Positioning Card -->
-                        <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 elegant-border">
-                            <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-herva-400 to-herva-600 flex items-center justify-center shrink-0 shadow-md">
-                                    <i class="fas fa-crosshairs text-white"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-heading font-bold text-herva-900 text-lg mb-2">Định vị thương hiệu</h4>
-                                    <p class="text-herva-800/70 text-sm leading-relaxed mb-3">
-                                        Thời trang nội địa dành cho <strong>nữ Gen Z (18-30 tuổi)</strong> với thông điệp <em class="text-herva-700">"Thời trang không khuôn mẫu - cá tính không giới hạn"</em>.
-                                    </p>
-                                    <ul class="space-y-2">
-                                        <li class="flex items-start gap-2 text-herva-800/70 text-sm">
-                                            <i class="fas fa-check-circle text-herva-500 text-xs mt-1"></i>
-                                            <span>Phong cách mang nét mềm mại, điệu đà nhưng đậm chất riêng, dễ mix & match</span>
-                                        </li>
-                                        <li class="flex items-start gap-2 text-herva-800/70 text-sm">
-                                            <i class="fas fa-check-circle text-herva-500 text-xs mt-1"></i>
-                                            <span>Cân bằng giữa chất lượng hoàn thiện chuẩn chỉnh và mức giá hợp lý cho học sinh, sinh viên</span>
-                                        </li>
-                                        <li class="flex items-start gap-2 text-herva-800/70 text-sm">
-                                            <i class="fas fa-check-circle text-herva-500 text-xs mt-1"></i>
-                                            <span>Định vị đa kênh linh hoạt trên <strong>Website</strong>, <strong>Shopee</strong> và <strong>TikTok Shop</strong></span>
-                                        </li>
-                                    </ul>
-                                </div>
+                    <!-- Công cụ sử dụng -->
+                    <div class="bg-gradient-to-br from-herva-50 to-herva-100/70 rounded-2xl p-6 sm:p-7 elegant-border shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm text-herva-700">
+                                <i class="fas fa-tools"></i>
                             </div>
+                            <h3 class="font-heading text-lg font-black text-herva-900">Công cụ sử dụng</h3>
                         </div>
-
-                        <!-- Challenge Card -->
-                        <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 elegant-border">
-                            <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-herva-600 flex items-center justify-center shrink-0 shadow-md">
-                                    <i class="fas fa-lightbulb text-white"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-heading font-bold text-herva-900 text-lg mb-2">Thách thức</h4>
-                                    <p class="text-herva-800/70 text-sm leading-relaxed">
-                                        Thương hiệu mới ra mắt đối mặt với áp lực cạnh tranh gay gắt từ các shop lớn (như <strong>BBSTORE'S</strong>) trên sàn TMĐT, cùng vòng đời xu hướng cực ngắn của thế hệ Gen Z. Bên cạnh đó là thách thức về ngân sách tiếp thị ban đầu có hạn, chưa có chuỗi cửa hàng vật lý và sự phụ thuộc nhiều vào thuật toán cũng như chính sách phí của <strong>Shopee</strong> & <strong>TikTok Shop</strong>.
-                                    </p>
-                                </div>
-                            </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-2 rounded-xl bg-white text-herva-900 text-xs font-semibold border border-herva-200 shadow-sm">Shopee Seller Center</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white text-herva-900 text-xs font-semibold border border-herva-200 shadow-sm">TikTok Shop</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white text-herva-900 text-xs font-semibold border border-herva-200 shadow-sm">SEOquake</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white text-herva-900 text-xs font-semibold border border-herva-200 shadow-sm">SEOptimer</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white text-herva-900 text-xs font-semibold border border-herva-200 shadow-sm">Google PageSpeed Insights</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white text-herva-900 text-xs font-semibold border border-herva-200 shadow-sm">Ahrefs</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white text-herva-900 text-xs font-semibold border border-herva-200 shadow-sm">Semrush</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===== SECTION 2: CHIẾN LƯỢC & Ý TƯỞNG SÁNG TẠO ===== -->
-        <section class="py-24 relative overflow-hidden" style="background: linear-gradient(180deg, #FBF8F4 0%, #FDFBF7 100%);">
+        <!-- ===== SECTION 2: NGHIÊN CỨU THỊ TRƯỜNG & ĐỊNH VỊ THƯƠNG HIỆU ===== -->
+        <section id="dinh-vi" class="py-16 sm:py-24 relative overflow-hidden" style="background: linear-gradient(180deg, #FBF8F4 0%, #FDFBF7 100%);">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Section Header -->
-                <div class="text-center mb-16 reveal-up">
-                    <div class="inline-flex items-center gap-3 mb-4">
+                <div class="text-center mb-14 reveal-up">
+                    <div class="inline-flex items-center gap-3 mb-3">
                         <div class="w-10 h-[2px] bg-herva-400"></div>
                         <span class="text-herva-600 font-bold uppercase tracking-[0.2em] text-xs">Phần 02</span>
                         <div class="w-10 h-[2px] bg-herva-400"></div>
                     </div>
-                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-herva-900 mb-4">Chiến Lược & Ý Tưởng Sáng Tạo</h2>
-                    <p class="text-herva-700/60 max-w-2xl mx-auto text-lg">Bảng màu, moodboard và thông điệp tạo nên linh hồn thương hiệu</p>
+                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-herva-900 mb-3">Nghiên Cứu Thị Trường &amp; Định Vị Thương Hiệu</h2>
+                    <p class="text-herva-700/70 max-w-2xl mx-auto text-base sm:text-lg">Xác lập bản sắc thương hiệu, chân dung khách hàng Gen Z và mô hình vận hành tinh gọn</p>
                 </div>
 
-                <!-- Color Palette -->
-                <div class="mb-20 reveal-up">
-                    <h3 class="font-heading text-2xl font-black text-herva-900 mb-8 text-center">
-                        <i class="fas fa-palette text-herva-500 mr-2"></i>Bảng Màu Chủ Đạo
-                    </h3>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-6">
-                        <div class="color-swatch text-center">
-                            <div class="w-full aspect-square rounded-2xl shadow-lg mb-3" style="background: #C4A882;"></div>
-                            <p class="font-bold text-sm text-herva-900">Beige Gold</p>
-                            <p class="text-xs text-herva-600">#C4A882</p>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                    <!-- Left: Logo Moodboard + Slogan Panel -->
+                    <div class="lg:col-span-5 space-y-6 reveal-left">
+                        <div class="img-zoom-container bg-white shadow-xl elegant-border">
+                            <img src="assets/images/herva-6.png" alt="Logo chữ lồng HF tối giản - Herva Fashion" class="w-full h-auto p-6 sm:p-8 bg-white">
                         </div>
-                        <div class="color-swatch text-center">
-                            <div class="w-full aspect-square rounded-2xl shadow-lg mb-3" style="background: #F5EDE3;"></div>
-                            <p class="font-bold text-sm text-herva-900">Warm Cream</p>
-                            <p class="text-xs text-herva-600">#F5EDE3</p>
-                        </div>
-                        <div class="color-swatch text-center">
-                            <div class="w-full aspect-square rounded-2xl shadow-lg mb-3" style="background: #96744A;"></div>
-                            <p class="font-bold text-sm text-herva-900">Caramel</p>
-                            <p class="text-xs text-herva-600">#96744A</p>
-                        </div>
-                        <div class="color-swatch text-center">
-                            <div class="w-full aspect-square rounded-2xl shadow-lg mb-3" style="background: #5E4630;"></div>
-                            <p class="font-bold text-sm text-herva-900">Espresso</p>
-                            <p class="text-xs text-herva-600">#5E4630</p>
-                        </div>
-                        <div class="color-swatch text-center">
-                            <div class="w-full aspect-square rounded-2xl shadow-lg mb-3" style="background: #FFFFFF; border: 1px solid #e5e7eb;"></div>
-                            <p class="font-bold text-sm text-herva-900">Pure White</p>
-                            <p class="text-xs text-herva-600">#FFFFFF</p>
-                        </div>
-                        <div class="color-swatch text-center">
-                            <div class="w-full aspect-square rounded-2xl shadow-lg mb-3" style="background: #1a1a1a;"></div>
-                            <p class="font-bold text-sm text-herva-900">Charcoal</p>
-                            <p class="text-xs text-herva-600">#1A1A1A</p>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Moodboard & Brand Values -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
-                    <!-- Moodboard Image -->
-                    <div class="reveal-left">
-                        <div class="img-zoom-container rounded-3xl shadow-2xl overflow-hidden">
-                            <img src="assets/images/herva-6.png" alt="Herva Fashion Logo & Moodboard" class="w-full h-auto bg-white p-8">
-                        </div>
-                    </div>
-
-                    <!-- Brand Values -->
-                    <div class="reveal-right">
-                        <h3 class="font-heading text-2xl font-black text-herva-900 mb-6">Moodboard & Giá Trị Thương Hiệu</h3>
-                        <p class="text-herva-800/70 leading-relaxed mb-8">
-                            Logo Herva Fashion được thiết kế với hai chữ cái <strong>H</strong> và <strong>F</strong> lồng ghép tinh tế, mang nét <em>cổ điển sang trọng</em> kết hợp <em>đường cong mềm mại</em> — biểu trưng cho vẻ đẹp nữ tính và sự thanh lịch.
-                        </p>
-
-                        <div class="space-y-4">
-                            <div class="flex items-center gap-4 p-4 rounded-xl bg-herva-50 shadow-sm hover:shadow-md transition-shadow elegant-border">
-                                <div class="w-10 h-10 rounded-lg bg-herva-100 flex items-center justify-center shrink-0">
-                                    <i class="fas fa-feather-alt text-herva-600"></i>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-herva-900 text-sm">Thanh lịch & Tinh tế</p>
-                                    <p class="text-herva-700/60 text-xs">Phong cách tối giản, sắc nét với gam màu beige-cream chủ đạo</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-4 p-4 rounded-xl bg-herva-50 shadow-sm hover:shadow-md transition-shadow elegant-border">
-                                <div class="w-10 h-10 rounded-lg bg-herva-100 flex items-center justify-center shrink-0">
-                                    <i class="fas fa-heart text-herva-600"></i>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-herva-900 text-sm">Nữ tính & Trẻ trung</p>
-                                    <p class="text-herva-700/60 text-xs">Đường nét mềm mại, hình ảnh sản phẩm tươi sáng, bắt mắt</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-4 p-4 rounded-xl bg-herva-50 shadow-sm hover:shadow-md transition-shadow elegant-border">
-                                <div class="w-10 h-10 rounded-lg bg-herva-100 flex items-center justify-center shrink-0">
-                                    <i class="fas fa-bolt text-herva-600"></i>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-herva-900 text-sm">Hiện đại & Trendy</p>
-                                    <p class="text-herva-700/60 text-xs">Cập nhật xu hướng nhanh, phong cách K-fashion được yêu thích</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-4 p-4 rounded-xl bg-herva-50 shadow-sm hover:shadow-md transition-shadow elegant-border">
-                                <div class="w-10 h-10 rounded-lg bg-herva-100 flex items-center justify-center shrink-0">
-                                    <i class="fas fa-tags text-herva-600"></i>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-herva-900 text-sm">Giá cả hợp lý</p>
-                                    <p class="text-herva-700/60 text-xs">Sản phẩm chất lượng với mức giá phù hợp sinh viên và công sở trẻ</p>
+                        <div class="rounded-3xl p-7 sm:p-8 text-center relative overflow-hidden shadow-xl" style="background: linear-gradient(135deg, #5E4630 0%, #7A5D3B 50%, #96744A 100%);">
+                            <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 20px 20px;"></div>
+                            <div class="relative z-10">
+                                <span class="text-herva-200 font-bold uppercase tracking-[0.25em] text-[11px] mb-2 inline-block">Slogan thương hiệu</span>
+                                <p class="font-script text-3xl sm:text-4xl text-white leading-snug mb-3">"Thời trang không khuôn mẫu – cá tính không giới hạn"</p>
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-herva-100 text-xs font-medium border border-white/15">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>Thành lập: 06/05/2025 · Đà Nẵng</span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Campaign Message -->
-                <div class="reveal-up">
-                    <div class="rounded-3xl p-10 lg:p-14 text-center relative overflow-hidden" style="background: linear-gradient(135deg, #5E4630 0%, #7A5D3B 40%, #96744A 100%);">
-                        <!-- Decorative -->
-                        <div class="absolute top-0 right-0 w-60 h-60 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
-                        <div class="absolute bottom-0 left-0 w-40 h-40 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl"></div>
-                        <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+                    <!-- Right: 4 Positioning Pillars -->
+                    <div class="lg:col-span-7 space-y-4 reveal-right">
+                        <!-- 1. Định vị & Bộ nhận diện -->
+                        <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow duration-300 elegant-border">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-herva-500 to-herva-700 flex items-center justify-center shrink-0 shadow-md">
+                                    <i class="fas fa-feather-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-herva-900 text-lg mb-1.5">Định vị &amp; Bộ nhận diện</h3>
+                                    <p class="text-herva-800/80 text-sm leading-relaxed">
+                                        Thương hiệu thời trang nữ thành lập ngày <strong>06/05/2025</strong> tại Đà Nẵng với logo chữ lồng <strong>"HF"</strong> tối giản và slogan <em>"Thời trang không khuôn mẫu – cá tính không giới hạn"</em>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
 
-                        <div class="relative z-10">
-                            <span class="text-herva-200 font-bold uppercase tracking-[0.3em] text-xs mb-4 inline-block">Slogan thương hiệu</span>
-                            <h3 class="font-script text-4xl sm:text-5xl lg:text-6xl text-white mb-6">"Thời trang không khuôn mẫu - cá tính không giới hạn"</h3>
-                            <p class="text-herva-100/80 max-w-xl mx-auto leading-relaxed">
-                                Herva Fashion không chỉ bán quần áo - chúng tôi mang đến sự <strong class="text-white">tự tin</strong> và <strong class="text-white">phong cách cá nhân</strong> cho mỗi cô gái. Mỗi thiết kế là một lời khích lệ: hãy tỏa sáng theo cách riêng của bạn.
-                            </p>
+                        <!-- 2. Danh mục & Mức giá -->
+                        <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow duration-300 elegant-border">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-herva-400 to-herva-600 flex items-center justify-center shrink-0 shadow-md">
+                                    <i class="fas fa-tags text-white"></i>
+                                </div>
+                                <div class="w-full">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                        <h3 class="font-heading font-bold text-herva-900 text-lg">Danh mục &amp; Mức giá</h3>
+                                        <span class="px-3 py-1 rounded-full bg-herva-100 text-herva-800 text-xs font-bold border border-herva-200">70.000 – 219.000 VNĐ</span>
+                                    </div>
+                                    <p class="text-herva-800/80 text-sm leading-relaxed mb-3">
+                                        Tập trung 4 dòng sản phẩm chủ lực ở phân khúc giá dễ tiếp cận từ <strong>70.000 – 219.000 VNĐ</strong>:
+                                    </p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 rounded-lg bg-herva-50 text-herva-800 text-xs font-semibold border border-herva-200">Áo sơ mi</span>
+                                        <span class="px-3 py-1 rounded-lg bg-herva-50 text-herva-800 text-xs font-semibold border border-herva-200">Quần jean</span>
+                                        <span class="px-3 py-1 rounded-lg bg-herva-50 text-herva-800 text-xs font-semibold border border-herva-200">Đầm</span>
+                                        <span class="px-3 py-1 rounded-lg bg-herva-50 text-herva-800 text-xs font-semibold border border-herva-200">Chân váy</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Khách hàng mục tiêu -->
+                        <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow duration-300 elegant-border">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-herva-600 to-herva-800 flex items-center justify-center shrink-0 shadow-md">
+                                    <i class="fas fa-user-friends text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-herva-900 text-lg mb-1.5">Khách hàng mục tiêu</h3>
+                                    <p class="text-herva-800/80 text-sm leading-relaxed">
+                                        Nữ Gen Z trong độ tuổi <strong>18–30</strong> (học sinh, sinh viên, nhân viên văn phòng trẻ) có thu nhập từ <strong>5 triệu VNĐ/tháng</strong>; đề cao tính cá nhân hóa, cập nhật xu hướng nhanh qua mạng xã hội và mua sắm chủ yếu trên <strong>Shopee</strong>, <strong>TikTok Shop</strong>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Mô hình kinh doanh (BMC) & SWOT -->
+                        <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow duration-300 elegant-border">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-herva-700 to-herva-900 flex items-center justify-center shrink-0 shadow-md">
+                                    <i class="fas fa-project-diagram text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-herva-900 text-lg mb-1.5">Mô hình kinh doanh (BMC) &amp; SWOT</h3>
+                                    <p class="text-herva-800/80 text-sm leading-relaxed">
+                                        Hợp tác trực tiếp <strong>xưởng may GAK</strong> tối ưu nguồn hàng; đa dạng doanh thu từ bán lẻ trực tuyến và các gói Combo; ứng dụng chiến lược đa kênh nhằm giảm rủi ro phụ thuộc vào thuật toán sàn thương mại điện tử.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===== SECTION 3: CÁC ẤN PHẨM TRIỂN KHAI ===== -->
-        <section class="py-24 bg-white relative overflow-hidden">
+        <!-- ===== SECTION 3: PHÂN TÍCH ĐỐI THỦ & KIỂM TOÁN KỸ THUẬT (BBSTORE'S) ===== -->
+        <section id="doi-thu" class="py-16 sm:py-24 bg-white relative overflow-hidden">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Section Header -->
-                <div class="text-center mb-16 reveal-up">
-                    <div class="inline-flex items-center gap-3 mb-4">
+                <div class="text-center mb-14 reveal-up">
+                    <div class="inline-flex items-center gap-3 mb-3">
                         <div class="w-10 h-[2px] bg-herva-400"></div>
                         <span class="text-herva-600 font-bold uppercase tracking-[0.2em] text-xs">Phần 03</span>
                         <div class="w-10 h-[2px] bg-herva-400"></div>
                     </div>
-                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-herva-900 mb-4">Các Ấn Phẩm Triển Khai</h2>
-                    <p class="text-herva-700/60 max-w-2xl mx-auto text-lg">Từ website đến mạng xã hội — mọi điểm chạm đều thể hiện bản sắc thương hiệu</p>
+                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-herva-900 mb-3">Phân Tích Đối Thủ &amp; Kiểm Toán Kỹ Thuật (BBSTORE'S)</h2>
+                    <p class="text-herva-700/70 max-w-2xl mx-auto text-base sm:text-lg">Đánh giá toàn diện hệ sinh thái đa kênh, SEO, hiệu năng Website và trải nghiệm UX/UI trên 5 trang cốt lõi</p>
                 </div>
 
-                <!-- Website Design Showcase -->
-                <div class="mb-20 reveal-up">
-                    <div class="flex items-center gap-3 mb-8">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-herva-500 to-herva-700 flex items-center justify-center shadow-md">
-                            <i class="fas fa-laptop-code text-white text-sm"></i>
+                <!-- 2x2 Audit Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- 1. Hệ sinh thái đa kênh -->
+                    <div class="bg-herva-50 rounded-3xl p-6 sm:p-8 elegant-border shadow-sm reveal-up">
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-herva-500 to-herva-700 flex items-center justify-center shadow-md shrink-0">
+                                <i class="fas fa-network-wired text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-herva-600">Benchmark đối thủ</span>
+                                <h3 class="font-heading text-xl font-black text-herva-900">Hệ sinh thái đa kênh</h3>
+                            </div>
                         </div>
-                        <h3 class="font-heading text-xl font-black text-herva-900">Thiết kế & Xây dựng Website</h3>
+
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <div class="bg-white rounded-xl p-3.5 border border-herva-200/80">
+                                <p class="text-[11px] font-bold text-herva-600 uppercase mb-1"><i class="fab fa-tiktok mr-1"></i>TikTok Shop</p>
+                                <p class="font-heading text-lg font-black text-herva-900">633,7K</p>
+                                <p class="text-xs text-herva-700/75">Người theo dõi · 4,9 triệu lượt thích (video ngắn &amp; livestream)</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-herva-200/80">
+                                <p class="text-[11px] font-bold text-herva-600 uppercase mb-1"><i class="fas fa-shopping-bag mr-1"></i>Shopee Mall</p>
+                                <p class="font-heading text-lg font-black text-herva-900">269K · 4.9/5</p>
+                                <p class="text-xs text-herva-700/75">47,4K lượt đánh giá · Phản hồi chat 100%</p>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-herva-800/80 leading-relaxed bg-white/80 rounded-xl p-4 border border-herva-200/60">
+                            Khai thác mạnh <strong>TikTok Shop</strong> bằng video ngắn, livestream; giữ uy tín cao trên <strong>Shopee Mall</strong> và tích hợp <strong>Zalo Mini App</strong> để chăm sóc khách hàng 24/7, gửi thông báo khuyến mãi và tái tiếp thị.
+                        </p>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <!-- Homepage Screenshot -->
-                        <div class="gallery-item rounded-2xl overflow-hidden shadow-xl bg-herva-50">
-                            <div class="p-3">
-                                <div class="flex items-center gap-2 mb-3 px-2">
-                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
-                                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
-                                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
-                                    <span class="text-[10px] text-herva-600/60 ml-2 font-mono">hervafashion.com</span>
-                                </div>
-                                <img src="assets/images/herva-fashion-1.png" alt="Herva Fashion - Trang chủ website" class="w-full h-auto rounded-xl">
+                    <!-- 2. Kiểm toán SEO -->
+                    <div class="bg-herva-50 rounded-3xl p-6 sm:p-8 elegant-border shadow-sm reveal-up delay-100">
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-herva-600 to-herva-800 flex items-center justify-center shadow-md shrink-0">
+                                <i class="fas fa-search-plus text-white text-lg"></i>
                             </div>
-                            <div class="p-5">
-                                <h4 class="font-bold text-herva-900 mb-1">Trang chủ</h4>
-                                <p class="text-herva-700/60 text-sm">Hero banner, thanh điều hướng và khu vực sản phẩm nổi bật</p>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-herva-600">SEOquake · SEOptimer · Ahrefs · Semrush</span>
+                                <h3 class="font-heading text-xl font-black text-herva-900">Kiểm toán SEO</h3>
                             </div>
                         </div>
 
-                        <!-- Product Catalog Screenshot -->
-                        <div class="gallery-item rounded-2xl overflow-hidden shadow-xl bg-herva-50">
-                            <div class="p-3">
-                                <div class="flex items-center gap-2 mb-3 px-2">
-                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
-                                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
-                                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
-                                    <span class="text-[10px] text-herva-600/60 ml-2 font-mono">hervafashion.com/products</span>
-                                </div>
-                                <img src="assets/images/herva-fashion-4.png" alt="Herva Fashion - Danh mục sản phẩm" class="w-full h-auto rounded-xl">
+                        <div class="grid grid-cols-3 gap-2.5 mb-4">
+                            <div class="bg-white rounded-xl p-3 border border-herva-200/80 text-center">
+                                <p class="font-heading text-base sm:text-lg font-black text-herva-900">5.383</p>
+                                <p class="text-[11px] text-herva-700/75">Visit/tháng (100% Organic)</p>
                             </div>
-                            <div class="p-5">
-                                <h4 class="font-bold text-herva-900 mb-1">Danh mục sản phẩm</h4>
-                                <p class="text-herva-700/60 text-sm">Phân loại rõ ràng: Áo sơ mi, Quần Jean, Đầm, Chân váy</p>
+                            <div class="bg-white rounded-xl p-3 border border-herva-200/80 text-center">
+                                <p class="font-heading text-base sm:text-lg font-black text-herva-900">DA 10 · DR 3.7</p>
+                                <p class="text-[11px] text-herva-700/75">3,1K backlinks / 35 domain</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3 border border-herva-200/80 text-center">
+                                <p class="font-heading text-base sm:text-lg font-black text-herva-900">248</p>
+                                <p class="text-[11px] text-herva-700/75">Từ khóa tự nhiên</p>
                             </div>
                         </div>
-                    </div>
-                </div>
 
-                <!-- Product Lookbook -->
-                <div class="mb-20 reveal-up">
-                    <div class="flex items-center gap-3 mb-8">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-herva-400 to-herva-600 flex items-center justify-center shadow-md">
-                            <i class="fas fa-images text-white text-sm"></i>
-                        </div>
-                        <h3 class="font-heading text-xl font-black text-herva-900">Lookbook & Banner Thời Trang</h3>
+                        <ul class="space-y-2 text-sm text-herva-800/80">
+                            <li class="flex items-start gap-2.5 bg-white/80 rounded-xl px-3.5 py-2.5 border border-herva-200/60">
+                                <i class="fas fa-check-circle text-herva-600 text-xs mt-1 shrink-0"></i>
+                                <span>Đạt 5.383 lượt truy cập/tháng (100% Organic từ 248 từ khóa tự nhiên), chưa triển khai quảng cáo trả phí.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 bg-white/80 rounded-xl px-3.5 py-2.5 border border-herva-200/60">
+                                <i class="fas fa-exclamation-triangle text-herva-700 text-xs mt-1 shrink-0"></i>
+                                <span>Lỗi SEO On-page: tỷ lệ Text/HTML thấp (<strong>12,57%</strong> tại trang sản phẩm và <strong>15,96%</strong> tại trang chủ), thiếu thuộc tính <strong>Alt</strong> ở 4/46 hình ảnh; trang thanh toán thiếu thẻ <strong>H1</strong>, <strong>Canonical</strong> và <strong>Meta Description</strong>.</span>
+                            </li>
+                        </ul>
                     </div>
 
-                    <div class="gallery-item rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="assets/images/herva-fashion-3.png" alt="Herva Fashion - Lookbook sản phẩm nổi bật và bán chạy nhất" class="w-full h-auto">
+                    <!-- 3. Hiệu năng & Core Web Vitals -->
+                    <div class="bg-herva-50 rounded-3xl p-6 sm:p-8 elegant-border shadow-sm reveal-up">
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-herva-400 to-herva-600 flex items-center justify-center shadow-md shrink-0">
+                                <i class="fas fa-tachometer-alt text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-herva-600">Google PageSpeed Insights</span>
+                                <h3 class="font-heading text-xl font-black text-herva-900">Hiệu năng &amp; Core Web Vitals</h3>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5 mb-4">
+                            <div class="bg-white rounded-xl p-3 border border-herva-200/80 text-center">
+                                <p class="font-heading text-base sm:text-lg font-black text-herva-900">36–64/100</p>
+                                <p class="text-[11px] text-herva-700/75">Điểm Mobile</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3 border border-herva-200/80 text-center">
+                                <p class="font-heading text-base sm:text-lg font-black text-herva-900">6,6s – 20s</p>
+                                <p class="text-[11px] text-herva-700/75">Chỉ số LCP chậm</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-3 border border-herva-200/80 text-center">
+                                <p class="font-heading text-base sm:text-lg font-black text-herva-900">1.949–3.351</p>
+                                <p class="text-[11px] text-herva-700/75">Phần tử DOM</p>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-herva-800/80 leading-relaxed bg-white/80 rounded-xl p-4 border border-herva-200/60">
+                            Phiên bản di động đạt điểm hiệu suất thấp (<strong>36–64/100</strong>), thời gian hiển thị nội dung lớn nhất (<strong>LCP</strong>) chậm từ <strong>6,6 giây đến 20 giây</strong> do ảnh banner dung lượng lớn chưa dùng định dạng <strong>WebP/AVIF</strong> và cấu trúc DOM nặng (<strong>1.949 – 3.351 phần tử</strong>).
+                        </p>
                     </div>
-                    <p class="text-center text-herva-700/60 text-sm mt-4 italic">Bộ sưu tập sản phẩm nổi bật & bán chạy nhất — Trưng bày trên website và fanpage</p>
-                </div>
 
-                <!-- Social Media Content -->
-                <div class="reveal-up">
-                    <div class="flex items-center gap-3 mb-8">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-herva-500 to-herva-700 flex items-center justify-center shadow-md">
-                            <i class="fab fa-instagram text-white text-sm"></i>
-                        </div>
-                        <h3 class="font-heading text-xl font-black text-herva-900">Nội dung mạng xã hội</h3>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <!-- Social Card 1 -->
-                        <div class="bg-gradient-to-br from-herva-50 to-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 elegant-border">
-                            <div class="flex items-center gap-2 mb-4">
-                                <i class="fab fa-instagram text-2xl text-transparent bg-clip-text" style="background-image: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);-webkit-background-clip:text;"></i>
-                                <span class="font-bold text-herva-900 text-sm">Instagram</span>
+                    <!-- 4. Đánh giá UX/UI trên 5 trang cốt lõi -->
+                    <div class="bg-herva-50 rounded-3xl p-6 sm:p-8 elegant-border shadow-sm reveal-up delay-100">
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-herva-700 to-herva-900 flex items-center justify-center shadow-md shrink-0">
+                                <i class="fas fa-desktop text-white text-lg"></i>
                             </div>
-                            <p class="text-herva-800/70 text-sm leading-relaxed mb-4">
-                                Bài đăng sản phẩm với phong cách flat-lay, tone màu nhất quán. Caption kể chuyện thương hiệu, mix & match outfit theo từng dịp.
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs px-3 py-1 rounded-full bg-herva-100 text-herva-700 font-medium">#HervaFashion</span>
-                                <span class="text-xs px-3 py-1 rounded-full bg-herva-100 text-herva-700 font-medium">#OOTD</span>
-                                <span class="text-xs px-3 py-1 rounded-full bg-herva-100 text-herva-700 font-medium">#KoreanStyle</span>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-herva-600">Trang chủ · Sản phẩm · Giỏ hàng · Thanh toán · Tin tức</span>
+                                <h3 class="font-heading text-xl font-black text-herva-900">Đánh giá UX/UI trên 5 trang cốt lõi</h3>
                             </div>
                         </div>
 
-                        <!-- Social Card 2 -->
-                        <div class="bg-gradient-to-br from-herva-50 to-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 elegant-border">
-                            <div class="flex items-center gap-2 mb-4">
-                                <i class="fab fa-tiktok text-2xl text-herva-900"></i>
-                                <span class="font-bold text-herva-900 text-sm">TikTok</span>
-                            </div>
-                            <p class="text-herva-800/70 text-sm leading-relaxed mb-4">
-                                Video ngắn unbox sản phẩm, "Get ready with me", và review outfit. Tận dụng trending sound để tăng reach tự nhiên.
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs px-3 py-1 rounded-full bg-herva-100 text-herva-700 font-medium">#ReviewĐồ</span>
-                                <span class="text-xs px-3 py-1 rounded-full bg-herva-100 text-herva-700 font-medium">#GRWM</span>
-                                <span class="text-xs px-3 py-1 rounded-full bg-herva-100 text-herva-700 font-medium">#Unbox</span>
-                            </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-white text-herva-900 text-xs font-semibold border border-herva-200">Trang chủ</span>
+                            <span class="px-3 py-1 rounded-lg bg-white text-herva-900 text-xs font-semibold border border-herva-200">Sản phẩm</span>
+                            <span class="px-3 py-1 rounded-lg bg-white text-herva-900 text-xs font-semibold border border-herva-200">Giỏ hàng</span>
+                            <span class="px-3 py-1 rounded-lg bg-white text-herva-900 text-xs font-semibold border border-herva-200">Thanh toán</span>
+                            <span class="px-3 py-1 rounded-lg bg-white text-herva-900 text-xs font-semibold border border-herva-200">Tin tức</span>
                         </div>
 
-                        <!-- Social Card 3 -->
-                        <div class="bg-gradient-to-br from-herva-50 to-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 elegant-border">
-                            <div class="flex items-center gap-2 mb-4">
-                                <i class="fab fa-facebook text-2xl text-blue-600"></i>
-                                <span class="font-bold text-herva-900 text-sm">Facebook</span>
-                            </div>
-                            <p class="text-herva-800/70 text-sm leading-relaxed mb-4">
-                                Fanpage chạy quảng cáo sản phẩm mới, mini-game tương tác, livestream thử đồ trực tiếp. Content xây dựng cộng đồng.
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="text-xs px-3 py-1 rounded-full bg-herva-100 text-herva-700 font-medium">#SaleOff</span>
-                                <span class="text-xs px-3 py-1 rounded-full bg-herva-100 text-herva-700 font-medium">#NewArrival</span>
-                                <span class="text-xs px-3 py-1 rounded-full bg-herva-100 text-herva-700 font-medium">#MiniGame</span>
-                            </div>
-                        </div>
+                        <p class="text-sm text-herva-800/80 leading-relaxed bg-white/80 rounded-xl p-4 border border-herva-200/60">
+                            Giao diện trực quan, đồng bộ nhận diện nhưng <strong>thiếu bằng chứng xã hội</strong> (hiển thị <em>"0 đánh giá"</em>) tại trang danh mục sản phẩm, <strong>thiếu thông báo xác nhận</strong> khi xóa sản phẩm ở giỏ hàng và <strong>thiếu biểu tượng bảo mật, hotline hỗ trợ</strong> tại trang thanh toán.
+                        </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===== SECTION 4: KẾT QUẢ & ĐÁNH GIÁ ===== -->
-        <section class="py-24 relative overflow-hidden" style="background: linear-gradient(180deg, #FBF8F4 0%, #F5EDE3 50%, #FDFBF7 100%);">
-            <!-- Decorative -->
-            <div class="absolute top-20 right-0 w-96 h-96 bg-herva-200/40 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-20 left-0 w-72 h-72 bg-herva-300/25 rounded-full blur-3xl"></div>
-
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- ===== SECTION 4: TRIỂN KHAI THỰC TẾ ĐA KÊNH ===== -->
+        <section id="trien-khai" class="py-16 sm:py-24 relative overflow-hidden" style="background: linear-gradient(180deg, #FBF8F4 0%, #F5EDE3 100%);">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Section Header -->
-                <div class="text-center mb-16 reveal-up">
-                    <div class="inline-flex items-center gap-3 mb-4">
+                <div class="text-center mb-14 reveal-up">
+                    <div class="inline-flex items-center gap-3 mb-3">
                         <div class="w-10 h-[2px] bg-herva-400"></div>
                         <span class="text-herva-600 font-bold uppercase tracking-[0.2em] text-xs">Phần 04</span>
                         <div class="w-10 h-[2px] bg-herva-400"></div>
                     </div>
-                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-herva-900 mb-4">Kết Quả & Đánh Giá</h2>
-                    <p class="text-herva-700/60 max-w-2xl mx-auto text-lg">Những con số minh chứng cho hiệu quả của chiến dịch</p>
+                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-herva-900 mb-3">Triển Khai Thực Tế Đa Kênh</h2>
+                    <p class="text-herva-700/70 max-w-2xl mx-auto text-base sm:text-lg">Chuẩn hóa vận hành Shopee Mall-grade, thiết kế Website tối giản và phát triển kênh TikTok Shop</p>
                 </div>
 
-                <!-- Stats Grid -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-16 reveal-up">
-                    <div class="stat-card bg-white rounded-2xl p-6 text-center shadow-lg elegant-border">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-herva-400 to-herva-600 flex items-center justify-center mx-auto mb-4 shadow-md">
-                            <i class="fas fa-eye text-white text-xl"></i>
+                <!-- Sub-block A: Thiết lập & Tối ưu gian hàng Shopee -->
+                <div class="mb-14 reveal-up">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-herva-500 to-herva-700 flex items-center justify-center shadow-md">
+                            <i class="fas fa-shopping-bag text-white text-sm"></i>
                         </div>
-                        <p class="font-heading text-3xl lg:text-4xl font-black text-herva-900 mb-1">15K+</p>
-                        <p class="text-herva-700/60 text-sm font-medium">Lượt Reach</p>
+                        <h3 class="font-heading text-xl sm:text-2xl font-black text-herva-900">Thiết lập &amp; Tối ưu gian hàng Shopee</h3>
                     </div>
 
-                    <div class="stat-card bg-white rounded-2xl p-6 text-center shadow-lg elegant-border">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-herva-300 to-herva-500 flex items-center justify-center mx-auto mb-4 shadow-md">
-                            <i class="fas fa-heart text-white text-xl"></i>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-white rounded-2xl p-6 elegant-border shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="w-8 h-8 rounded-lg bg-herva-100 text-herva-800 font-heading font-black text-xs flex items-center justify-center">01</span>
+                                <h4 class="font-heading font-bold text-herva-900 text-base">Hồ sơ &amp; Nhận diện thương hiệu</h4>
+                            </div>
+                            <p class="text-sm text-herva-800/80 leading-relaxed">
+                                Hoàn thiện hồ sơ Kênh người bán, xác thực định danh, thông tin thuế và đồng bộ bộ nhận diện thương hiệu (tên shop, logo <strong>HF</strong>, mô tả ngành hàng).
+                            </p>
                         </div>
-                        <p class="font-heading text-3xl lg:text-4xl font-black text-herva-900 mb-1">8.5%</p>
-                        <p class="text-herva-700/60 text-sm font-medium">Engagement Rate</p>
-                    </div>
 
-                    <div class="stat-card bg-white rounded-2xl p-6 text-center shadow-lg elegant-border">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-herva-600 flex items-center justify-center mx-auto mb-4 shadow-md">
-                            <i class="fas fa-shopping-bag text-white text-xl"></i>
+                        <div class="bg-white rounded-2xl p-6 elegant-border shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="w-8 h-8 rounded-lg bg-herva-100 text-herva-800 font-heading font-black text-xs flex items-center justify-center">02</span>
+                                <h4 class="font-heading font-bold text-herva-900 text-base">Đăng tải &amp; Chuẩn hóa 12 sản phẩm</h4>
+                            </div>
+                            <p class="text-sm text-herva-800/80 leading-relaxed">
+                                Thuộc 4 danh mục với hình ảnh chuẩn tỷ lệ <strong>1:1</strong>, tiêu đề chứa từ khóa tìm kiếm chính kết hợp tên thương hiệu, phân loại rõ màu sắc và kích cỡ (<strong>S–XL</strong>), áp dụng chính sách trả hàng miễn phí trong <strong>15 ngày</strong>.
+                            </p>
                         </div>
-                        <p class="font-heading text-3xl lg:text-4xl font-black text-herva-900 mb-1">500+</p>
-                        <p class="text-herva-700/60 text-sm font-medium">Đơn hàng</p>
-                    </div>
 
-                    <div class="stat-card bg-white rounded-2xl p-6 text-center shadow-lg elegant-border">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-herva-500 to-herva-700 flex items-center justify-center mx-auto mb-4 shadow-md">
-                            <i class="fas fa-users text-white text-xl"></i>
+                        <div class="bg-white rounded-2xl p-6 elegant-border shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="w-8 h-8 rounded-lg bg-herva-100 text-herva-800 font-heading font-black text-xs flex items-center justify-center">03</span>
+                                <h4 class="font-heading font-bold text-herva-900 text-base">Thiết kế gian hàng Desktop &amp; Mobile</h4>
+                            </div>
+                            <p class="text-sm text-herva-800/80 leading-relaxed">
+                                Đồng bộ banner slideshow, phân khu <strong>"Sản phẩm bán chạy"</strong> (gắn nhãn <strong>TOP 1, TOP 2, TOP 3</strong>), <strong>"Hàng mới về"</strong>, tích hợp video giới thiệu và biểu tượng liên kết mạng xã hội.
+                            </p>
                         </div>
-                        <p class="font-heading text-3xl lg:text-4xl font-black text-herva-900 mb-1">2K+</p>
-                        <p class="text-herva-700/60 text-sm font-medium">Followers mới</p>
+
+                        <div class="bg-white rounded-2xl p-6 elegant-border shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="w-8 h-8 rounded-lg bg-herva-100 text-herva-800 font-heading font-black text-xs flex items-center justify-center">04</span>
+                                <h4 class="font-heading font-bold text-herva-900 text-base">Hệ thống khuyến mãi kích cầu</h4>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-herva-50 text-herva-900 text-xs font-semibold border border-herva-200">Voucher giảm 15%–20%</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-herva-50 text-herva-900 text-xs font-semibold border border-herva-200">Voucher giảm 50% (tối đa 200K)</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-herva-50 text-herva-900 text-xs font-semibold border border-herva-200">Mã giảm 20% khách hàng mới</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-herva-50 text-herva-900 text-xs font-semibold border border-herva-200">Combo từ 500K giảm 20%</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-herva-50 text-herva-900 text-xs font-semibold border border-herva-200">Flash Sale theo khung giờ</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Feedback & Lessons Learned -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <!-- Customer Feedback -->
-                    <div class="reveal-left">
-                        <div class="bg-white rounded-3xl p-8 shadow-xl elegant-border h-full">
-                            <div class="flex items-center gap-3 mb-6">
-                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-herva-500 to-herva-700 flex items-center justify-center shadow-md">
-                                    <i class="fas fa-comments text-white text-sm"></i>
-                                </div>
-                                <h3 class="font-heading text-xl font-black text-herva-900">Phản hồi từ khách hàng</h3>
-                            </div>
+                <!-- Sub-block B: Xây dựng UX/UI Website & Social Commerce -->
+                <div class="reveal-up">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-herva-600 to-herva-800 flex items-center justify-center shadow-md">
+                            <i class="fas fa-laptop-code text-white text-sm"></i>
+                        </div>
+                        <h3 class="font-heading text-xl sm:text-2xl font-black text-herva-900">Xây dựng UX/UI Website &amp; Social Commerce</h3>
+                    </div>
 
-                            <div class="space-y-4">
-                                <div class="p-4 rounded-xl bg-herva-50 border-l-4 border-herva-500">
-                                    <p class="text-herva-800/80 text-sm italic leading-relaxed mb-2">"Website rất đẹp, dễ xem và đặt hàng. Sản phẩm đúng hình, đúng chất — sẽ quay lại mua tiếp!"</p>
-                                    <div class="flex items-center gap-1">
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <span class="text-xs text-herva-600 ml-2">— Khách hàng trên Fanpage</span>
-                                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+                        <div class="bg-white rounded-2xl p-6 elegant-border shadow-sm">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="inline-flex items-center gap-2 font-heading font-bold text-herva-900 text-base">
+                                    <i class="fas fa-globe text-herva-600"></i>Website
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-herva-100 text-herva-800 text-xs font-mono font-semibold">herva.hanamatcha.store</span>
+                            </div>
+                            <p class="text-sm text-herva-800/80 leading-relaxed">
+                                Thiết kế tối giản với tông màu <strong>nâu be – trắng</strong> thanh lịch; bố trí ảnh sản phẩm chủ đạo ngay đầu trang, ô tìm kiếm lớn, giỏ hàng cập nhật trực tiếp tổng tiền tạm tính và cụm nút CTA <strong>"Gọi ngay" – "Liên hệ"</strong> nổi bật ở góc màn hình.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 elegant-border shadow-sm">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="inline-flex items-center gap-2 font-heading font-bold text-herva-900 text-base">
+                                    <i class="fab fa-tiktok text-herva-600"></i>TikTok Shop
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-herva-100 text-herva-800 text-xs font-mono font-semibold">@herva_strore</span>
+                            </div>
+                            <p class="text-sm text-herva-800/80 leading-relaxed">
+                                Đồng bộ nhận diện thương hiệu, gắn liên kết điều hướng trực tiếp về Website và xây dựng tệp <strong>1.041 người theo dõi</strong>, <strong>312 lượt thích</strong> ban đầu.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Screenshots Showcase -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <div class="gallery-item rounded-2xl overflow-hidden shadow-xl bg-white elegant-border">
+                            <div class="p-3 bg-herva-50">
+                                <div class="flex items-center gap-2 mb-3 px-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                    <span class="text-[10px] text-herva-700/70 ml-2 font-mono">herva.hanamatcha.store</span>
                                 </div>
-                                <div class="p-4 rounded-xl bg-herva-50 border-l-4 border-herva-400">
-                                    <p class="text-herva-800/80 text-sm italic leading-relaxed mb-2">"Mình follow vì content rất aesthetic. Trang phục đúng gu, giá hợp lý cho sinh viên."</p>
-                                    <div class="flex items-center gap-1">
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star-half-alt text-amber-400 text-xs"></i>
-                                        <span class="text-xs text-herva-600 ml-2">— Follower trên Instagram</span>
-                                    </div>
+                                <img src="assets/images/herva-fashion-1.png" alt="Herva Fashion - Giao diện trang chủ website" class="w-full h-auto rounded-xl">
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-bold text-herva-900 mb-1">Giao diện Trang chủ Website</h4>
+                                <p class="text-herva-700/70 text-sm">Tông nâu be – trắng thanh lịch, ảnh sản phẩm đầu trang và ô tìm kiếm nổi bật</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item rounded-2xl overflow-hidden shadow-xl bg-white elegant-border">
+                            <div class="p-3 bg-herva-50">
+                                <div class="flex items-center gap-2 mb-3 px-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                    <span class="text-[10px] text-herva-700/70 ml-2 font-mono">herva.hanamatcha.store/products</span>
                                 </div>
-                                <div class="p-4 rounded-xl bg-herva-50 border-l-4 border-herva-300">
-                                    <p class="text-herva-800/80 text-sm italic leading-relaxed mb-2">"Logo và hình ảnh thương hiệu rất chuyên nghiệp, chất lượng không kém các brand lớn."</p>
-                                    <div class="flex items-center gap-1">
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <i class="fas fa-star text-amber-400 text-xs"></i>
-                                        <span class="text-xs text-herva-600 ml-2">— Đối tác hợp tác</span>
-                                    </div>
-                                </div>
+                                <img src="assets/images/herva-fashion-4.png" alt="Herva Fashion - Danh mục sản phẩm" class="w-full h-auto rounded-xl">
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-bold text-herva-900 mb-1">Danh mục sản phẩm &amp; Điều hướng mua sắm</h4>
+                                <p class="text-herva-700/70 text-sm">Phân nhóm Áo sơ mi, Quần jean, Đầm, Chân váy trực quan và dễ lọc</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Lessons Learned -->
-                    <div class="reveal-right">
-                        <div class="bg-white rounded-3xl p-8 shadow-xl elegant-border h-full">
-                            <div class="flex items-center gap-3 mb-6">
-                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-herva-600 flex items-center justify-center shadow-md">
-                                    <i class="fas fa-graduation-cap text-white text-sm"></i>
-                                </div>
-                                <h3 class="font-heading text-xl font-black text-herva-900">Bài học kinh nghiệm</h3>
-                            </div>
+                    <div class="gallery-item rounded-2xl overflow-hidden shadow-2xl bg-white elegant-border">
+                        <img src="assets/images/herva-fashion-3.png" alt="Herva Fashion - Lookbook sản phẩm nổi bật và bán chạy" class="w-full h-auto">
+                    </div>
+                    <p class="text-center text-herva-700/70 text-sm mt-4 italic">Ấn phẩm trưng bày nhóm Sản phẩm nổi bật &amp; Bán chạy đồng bộ trên Shopee và Website</p>
+                </div>
+            </div>
+        </section>
 
-                            <div class="space-y-5">
-                                <div class="flex items-start gap-4 timeline-dot pl-7">
-                                    <div>
-                                        <p class="font-bold text-herva-900 text-sm mb-1">Nhất quán thương hiệu là chìa khóa</p>
-                                        <p class="text-herva-700/60 text-xs leading-relaxed">Từ logo, bảng màu đến tone giọng content — tất cả phải đồng bộ để tạo ấn tượng chuyên nghiệp trong mắt khách hàng.</p>
-                                    </div>
+        <!-- ===== SECTION 5: CHIẾN LƯỢC DIGITAL MARKETING 4Ps & QUẢNG BÁ TÍCH HỢP ===== -->
+        <section id="marketing-4ps" class="py-16 sm:py-24 bg-white relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="text-center mb-14 reveal-up">
+                    <div class="inline-flex items-center gap-3 mb-3">
+                        <div class="w-10 h-[2px] bg-herva-400"></div>
+                        <span class="text-herva-600 font-bold uppercase tracking-[0.2em] text-xs">Phần 05</span>
+                        <div class="w-10 h-[2px] bg-herva-400"></div>
+                    </div>
+                    <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-herva-900 mb-3">Chiến Lược Digital Marketing 4Ps &amp; Quảng Bá Tích Hợp</h2>
+                    <p class="text-herva-700/70 max-w-2xl mx-auto text-base sm:text-lg">Phối hợp đồng bộ Sản phẩm – Giá – Kênh phân phối – Xúc tiến nhằm tối đa hóa chuyển đổi đa kênh</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-up">
+                    <!-- Product -->
+                    <div class="bg-herva-50 rounded-3xl p-7 elegant-border shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-herva-500 to-herva-700 flex items-center justify-center shadow-md">
+                                    <i class="fas fa-tshirt text-white text-lg"></i>
                                 </div>
-                                <div class="flex items-start gap-4 timeline-dot pl-7">
-                                    <div>
-                                        <p class="font-bold text-herva-900 text-sm mb-1">Hình ảnh chất lượng cao tạo khác biệt</p>
-                                        <p class="text-herva-700/60 text-xs leading-relaxed">Ảnh sản phẩm đẹp và đồng nhất giúp tăng tỷ lệ chuyển đổi đáng kể, đặc biệt với ngành thời trang.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-4 timeline-dot pl-7">
-                                    <div>
-                                        <p class="font-bold text-herva-900 text-sm mb-1">Content storytelling hiệu quả hơn quảng cáo trực tiếp</p>
-                                        <p class="text-herva-700/60 text-xs leading-relaxed">Bài đăng kể chuyện, gợi cảm hứng mix đồ nhận được engagement cao gấp 3 lần so với bài quảng cáo sản phẩm thuần túy.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-4 timeline-dot pl-7">
-                                    <div>
-                                        <p class="font-bold text-herva-900 text-sm mb-1">Website là "cửa hàng" quan trọng nhất</p>
-                                        <p class="text-herva-700/60 text-xs leading-relaxed">Thiết kế UX/UI tốt giúp khách hàng dễ dàng tìm kiếm sản phẩm, tăng thời gian duyệt web và giảm tỷ lệ thoát trang.</p>
-                                    </div>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-herva-600">01 / 4Ps</span>
+                                    <h3 class="font-heading text-xl font-black text-herva-900">Product (Sản phẩm)</h3>
                                 </div>
                             </div>
                         </div>
+                        <p class="text-sm text-herva-800/80 leading-relaxed">
+                            Thiết kế trang phục nữ theo thị hiếu Gen Z, linh hoạt phối đồ (<strong>Mix &amp; Match</strong>) cho nhiều hoàn cảnh như đi học, đi làm và dạo phố.
+                        </p>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="bg-herva-50 rounded-3xl p-7 elegant-border shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-herva-400 to-herva-600 flex items-center justify-center shadow-md">
+                                    <i class="fas fa-percent text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-herva-600">02 / 4Ps</span>
+                                    <h3 class="font-heading text-xl font-black text-herva-900">Price (Giá)</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-herva-800/80 leading-relaxed">
+                            Định giá cạnh tranh phù hợp ngân sách sinh viên và người đi làm trẻ, kết hợp voucher theo giá trị đơn hàng và gói combo ưu đãi.
+                        </p>
+                    </div>
+
+                    <!-- Place -->
+                    <div class="bg-herva-50 rounded-3xl p-7 elegant-border shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-herva-600 to-herva-800 flex items-center justify-center shadow-md">
+                                    <i class="fas fa-store-alt text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-herva-600">03 / 4Ps</span>
+                                    <h3 class="font-heading text-xl font-black text-herva-900">Place (Phân phối)</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-herva-800/80 leading-relaxed">
+                            Triển khai bán hàng đa kênh đồng bộ giữa Sàn thương mại điện tử (<strong>Shopee</strong>), Social Commerce (<strong>TikTok Shop</strong>) và <strong>Website</strong> thương hiệu.
+                        </p>
+                    </div>
+
+                    <!-- Promotion -->
+                    <div class="bg-herva-50 rounded-3xl p-7 elegant-border shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-herva-700 to-herva-900 flex items-center justify-center shadow-md">
+                                    <i class="fas fa-bullhorn text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-herva-600">04 / 4Ps</span>
+                                    <h3 class="font-heading text-xl font-black text-herva-900">Promotion (Xúc tiến)</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-herva-800/80 leading-relaxed">
+                            Kết hợp Flash Sale, mini game, thử thách phối đồ <strong>"Mix &amp; Match cùng Herva"</strong> và tích hợp công cụ quảng bá trên Shopee, Website cùng mạng xã hội.
+                        </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===== MY ROLE SUMMARY ===== -->
-        <section class="py-24 bg-white">
+        <!-- ===== SECTION 6: BÀI HỌC THỰC TIỄN & ĐỀ XUẤT PHÁT TRIỂN ===== -->
+        <section id="de-xuat" class="py-16 sm:py-24 bg-white">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="reveal-up">
-                    <div class="rounded-3xl p-10 lg:p-14 relative overflow-hidden" style="background: linear-gradient(135deg, #5E4630 0%, #7A5D3B 30%, #96744A 60%, #B08E64 100%);">
-                        <!-- Decorative -->
-                        <div class="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl"></div>
-                        <div class="absolute bottom-0 left-0 w-60 h-60 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/4 blur-3xl"></div>
-                        <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 20px 20px;"></div>
+                    <div class="rounded-3xl p-8 sm:p-10 lg:p-14 relative overflow-hidden shadow-2xl" style="background: linear-gradient(135deg, #5E4630 0%, #7A5D3B 35%, #96744A 75%, #B08E64 100%);">
+                        <div class="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 w-60 h-60 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/4 blur-3xl pointer-events-none"></div>
+                        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 20px 20px;"></div>
 
                         <div class="relative z-10">
                             <div class="text-center mb-10">
-                                <span class="font-bold uppercase tracking-[0.3em] text-xs" style="color: #EBD9C8;">Vai trò của tôi</span>
-                                <h3 class="font-heading text-2xl sm:text-3xl font-black text-white mt-3">Những gì tôi đã thực hiện</h3>
+                                <span class="font-bold uppercase tracking-[0.3em] text-xs" style="color: #EBD9C8;">Phần 06</span>
+                                <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-black text-white mt-2">Bài Học Thực Tiễn &amp; Đề Xuất Phát Triển</h2>
+                                <p class="text-white/75 text-sm sm:text-base max-w-2xl mx-auto mt-2">Các giải pháp tối ưu tiếp theo nhằm nâng cao độ tin cậy, trải nghiệm người dùng và tăng trưởng chuyển đổi bền vững</p>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/20 transition-all duration-300 group">
-                                    <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                                        <i class="fas fa-palette text-white text-xl"></i>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/15 hover:bg-white/15 transition-all duration-300">
+                                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-4">
+                                        <i class="fas fa-video text-white text-lg"></i>
                                     </div>
-                                    <p class="text-white font-bold text-sm mb-1">Thiết kế Logo</p>
-                                    <p class="text-white/60 text-xs">Nhận diện thương hiệu hoàn chỉnh</p>
+                                    <h3 class="text-white font-heading font-bold text-base mb-2">Tối ưu trang sản phẩm Shopee</h3>
+                                    <p class="text-white/80 text-sm leading-relaxed">
+                                        Bổ sung video thực tế mặc sản phẩm (<strong>Lookbook</strong>), hoàn thiện mô tả chi tiết về chất liệu, hướng dẫn bảo quản và triển khai chương trình tặng voucher cho đánh giá <strong>5 sao có hình ảnh</strong> nhằm tăng độ tin cậy cho các sản phẩm mới trên Shopee.
+                                    </p>
                                 </div>
-                                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/20 transition-all duration-300 group">
-                                    <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                                        <i class="fas fa-code text-white text-xl"></i>
+
+                                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/15 hover:bg-white/15 transition-all duration-300">
+                                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-4">
+                                        <i class="fas fa-language text-white text-lg"></i>
                                     </div>
-                                    <p class="text-white font-bold text-sm mb-1">Xây dựng Website</p>
-                                    <p class="text-white/60 text-xs">Thiết kế & tối ưu hóa UX/UI</p>
+                                    <h3 class="text-white font-heading font-bold text-base mb-2">Đồng bộ ngôn ngữ Website</h3>
+                                    <p class="text-white/80 text-sm leading-relaxed">
+                                        Thống nhất <strong>100% ngôn ngữ tiếng Việt</strong> trên thanh điều hướng Website (thay thế mục <em>"Contact"</em>) để tăng tính đồng bộ và chuyên nghiệp.
+                                    </p>
                                 </div>
-                                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/20 transition-all duration-300 group">
-                                    <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                                        <i class="fas fa-camera text-white text-xl"></i>
+
+                                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/15 hover:bg-white/15 transition-all duration-300">
+                                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-4">
+                                        <i class="fas fa-broadcast-tower text-white text-lg"></i>
                                     </div>
-                                    <p class="text-white font-bold text-sm mb-1">Hình ảnh sản phẩm</p>
-                                    <p class="text-white/60 text-xs">Chụp & chỉnh sửa ảnh chuyên nghiệp</p>
-                                </div>
-                                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/20 transition-all duration-300 group">
-                                    <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                                        <i class="fas fa-pen-fancy text-white text-xl"></i>
-                                    </div>
-                                    <p class="text-white font-bold text-sm mb-1">Content sáng tạo</p>
-                                    <p class="text-white/60 text-xs">Viết bài, caption & chiến lược nội dung</p>
+                                    <h3 class="text-white font-heading font-bold text-base mb-2">Đẩy mạnh Video &amp; Livestream TikTok</h3>
+                                    <p class="text-white/80 text-sm leading-relaxed">
+                                        Duy trì sản xuất video ngắn và tổ chức livestream định kỳ trên <strong>TikTok Shop</strong> để nâng cao tỷ lệ chuyển đổi và tạo nguồn truy cập tự nhiên ổn định.
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -850,7 +916,7 @@
         <!-- ===== CTA & BACK ===== -->
         <section class="py-16 bg-gradient-to-b from-white to-herva-50">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal-up">
-                <p class="text-herva-700/60 text-lg mb-6">Cảm ơn bạn đã xem qua Case Study này!</p>
+                <p class="text-herva-700/70 text-lg mb-6">Cảm ơn bạn đã xem qua Case Study này!</p>
                 <div class="flex flex-wrap justify-center gap-4">
                     <a href="/"
                        class="inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 pulse-ring"
@@ -892,6 +958,7 @@
         // Back to top button visibility
         const backToTopBtn = document.getElementById('backToTop');
         window.addEventListener('scroll', () => {
+            if (!backToTopBtn) return;
             if (window.scrollY > 400) {
                 backToTopBtn.classList.add('visible');
             } else {
@@ -902,12 +969,13 @@
         // Navbar scroll effect
         const navbarCase = document.getElementById('navbar-case');
         window.addEventListener('scroll', () => {
+            if (!navbarCase) return;
             if (window.scrollY > 50) {
                 navbarCase.classList.add('shadow-md');
-                navbarCase.style.backgroundColor = 'rgba(255,255,255,0.95)';
+                navbarCase.style.backgroundColor = 'rgba(251, 248, 244, 0.96)';
             } else {
                 navbarCase.classList.remove('shadow-md');
-                navbarCase.style.backgroundColor = 'rgba(255,255,255,0.9)';
+                navbarCase.style.backgroundColor = 'rgba(251, 248, 244, 0.9)';
             }
         });
     </script>
