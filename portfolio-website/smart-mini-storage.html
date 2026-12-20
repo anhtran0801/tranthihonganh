@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Mini Storage (SMS) | Case Study | Trần Thị Hồng Ánh</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
+    <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
+
+    <!-- Clean URLs (remove .html on web, keep working locally) -->
+    <script>
+        if (location.protocol !== 'file:') {
+            if (location.pathname.endsWith('/index.html')) {
+                history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+            } else if (location.pathname.endsWith('.html')) {
+                history.replaceState(null, '', location.pathname.slice(0, -5) + location.search + location.hash);
+            }
+        } else {
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+                    var href = a.getAttribute('href');
+                    if (href === '/') a.setAttribute('href', 'index.html');
+                    else if (href.startsWith('/#')) a.setAttribute('href', 'index.html' + href.slice(1));
+                    else if (!href.includes('.')) a.setAttribute('href', href.slice(1) + '.html');
+                });
+            });
+        }
+    </script>
+    <meta name="description"
+        content="Case Study Smart Mini Storage (SMS) – Lưu trữ thông minh, vận chuyển an toàn. Mô hình On-demand Storage kết hợp giao nhận tận nơi và ứng dụng AI tại Đà Nẵng.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#072A60',
+                        accent: '#2563EB',
+                        background: '#FFFFFF',
+                        textMain: '#0F163A',
+                        textLight: '#475569',
+                        sms: {
+                            navy: '#072A60',
+                            deep: '#061A3D',
+                            royal: '#0A2E6B',
+                            green: '#109868',
+                            emerald: '#059669',
+                            blue: '#2563EB',
+                            soft: '#F4F8FB',
+                            border: '#DCE7F3',
+                            mint: '#ECFDF5'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0F163A;
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sms-hero-bg {
+            background:
+                radial-gradient(60% 55% at 15% 18%, rgba(16, 152, 104, 0.24) 0%, rgba(16, 152, 104, 0) 70%),
+                radial-gradient(50% 45% at 88% 22%, rgba(37, 99, 235, 0.26) 0%, rgba(37, 99, 235, 0) 70%),
+                linear-gradient(135deg, #061A3D 0%, #0A2E6B 55%, #0D425A 100%);
+        }
+
+        .sms-dark-card {
+            background:
+                radial-gradient(55% 65% at 92% 15%, rgba(16, 152, 104, 0.22) 0%, rgba(16, 152, 104, 0) 70%),
+                radial-gradient(50% 60% at 8% 85%, rgba(37, 99, 235, 0.22) 0%, rgba(37, 99, 235, 0) 70%),
+                linear-gradient(135deg, #061A3D 0%, #0A2E6B 58%, #0C3F56 100%);
+        }
+
+        .sms-card {
+            background: #FFFFFF;
+            border: 1px solid #DCE7F3;
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .sms-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 38px -18px rgba(7, 42, 96, 0.18);
+            border-color: #93C5FD;
+        }
+
+        .sms-thumb {
+            border: 2px solid #DCE7F3;
+            background: #FFFFFF;
+            transition: all 0.25s ease;
+        }
+
+        .sms-thumb:hover {
+            border-color: #109868;
+            transform: translateY(-2px);
+        }
+
+        .sms-thumb.is-active {
+            border-color: #109868;
+            background: #ECFDF5;
+            box-shadow: 0 12px 26px -12px rgba(16, 152, 104, 0.35);
+        }
+
+        .navbar-case-scrolled {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #DCE7F3;
+            box-shadow: 0 8px 24px -16px rgba(6, 26, 61, 0.18);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-sms-green selection:text-white">
+
+    <!-- Sticky Compact Topbar -->
+    <header id="navbar-case"
+        class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-sms-border transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="/"
+                class="inline-flex items-center gap-2.5 text-sm font-semibold text-textMain hover:text-sms-navy transition-colors whitespace-nowrap">
+                <span
+                    class="w-8 h-8 rounded-full bg-sms-soft border border-sms-border flex items-center justify-center text-sms-navy">
+                    <i class="fas fa-arrow-left text-xs"></i>
+                </span>
+                <span>Quay lại Portfolio</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-textLight">
+                <a href="#tong-quan" class="hover:text-sms-navy transition-colors whitespace-nowrap">Tổng quan</a>
+                <a href="#thi-truong" class="hover:text-sms-navy transition-colors whitespace-nowrap">Thị trường &amp; Giải pháp</a>
+                <a href="#chien-luoc" class="hover:text-sms-navy transition-colors whitespace-nowrap">Chiến lược &amp; Marketing</a>
+                <a href="#cong-nghe" class="hover:text-sms-navy transition-colors whitespace-nowrap">AI &amp; Sản phẩm</a>
+            </nav>
+
+            <span
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sms-mint text-sms-emerald border border-emerald-200 whitespace-nowrap">
+                <span class="w-2 h-2 rounded-full bg-gradient-to-r from-sms-navy to-sms-green"></span>
+                Smart Mini Storage · SMS
+            </span>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             SECTION 1: TỔNG QUAN DỰ ÁN & NGUỒN GỐC Ý TƯỞNG
+        ========================================================== -->
+        <section id="tong-quan">
+            <!-- Dark Navy-Emerald Hero Band -->
+            <div class="sms-hero-bg text-white py-14 sm:py-20 relative overflow-hidden">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <!-- Left Column -->
+                        <div class="lg:col-span-7 reveal-up">
+                            <div class="flex flex-wrap items-center gap-2.5 mb-5">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-emerald-200 border border-white/15 backdrop-blur-sm">
+                                    <i class="fas fa-location-dot text-emerald-300"></i>
+                                    On-demand Storage · Đà Nẵng
+                                </span>
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-500/25 text-blue-100 border border-blue-300/25">
+                                    <i class="fas fa-users text-blue-200"></i>
+                                    Dự án nhóm 6 thành viên
+                                </span>
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-100 border border-white/15">
+                                    06/2026 – 08/2026
+                                </span>
+                            </div>
+
+                            <h1 class="font-heading text-3xl sm:text-4xl lg:text-[44px] font-black leading-[1.16] tracking-tight text-white mb-4"
+                                style="text-wrap: balance;">
+                                Smart Mini Storage (SMS)
+                            </h1>
+
+                            <p class="text-lg sm:text-xl font-medium text-emerald-300 leading-relaxed mb-4"
+                                style="text-wrap: balance;">
+                                "Lưu trữ thông minh – Vận chuyển an toàn"
+                            </p>
+
+                            <p class="text-sm sm:text-base font-normal text-slate-200/95 leading-relaxed mb-7">
+                                Mô hình lưu trữ cá nhân theo nhu cầu (On-demand Storage) kết hợp dịch vụ giao nhận tận nơi tại Đà Nẵng, giúp giải phóng không gian sống với chi phí linh hoạt theo từng thùng.
+                            </p>
+
+                            <div class="grid sm:grid-cols-3 gap-3.5">
+                                <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3.5 backdrop-blur-sm">
+                                    <p class="text-[11px] font-medium uppercase tracking-wider text-emerald-200 mb-1">Quy mô</p>
+                                    <p class="text-sm font-medium text-white leading-snug">Dự án nhóm 6 thành viên</p>
+                                </div>
+                                <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3.5 backdrop-blur-sm">
+                                    <p class="text-[11px] font-medium uppercase tracking-wider text-blue-200 mb-1">Thị trường</p>
+                                    <p class="text-sm font-medium text-white leading-snug">TP. Đà Nẵng</p>
+                                </div>
+                                <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3.5 backdrop-blur-sm">
+                                    <p class="text-[11px] font-medium uppercase tracking-wider text-slate-200 mb-1">Mô hình</p>
+                                    <p class="text-sm font-medium text-white leading-snug">On-demand Storage + Giao nhận tận nơi</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Official SMS Logo Frame -->
+                        <div class="lg:col-span-5 reveal-up" style="transition-delay: 100ms;">
+                            <div
+                                class="rounded-[2rem] bg-white p-6 sm:p-8 shadow-2xl shadow-black/40 border border-white/20 max-w-md mx-auto">
+                                <div class="bg-white rounded-2xl p-3 flex items-center justify-center">
+                                    <img src="assets/images/image.png" alt="Logo Smart Mini Storage SMS"
+                                        class="w-full max-w-[270px] h-auto object-contain mx-auto">
+                                </div>
+                                <div
+                                    class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs text-textLight">
+                                    <span class="font-medium text-sms-navy">Smart Mini Storage</span>
+                                    <span
+                                        class="px-2.5 py-1 rounded-full bg-sms-mint text-sms-emerald font-medium border border-emerald-200">
+                                        On-demand Logistics
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Strip + Origin Story & Role -->
+            <div class="py-12 sm:py-14 bg-white border-b border-sms-border">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <!-- 4 Highlight KPIs -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal-up">
+                        <div class="sms-card rounded-2xl p-5">
+                            <p class="font-heading text-2xl sm:text-3xl font-extrabold text-sms-navy mb-1">50,44 triệu USD</p>
+                            <p class="text-xs sm:text-sm font-normal text-textLight leading-relaxed">Dự báo Self-Storage Việt Nam năm 2032 (CAGR ~18,2%)</p>
+                        </div>
+                        <div class="sms-card rounded-2xl p-5">
+                            <p class="font-heading text-2xl sm:text-3xl font-extrabold text-sms-green mb-1">3 Size S · M · L</p>
+                            <p class="text-xs sm:text-sm font-normal text-textLight leading-relaxed">Thuê theo thùng, tính phí linh hoạt tuần / tháng / học kỳ</p>
+                        </div>
+                        <div class="sms-card rounded-2xl p-5">
+                            <p class="font-heading text-2xl sm:text-3xl font-extrabold text-sms-blue mb-1">55 triệu/tháng</p>
+                            <p class="text-xs sm:text-sm font-normal text-textLight leading-relaxed">Định phí vận hành dự kiến theo mô hình cuốn chiếu</p>
+                        </div>
+                        <div class="sms-card rounded-2xl p-5">
+                            <p class="font-heading text-2xl sm:text-3xl font-extrabold text-emerald-700 mb-1">16 triệu/tháng</p>
+                            <p class="text-xs sm:text-sm font-normal text-textLight leading-relaxed">Ngân sách triển khai Marketing đa kênh (6 hạng mục)</p>
+                        </div>
+                    </div>
+
+                    <!-- Origin Story + Role Grid -->
+                    <div class="grid lg:grid-cols-12 gap-6 reveal-up">
+                        <div class="lg:col-span-7 sms-card rounded-3xl p-6 sm:p-7 bg-sms-soft/70">
+                            <div class="flex items-center gap-3 mb-3.5">
+                                <span
+                                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-sms-navy to-sms-green text-white flex items-center justify-center shrink-0">
+                                    <i class="fas fa-lightbulb"></i>
+                                </span>
+                                <h2 class="font-heading text-lg sm:text-xl font-bold text-sms-navy"
+                                    style="text-wrap: balance;">
+                                    Nguồn gốc ý tưởng (Origin Story)
+                                </h2>
+                            </div>
+                            <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                                Xuất phát từ thực tế quản lý dãy nhà trọ của một thành viên trong nhóm. Quan sát trực tiếp cho thấy người thuê trọ thường xuyên rơi vào cảnh phòng chật chội nhưng không đủ ngân sách để đổi sang phòng lớn hơn, trong khi kho truyền thống lại yêu cầu thuê diện tích lớn, nằm ở ngoại ô và bắt khách hàng tự vận chuyển đồ đạc.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-5 sms-card rounded-3xl p-6 sm:p-7">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span
+                                    class="w-10 h-10 rounded-xl bg-sms-mint text-sms-emerald border border-emerald-200 flex items-center justify-center shrink-0">
+                                    <i class="fas fa-user-check"></i>
+                                </span>
+                                <h2 class="font-heading text-lg sm:text-xl font-bold text-sms-navy"
+                                    style="text-wrap: balance;">
+                                    Vai trò trong nhóm (6 thành viên)
+                                </h2>
+                            </div>
+                            <div class="space-y-2.5">
+                                <div class="flex items-center gap-3 rounded-xl bg-sms-soft border border-sms-border px-3.5 py-2.5">
+                                    <i class="fas fa-magnifying-glass-chart text-sms-navy text-xs shrink-0"></i>
+                                    <span class="text-sm font-normal text-textMain">Nghiên cứu thị trường &amp; khảo sát nhu cầu</span>
+                                </div>
+                                <div class="flex items-center gap-3 rounded-xl bg-sms-soft border border-sms-border px-3.5 py-2.5">
+                                    <i class="fas fa-th-large text-sms-green text-xs shrink-0"></i>
+                                    <span class="text-sm font-normal text-textMain">Xây dựng Business Model Canvas (BMC)</span>
+                                </div>
+                                <div class="flex items-center gap-3 rounded-xl bg-sms-soft border border-sms-border px-3.5 py-2.5">
+                                    <i class="fas fa-file-invoice-dollar text-sms-blue text-xs shrink-0"></i>
+                                    <span class="text-sm font-normal text-textMain">Lập báo cáo chi phí 2 năm</span>
+                                </div>
+                                <div class="flex items-center gap-3 rounded-xl bg-sms-soft border border-sms-border px-3.5 py-2.5">
+                                    <i class="fas fa-route text-emerald-700 text-xs shrink-0"></i>
+                                    <span class="text-sm font-normal text-textMain">Hoạch định kế hoạch phát triển &amp; Go-to-Market</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: BỐI CẢNH THỊ TRƯỜNG & GIẢI PHÁP ĐỀ XUẤT
+        ========================================================== -->
+        <section id="thi-truong" class="py-16 sm:py-20 bg-sms-soft border-b border-sms-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12 reveal-up">
+                    <span
+                        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-white text-sms-navy border border-sms-border mb-3">
+                        02 · Market Context &amp; Solution
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-black text-sms-navy leading-tight mb-3"
+                        style="text-wrap: balance;">
+                        Bối Cảnh Thị Trường &amp; Giải Pháp Đề Xuất
+                    </h2>
+                    <p class="text-sm sm:text-base font-normal text-textLight leading-relaxed">
+                        Dữ liệu vĩ mô về không gian sống tại Đà Nẵng, tốc độ tăng trưởng ngành Self-Storage Việt Nam và quy trình dịch vụ 5 bước số hóa.
+                    </p>
+                </div>
+
+                <!-- Row 1: 2 Market Data Cards -->
+                <div class="grid lg:grid-cols-2 gap-6 mb-6">
+                    <!-- Market Card 1: Da Nang Housing -->
+                    <article class="sms-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sms-navy to-sms-blue text-white flex items-center justify-center shrink-0">
+                                        <i class="fas fa-city"></i>
+                                    </span>
+                                    <h3 class="font-heading text-lg sm:text-xl font-bold text-sms-navy"
+                                        style="text-wrap: balance;">
+                                        Đô thị hóa &amp; Diện tích nhà ở Đà Nẵng
+                                    </h3>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 mb-5">
+                                <div class="rounded-2xl bg-sms-soft border border-sms-border p-4">
+                                    <p class="font-heading text-2xl sm:text-3xl font-extrabold text-sms-navy mb-1">~30 m²</p>
+                                    <p class="text-xs font-normal text-textLight leading-snug">Diện tích sàn/người mục tiêu bình quân 2025</p>
+                                </div>
+                                <div class="rounded-2xl bg-sms-mint border border-emerald-200 p-4">
+                                    <p class="font-heading text-2xl sm:text-3xl font-extrabold text-sms-emerald mb-1">15–20 m²</p>
+                                    <p class="text-xs font-normal text-textLight leading-snug">Mức diện tích sàn tối thiểu trên mỗi người</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            Tại Đà Nẵng, quá trình đô thị hóa đẩy mạnh xu hướng nhà ở diện tích nhỏ, với diện tích bình quân mục tiêu năm 2025 đạt khoảng 30 m² sàn/người và mức tối thiểu chỉ 15–20 m² sàn/người (UBND TP Đà Nẵng, 2024).
+                        </p>
+                    </article>
+
+                    <!-- Market Card 2: Vietnam Self-Storage Growth -->
+                    <article class="sms-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up"
+                        style="transition-delay: 80ms;">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sms-green to-teal-500 text-white flex items-center justify-center shrink-0">
+                                        <i class="fas fa-arrow-trend-up"></i>
+                                    </span>
+                                    <h3 class="font-heading text-lg sm:text-xl font-bold text-sms-navy"
+                                        style="text-wrap: balance;">
+                                        Tăng trưởng Self-Storage Việt Nam
+                                    </h3>
+                                </div>
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-medium bg-sms-mint text-sms-emerald border border-emerald-200 whitespace-nowrap">
+                                    CAGR ~18,2%
+                                </span>
+                            </div>
+
+                            <div class="rounded-2xl bg-sms-soft border border-sms-border p-4 mb-5 space-y-3">
+                                <div>
+                                    <div class="flex justify-between text-xs text-textLight mb-1">
+                                        <span>Năm 2024</span>
+                                        <span class="text-sms-navy font-medium">13,24 triệu USD</span>
+                                    </div>
+                                    <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                                        <div class="h-full rounded-full bg-sms-blue" style="width: 26%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs text-textLight mb-1">
+                                        <span>Dự báo năm 2032</span>
+                                        <span class="text-sms-emerald font-medium">50,44 triệu USD</span>
+                                    </div>
+                                    <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-sms-navy to-sms-green" style="width: 100%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            Thị trường dịch vụ lưu trữ cá nhân (Self-Storage) tại Việt Nam đạt 13,24 triệu USD năm 2024 và dự kiến tăng lên 50,44 triệu USD vào năm 2032, với tốc độ tăng trưởng kép (CAGR) khoảng 18,2% (Verified Market Research, 2025).
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Row 2: Target Customers + Core Solution -->
+                <div class="grid lg:grid-cols-12 gap-6 mb-10">
+                    <div class="lg:col-span-7 sms-card rounded-3xl p-6 sm:p-7 reveal-up">
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-sms-navy mb-4"
+                            style="text-wrap: balance;">
+                            Khách hàng mục tiêu (3 phân khúc chính)
+                        </h3>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div class="rounded-2xl bg-sms-soft border border-sms-border p-4">
+                                <span
+                                    class="w-9 h-9 rounded-xl bg-white text-sms-navy border border-sms-border flex items-center justify-center mb-3">
+                                    <i class="fas fa-graduation-cap text-sm"></i>
+                                </span>
+                                <h4 class="font-heading text-sm font-bold text-sms-navy mb-1" style="text-wrap: balance;">
+                                    Sinh viên
+                                </h4>
+                                <p class="text-xs font-normal text-textLight leading-relaxed">
+                                    Sinh viên ở trọ, ký túc xá và sinh viên ngoại tỉnh có nhu cầu gửi đồ theo mùa hoặc kỳ nghỉ.
+                                </p>
+                            </div>
+                            <div class="rounded-2xl bg-sms-soft border border-sms-border p-4">
+                                <span
+                                    class="w-9 h-9 rounded-xl bg-white text-sms-blue border border-sms-border flex items-center justify-center mb-3">
+                                    <i class="fas fa-briefcase text-sm"></i>
+                                </span>
+                                <h4 class="font-heading text-sm font-bold text-sms-navy mb-1" style="text-wrap: balance;">
+                                    Người lao động trẻ
+                                </h4>
+                                <p class="text-xs font-normal text-textLight leading-relaxed">
+                                    Nhân sự trẻ thuê phòng diện tích nhỏ muốn giải phóng không gian sinh hoạt mà không đổi phòng.
+                                </p>
+                            </div>
+                            <div class="rounded-2xl bg-sms-soft border border-sms-border p-4">
+                                <span
+                                    class="w-9 h-9 rounded-xl bg-white text-sms-green border border-emerald-200 flex items-center justify-center mb-3">
+                                    <i class="fas fa-store text-sm"></i>
+                                </span>
+                                <h4 class="font-heading text-sm font-bold text-sms-navy mb-1" style="text-wrap: balance;">
+                                    Chủ shop online nhỏ
+                                </h4>
+                                <p class="text-xs font-normal text-textLight leading-relaxed">
+                                    Các mô hình kinh doanh online quy mô nhỏ cần không gian lưu trữ hàng hóa gọn nhẹ và linh hoạt.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 sms-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up"
+                        style="transition-delay: 80ms;">
+                        <div>
+                            <h3 class="font-heading text-lg sm:text-xl font-bold text-sms-navy mb-4"
+                                style="text-wrap: balance;">
+                                Giải pháp cốt lõi
+                            </h3>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sms-navy text-white">Size S</span>
+                                <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sms-blue text-white">Size M</span>
+                                <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sms-green text-white">Size L</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-sms-soft border border-sms-border text-textMain">Theo tuần</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-sms-soft border border-sms-border text-textMain">Theo tháng</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-sms-soft border border-sms-border text-textMain">Theo học kỳ</span>
+                            </div>
+                        </div>
+                        <p class="text-sm sm:text-[15px] font-normal text-textLight leading-relaxed">
+                            Cho phép thuê lưu trữ theo từng thùng tiêu chuẩn (Size S, M, L) và tính phí linh hoạt theo thời gian sử dụng (tuần, tháng, học kỳ), giúp tối ưu chi phí và giải phóng không gian sống.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 3: 5-Step Digital Process -->
+                <div class="bg-white rounded-[2rem] border border-sms-border p-6 sm:p-8 shadow-sm reveal-up">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-widest text-sms-green mb-1">Số hóa trên ứng dụng</p>
+                            <h3 class="font-heading text-xl sm:text-2xl font-bold text-sms-navy"
+                                style="text-wrap: balance;">
+                                Quy trình dịch vụ 5 bước
+                            </h3>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-sms-mint border border-emerald-200 text-xs font-medium text-sms-emerald">
+                            Khép kín · Bảo mật QR &amp; Seal
+                        </span>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <div class="rounded-2xl bg-sms-soft border border-sms-border p-4 flex flex-col">
+                            <span class="w-8 h-8 rounded-full bg-sms-navy text-white text-xs font-bold flex items-center justify-center mb-3">01</span>
+                            <h4 class="font-heading text-sm font-bold text-sms-navy mb-1.5" style="text-wrap: balance;">Đặt dịch vụ trực tuyến</h4>
+                            <p class="text-xs font-normal text-textLight leading-relaxed">Khách hàng chọn kích thước thùng, thời hạn gửi và lịch hẹn trên ứng dụng.</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-sms-soft border border-sms-border p-4 flex flex-col">
+                            <span class="w-8 h-8 rounded-full bg-sms-navy text-white text-xs font-bold flex items-center justify-center mb-3">02</span>
+                            <h4 class="font-heading text-sm font-bold text-sms-navy mb-1.5" style="text-wrap: balance;">Giao thùng tận nơi</h4>
+                            <p class="text-xs font-normal text-textLight leading-relaxed">Giao thùng nhựa chuyên dụng đến đúng địa chỉ phòng trọ hoặc cửa hàng.</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-sms-soft border border-sms-border p-4 flex flex-col">
+                            <span class="w-8 h-8 rounded-full bg-sms-blue text-white text-xs font-bold flex items-center justify-center mb-3">03</span>
+                            <h4 class="font-heading text-sm font-bold text-sms-navy mb-1.5" style="text-wrap: balance;">Đóng gói &amp; Dán QR</h4>
+                            <p class="text-xs font-normal text-textLight leading-relaxed">Đóng gói đồ đạc, dán mã QR định danh và khóa seal niêm phong ngay tại chỗ.</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-sms-soft border border-sms-border p-4 flex flex-col">
+                            <span class="w-8 h-8 rounded-full bg-sms-green text-white text-xs font-bold flex items-center justify-center mb-3">04</span>
+                            <h4 class="font-heading text-sm font-bold text-sms-navy mb-1.5" style="text-wrap: balance;">Vận chuyển &amp; Lưu kho</h4>
+                            <p class="text-xs font-normal text-textLight leading-relaxed">Bảo quản tại kho bảo mật trang bị camera, hệ thống PCCC và kiểm soát ra vào.</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-sms-mint border border-emerald-200 p-4 flex flex-col sm:col-span-2 lg:col-span-1">
+                            <span class="w-8 h-8 rounded-full bg-sms-emerald text-white text-xs font-bold flex items-center justify-center mb-3">05</span>
+                            <h4 class="font-heading text-sm font-bold text-sms-navy mb-1.5" style="text-wrap: balance;">Giao trả tận nơi</h4>
+                            <p class="text-xs font-normal text-textLight leading-relaxed">Vận chuyển hoàn trả thùng hàng đúng hẹn ngay khi khách hàng gửi yêu cầu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: CHIẾN LƯỢC KINH DOANH & KẾ HOẠCH MARKETING
+        ========================================================== -->
+        <section id="chien-luoc" class="py-16 sm:py-20 bg-white border-b border-sms-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12 reveal-up">
+                    <span
+                        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-sms-soft text-sms-navy border border-sms-border mb-3">
+                        03 · Business Strategy &amp; Go-to-Market
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-black text-sms-navy leading-tight mb-3"
+                        style="text-wrap: balance;">
+                        Chiến Lược Kinh Doanh &amp; Kế Hoạch Marketing
+                    </h2>
+                    <p class="text-sm sm:text-base font-normal text-textLight leading-relaxed">
+                        Hệ thống khung phân tích chiến lược, mô hình tài chính cuốn chiếu, đối tác hệ sinh thái và kế hoạch tung sản phẩm đa kênh.
+                    </p>
+                </div>
+
+                <!-- Block A: 7 Strategic Frameworks Ribbon -->
+                <div class="rounded-3xl bg-sms-soft border border-sms-border p-5 sm:p-6 mb-8 reveal-up">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-sms-navy mb-3.5 text-center">
+                        Hệ thống khung phân tích chiến lược đã hoàn thiện
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-full bg-white border border-sms-border text-xs font-medium text-sms-navy">PESTLE</span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-white border border-sms-border text-xs font-medium text-sms-navy">SWOT</span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-white border border-sms-border text-xs font-medium text-sms-navy">Ma trận TOWS</span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-white border border-sms-border text-xs font-medium text-sms-navy">Mô hình 5 áp lực cạnh tranh của Porter</span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-white border border-sms-border text-xs font-medium text-sms-navy">Value Proposition Canvas (VPC)</span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-white border border-sms-border text-xs font-medium text-sms-navy">Business Model Canvas (BMC)</span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-white border border-sms-border text-xs font-medium text-sms-navy">VRIO</span>
+                    </div>
+                </div>
+
+                <!-- Block B: Cost Structure + Revenue & Partners -->
+                <div class="grid lg:grid-cols-12 gap-6 mb-10">
+                    <!-- Fixed Cost Structure -->
+                    <div class="lg:col-span-7 sms-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                                <h3 class="font-heading text-lg sm:text-xl font-bold text-sms-navy"
+                                    style="text-wrap: balance;">
+                                    Cơ cấu định phí dự kiến
+                                </h3>
+                                <span class="px-3.5 py-1 rounded-full bg-sms-navy text-white text-xs font-semibold">
+                                    55 triệu đồng/tháng
+                                </span>
+                            </div>
+
+                            <div class="space-y-4 mb-5">
+                                <div>
+                                    <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                                        <span class="text-textMain font-normal">Thuê kho tổng &amp; Hub trung chuyển</span>
+                                        <span class="text-sms-navy font-medium">30 triệu (54,5%)</span>
+                                    </div>
+                                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                                        <div class="h-full rounded-full bg-sms-navy" style="width: 54.5%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                                        <span class="text-textMain font-normal">Nhân sự vận hành</span>
+                                        <span class="text-sms-blue font-medium">14 triệu (25,5%)</span>
+                                    </div>
+                                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                                        <div class="h-full rounded-full bg-sms-blue" style="width: 25.5%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                                        <span class="text-textMain font-normal">Bảo trì App &amp; Marketing</span>
+                                        <span class="text-sms-green font-medium">6 triệu (10,9%)</span>
+                                    </div>
+                                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                                        <div class="h-full rounded-full bg-sms-green" style="width: 10.9%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                                        <span class="text-textMain font-normal">Khấu hao thiết bị</span>
+                                        <span class="text-slate-600 font-medium">5 triệu (9,1%)</span>
+                                    </div>
+                                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                                        <div class="h-full rounded-full bg-slate-500" style="width: 9.1%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm font-normal text-textLight leading-relaxed pt-4 border-t border-sms-border">
+                            Triển khai theo hình thức cuốn chiếu để kiểm soát dòng tiền và tuân thủ quy định PCCC (Nghị định 136/2020/NĐ-CP và 50/2024/NĐ-CP).
+                        </p>
+                    </div>
+
+                    <!-- Revenue & Ecosystem Partners -->
+                    <div class="lg:col-span-5 flex flex-col gap-6">
+                        <div class="sms-card rounded-3xl p-6 reveal-up" style="transition-delay: 80ms;">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-sms-mint text-sms-emerald border border-emerald-200 flex items-center justify-center shrink-0">
+                                    <i class="fas fa-wallet"></i>
+                                </span>
+                                <h3 class="font-heading text-base sm:text-lg font-bold text-sms-navy"
+                                    style="text-wrap: balance;">
+                                    Nguồn thu chính
+                                </h3>
+                            </div>
+                            <p class="text-sm font-normal text-textLight leading-relaxed">
+                                Phí thuê thùng theo kích thước và thời gian kết hợp phí dịch vụ giao nhận (tiêu chuẩn hoặc hỏa tốc).
+                            </p>
+                        </div>
+
+                        <div class="sms-card rounded-3xl p-6 flex-1 reveal-up" style="transition-delay: 120ms;">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="w-10 h-10 rounded-xl bg-blue-50 text-sms-blue border border-blue-200 flex items-center justify-center shrink-0">
+                                    <i class="fas fa-handshake"></i>
+                                </span>
+                                <h3 class="font-heading text-base sm:text-lg font-bold text-sms-navy"
+                                    style="text-wrap: balance;">
+                                    Hệ sinh thái đối tác tiềm năng
+                                </h3>
+                            </div>
+
+                            <div class="space-y-3 text-xs">
+                                <div>
+                                    <p class="font-medium text-sms-navy mb-1.5">Nhà cung cấp thùng nhựa</p>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="px-2.5 py-1 rounded-lg bg-sms-soft border border-sms-border text-textMain">Nhựa Duy Tân</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-sms-soft border border-sms-border text-textMain">Đại Đồng Tiến</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-sms-soft border border-sms-border text-textMain">Song Long Plastic</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-sms-navy mb-1.5">Thanh toán điện tử</p>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="px-2.5 py-1 rounded-lg bg-sms-soft border border-sms-border text-textMain">MoMo</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-sms-soft border border-sms-border text-textMain">VNPay</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-sms-soft border border-sms-border text-textMain">ZaloPay</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-sms-navy mb-1.5">Hạ tầng IoT / Cloud</p>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="px-2.5 py-1 rounded-lg bg-sms-soft border border-sms-border text-textMain">Viettel Solutions</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-sms-soft border border-sms-border text-textMain">FPT Smart Cloud</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Block C: Go-to-Market Marketing Campaign -->
+                <div class="sms-dark-card rounded-[2rem] p-7 sm:p-10 text-white mb-6 shadow-xl reveal-up">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-emerald-300 border border-white/15 mb-3">
+                                <i class="fas fa-bullhorn"></i>
+                                Chiến dịch Marketing chủ lực (Go-to-Market)
+                            </span>
+                            <h3 class="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold text-white"
+                                style="text-wrap: balance;">
+                                "Giải Phóng Không Gian – Nhẹ Nhàng Về Quê"
+                            </h3>
+                        </div>
+                        <span class="px-4 py-2 rounded-2xl bg-white/10 border border-white/15 text-xs sm:text-sm text-emerald-200">
+                            Trước kỳ nghỉ hè &amp; nghỉ Tết 1 tháng
+                        </span>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-5">
+                        <div class="rounded-2xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm">
+                            <div class="flex items-center gap-2.5 mb-2.5">
+                                <i class="fas fa-map-location-dot text-emerald-300"></i>
+                                <h4 class="font-heading text-base font-bold text-white" style="text-wrap: balance;">
+                                    Kích hoạt điểm bán (Local Activation)
+                                </h4>
+                            </div>
+                            <p class="text-sm font-normal text-slate-200/95 leading-relaxed">
+                                Đặt Booth trải nghiệm tại cổng các trường đại học lớn và cụm ký túc xá; tổ chức mini-game cân đo hành lý; tặng 1 tháng lưu trữ miễn phí cho 100 sinh viên đăng ký sớm; liên kết ban quản lý KTX và chủ nhà trọ để đặt standee.
+                            </p>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm">
+                            <div class="flex items-center gap-2.5 mb-2.5">
+                                <i class="fas fa-share-nodes text-blue-300"></i>
+                                <h4 class="font-heading text-base font-bold text-white" style="text-wrap: balance;">
+                                    Digital &amp; Cơ chế lan truyền (Growth Loop)
+                                </h4>
+                            </div>
+                            <p class="text-sm font-normal text-slate-200/95 leading-relaxed">
+                                Sản xuất video ngắn trên TikTok, Reels dạng tình huống hài hước và biến hình "Before &amp; After" phòng trọ gọn gàng; kích hoạt chương trình Referral ("Mời bạn gửi đồ – Nhận ngay 1 tháng lưu trữ miễn phí cho cả hai").
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marketing Budget Allocation Card -->
+                <div class="sms-card rounded-3xl p-6 sm:p-8 reveal-up">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div>
+                            <h3 class="font-heading text-lg sm:text-xl font-bold text-sms-navy"
+                                style="text-wrap: balance;">
+                                Phân bổ ngân sách triển khai Marketing
+                            </h3>
+                            <p class="text-xs sm:text-sm font-normal text-textLight mt-1">
+                                Tổng ngân sách 6 hạng mục trọng tâm nhằm cân bằng chuyển đổi trực tiếp và độ nhận diện thương hiệu.
+                            </p>
+                        </div>
+                        <span class="px-4 py-1.5 rounded-full bg-sms-mint text-sms-emerald border border-emerald-200 text-xs sm:text-sm font-semibold">
+                            16 triệu đồng/tháng
+                        </span>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-x-8 gap-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                                <span class="text-textMain font-normal">Quảng cáo Facebook / TikTok / Google</span>
+                                <span class="text-sms-navy font-medium">6 triệu/tháng</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                                <div class="h-full rounded-full bg-sms-navy" style="width: 100%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                                <span class="text-textMain font-normal">KOL / KOC &amp; Referral</span>
+                                <span class="text-sms-blue font-medium">3 triệu/tháng</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                                <div class="h-full rounded-full bg-sms-blue" style="width: 50%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                                <span class="text-textMain font-normal">Khuyến mãi &amp; Voucher</span>
+                                <span class="text-sms-green font-medium">3 triệu/tháng</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                                <div class="h-full rounded-full bg-sms-green" style="width: 50%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                                <span class="text-textMain font-normal">Thiết kế nội dung</span>
+                                <span class="text-teal-700 font-medium">2 triệu/tháng</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                                <div class="h-full rounded-full bg-teal-600" style="width: 33%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                                <span class="text-textMain font-normal">In ấn POSM</span>
+                                <span class="text-slate-600 font-medium">1 triệu/tháng</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                                <div class="h-full rounded-full bg-slate-500" style="width: 17%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                                <span class="text-textMain font-normal">Website / App &amp; Email Marketing</span>
+                                <span class="text-slate-600 font-medium">1 triệu/tháng</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                                <div class="h-full rounded-full bg-slate-500" style="width: 17%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: ĐIỂM NHẤN AI, TÁC ĐỘNG BỀN VỮNG & TƯ LIỆU
+        ========================================================== -->
+        <section id="cong-nghe" class="py-16 sm:py-20 bg-sms-soft">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12 reveal-up">
+                    <span
+                        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-white text-sms-emerald border border-emerald-200 mb-3">
+                        04 · AI, Sustainability &amp; Showcase
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-[34px] font-black text-sms-navy leading-tight mb-3"
+                        style="text-wrap: balance;">
+                        Điểm Nhấn AI, Tác Động Bền Vững &amp; Tư Liệu Trưng Bày
+                    </h2>
+                    <p class="text-sm sm:text-base font-normal text-textLight leading-relaxed">
+                        Kết hợp công nghệ vận hành thông minh, nguyên mẫu ứng dụng xây dựng bằng Vibe Coding và định hướng Logistics xanh tái sử dụng.
+                    </p>
+                </div>
+
+                <!-- 4 AI Application Cards -->
+                <div class="grid sm:grid-cols-2 gap-5 mb-8">
+                    <article class="sms-card rounded-3xl p-6 reveal-up">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-11 h-11 rounded-2xl bg-sms-navy text-white flex items-center justify-center shrink-0">
+                                <i class="fas fa-warehouse"></i>
+                            </span>
+                            <h3 class="font-heading text-base sm:text-lg font-bold text-sms-navy"
+                                style="text-wrap: balance;">
+                                AI Quản lý kho (WMS)
+                            </h3>
+                        </div>
+                        <p class="text-sm font-normal text-textLight leading-relaxed">
+                            Tích hợp AI vào hệ thống quản lý kho (WMS) để phân tích tần suất xuất nhập, tự động tối ưu mã số thùng và thiết lập lộ trình lấy/xếp hàng hình chữ U.
+                        </p>
+                    </article>
+
+                    <article class="sms-card rounded-3xl p-6 reveal-up" style="transition-delay: 60ms;">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-11 h-11 rounded-2xl bg-sms-blue text-white flex items-center justify-center shrink-0">
+                                <i class="fas fa-diagram-project"></i>
+                            </span>
+                            <h3 class="font-heading text-base sm:text-lg font-bold text-sms-navy"
+                                style="text-wrap: balance;">
+                                Gom đơn Clustering &amp; Blind Routing
+                            </h3>
+                        </div>
+                        <p class="text-sm font-normal text-textLight leading-relaxed">
+                            Áp dụng thuật toán gom đơn theo cụm (Clustering) trong bán kính 2 km và điều phối ngẫu nhiên bảo mật (Blind Routing) cho shipper.
+                        </p>
+                    </article>
+
+                    <article class="sms-card rounded-3xl p-6 reveal-up" style="transition-delay: 120ms;">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-11 h-11 rounded-2xl bg-sms-green text-white flex items-center justify-center shrink-0">
+                                <i class="fas fa-code"></i>
+                            </span>
+                            <h3 class="font-heading text-base sm:text-lg font-bold text-sms-navy"
+                                style="text-wrap: balance;">
+                                Nguyên mẫu ứng dụng (Vibe Coding)
+                            </h3>
+                        </div>
+                        <p class="text-sm font-normal text-textLight leading-relaxed">
+                            Phát triển nguyên mẫu ứng dụng (UI/UX và cơ sở dữ liệu) bằng công nghệ Vibe Coding trên nền tảng Emergent AI.
+                        </p>
+                    </article>
+
+                    <article class="sms-card rounded-3xl p-6 reveal-up" style="transition-delay: 180ms;">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-11 h-11 rounded-2xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                                <i class="fas fa-robot"></i>
+                            </span>
+                            <h3 class="font-heading text-base sm:text-lg font-bold text-sms-navy"
+                                style="text-wrap: balance;">
+                                AI Chatbot hỗ trợ 24/7
+                            </h3>
+                        </div>
+                        <p class="text-sm font-normal text-textLight leading-relaxed">
+                            Tích hợp AI Chatbot 24/7 trên App và Website để tư vấn chọn kích thước thùng, báo giá, hướng dẫn đóng gói và cập nhật trạng thái đơn hàng.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Social Impact & Sustainability Card -->
+                <div class="sms-dark-card rounded-[2rem] p-7 sm:p-9 text-white mb-12 shadow-xl reveal-up">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="rounded-2xl bg-white/10 border border-white/15 p-5">
+                            <div class="flex items-center gap-2.5 mb-2.5">
+                                <i class="fas fa-people-group text-blue-300"></i>
+                                <h3 class="font-heading text-base sm:text-lg font-bold text-white"
+                                    style="text-wrap: balance;">
+                                    Tác động xã hội &amp; Micro-Ecommerce
+                                </h3>
+                            </div>
+                            <p class="text-sm font-normal text-slate-200/95 leading-relaxed">
+                                Hỗ trợ sinh viên, người lao động trẻ giảm áp lực chi phí sinh hoạt và tạo bệ đỡ kho bãi cho các mô hình kinh doanh siêu nhỏ (Micro-Ecommerce).
+                            </p>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/10 border border-white/15 p-5">
+                            <div class="flex items-center gap-2.5 mb-2.5">
+                                <i class="fas fa-leaf text-emerald-300"></i>
+                                <h3 class="font-heading text-base sm:text-lg font-bold text-white"
+                                    style="text-wrap: balance;">
+                                    Phát triển bền vững &amp; Tái sử dụng
+                                </h3>
+                            </div>
+                            <p class="text-sm font-normal text-slate-200/95 leading-relaxed">
+                                Thay thế hoàn toàn thùng giấy carton dùng một lần bằng thùng nhựa cứng chuyên dụng có khả năng tái sử dụng hàng nghìn lần.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Prototype Showcase (5 Screens) -->
+                <div id="smsShowcase"
+                    class="rounded-[2rem] bg-white border border-sms-border p-5 sm:p-8 shadow-sm reveal-up">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-widest text-sms-green mb-1">Tư liệu trưng bày · Nguyên mẫu thực tế</p>
+                            <h3 class="font-heading text-xl sm:text-2xl font-bold text-sms-navy"
+                                style="text-wrap: balance;">
+                                Giao diện Web App &amp; Hệ thống Quản trị Kho (WMS)
+                            </h3>
+                        </div>
+
+                        <div class="flex items-center gap-2.5">
+                            <span id="smsCounter"
+                                class="px-3 py-1.5 rounded-full bg-sms-mint border border-emerald-200 text-xs font-semibold text-sms-emerald">
+                                1 / 5
+                            </span>
+                            <button type="button" id="smsPrev" aria-label="Ảnh trước"
+                                class="w-9 h-9 rounded-full bg-sms-soft border border-sms-border text-sms-navy hover:bg-sms-navy hover:text-white hover:border-sms-navy transition-colors flex items-center justify-center">
+                                <i class="fas fa-chevron-left text-xs"></i>
+                            </button>
+                            <button type="button" id="smsNext" aria-label="Ảnh tiếp theo"
+                                class="w-9 h-9 rounded-full bg-sms-soft border border-sms-border text-sms-navy hover:bg-sms-navy hover:text-white hover:border-sms-navy transition-colors flex items-center justify-center">
+                                <i class="fas fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Browser Frame -->
+                    <div class="rounded-2xl bg-white border border-sms-border overflow-hidden shadow-md">
+                        <div class="px-4 py-2.5 bg-sms-soft border-b border-sms-border flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                <span id="smsUrl"
+                                    class="ml-2 px-3 py-0.5 rounded-full bg-white border border-sms-border text-[11px] font-medium text-textLight truncate max-w-[240px] sm:max-w-xs">
+                                    smartministorage.vn
+                                </span>
+                            </div>
+                            <a id="smsOpenFull" href="assets/images/smart-mini%205.png" target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 text-xs font-medium text-sms-navy hover:text-sms-green whitespace-nowrap">
+                                <i class="fas fa-expand text-[11px]"></i>
+                                <span>Xem lớn</span>
+                            </a>
+                        </div>
+
+                        <div class="p-4 sm:p-6 bg-slate-50 flex items-center justify-center">
+                            <img id="smsMainImg" src="assets/images/smart-mini%205.png"
+                                alt="Trang chủ Web App Smart Mini Storage"
+                                class="w-auto max-w-full max-h-[440px] sm:max-h-[500px] object-contain mx-auto rounded-xl shadow-sm">
+                        </div>
+
+                        <div class="px-5 py-4 bg-white border-t border-sms-border">
+                            <p id="smsSlideTitle" class="font-heading text-sm sm:text-base font-bold text-sms-navy">
+                                01. Trang chủ Web App — Giao nhận tận nơi &amp; Bảo mật QR
+                            </p>
+                            <p id="smsSlideCaption" class="text-xs sm:text-sm font-normal text-textLight mt-0.5">
+                                Giao diện khách hàng giới thiệu dịch vụ lưu trữ thông minh, giao nhận tận nơi và bảo mật mã QR &amp; Seal niêm phong tại Đà Nẵng.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 5 Thumbnail Switchers -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-4">
+                        <button type="button"
+                            class="sms-thumb is-active rounded-2xl p-2 text-left"
+                            data-index="0"
+                            data-img="assets/images/smart-mini%205.png"
+                            data-url="smartministorage.vn"
+                            data-title="01. Trang chủ Web App — Giao nhận tận nơi &amp; Bảo mật QR"
+                            data-caption="Giao diện khách hàng giới thiệu dịch vụ lưu trữ thông minh, giao nhận tận nơi và bảo mật mã QR &amp; Seal niêm phong tại Đà Nẵng.">
+                            <div class="aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-1.5">
+                                <img src="assets/images/smart-mini%205.png" alt="Trang chủ Web App SMS"
+                                    class="w-full h-full object-cover object-top">
+                            </div>
+                            <p class="text-[11px] font-medium text-sms-navy truncate">01. Trang chủ Web App</p>
+                        </button>
+
+                        <button type="button"
+                            class="sms-thumb rounded-2xl p-2 text-left"
+                            data-index="1"
+                            data-img="assets/images/smart-mini%201.png"
+                            data-url="admin.smartministorage.vn/dashboard"
+                            data-title="02. Dashboard Tổng quan Kho (WMS)"
+                            data-caption="Theo dõi tồn kho thùng Size S, M, L theo thời gian thực và thống kê trạng thái đơn hàng tại Đà Nẵng.">
+                            <div class="aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-1.5">
+                                <img src="assets/images/smart-mini%201.png" alt="Dashboard tổng quan kho WMS"
+                                    class="w-full h-full object-cover object-top">
+                            </div>
+                            <p class="text-[11px] font-medium text-sms-navy truncate">02. Dashboard Kho</p>
+                        </button>
+
+                        <button type="button"
+                            class="sms-thumb rounded-2xl p-2 text-left"
+                            data-index="2"
+                            data-img="assets/images/smart-mini%202.png"
+                            data-url="admin.smartministorage.vn/don-hang"
+                            data-title="03. Quản lý Thùng hàng &amp; Mã QR"
+                            data-caption="Quản lý vòng đời thùng hàng từ Chờ lấy đến Đã trả, tích hợp tạo mã QR định danh, lịch sử và gán vị trí kho.">
+                            <div class="aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-1.5">
+                                <img src="assets/images/smart-mini%202.png" alt="Quản lý thùng hàng và QR"
+                                    class="w-full h-full object-cover object-top">
+                            </div>
+                            <p class="text-[11px] font-medium text-sms-navy truncate">03. Quản lý Thùng &amp; QR</p>
+                        </button>
+
+                        <button type="button"
+                            class="sms-thumb rounded-2xl p-2 text-left"
+                            data-index="3"
+                            data-img="assets/images/smart-mini%204.png"
+                            data-url="admin.smartministorage.vn/shippers"
+                            data-title="04. Quản lý Shippers &amp; Điều phối"
+                            data-caption="Kiểm duyệt hồ sơ định danh và quản lý trạng thái hoạt động của đội ngũ giao nhận nội thành.">
+                            <div class="aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-1.5">
+                                <img src="assets/images/smart-mini%204.png" alt="Quản lý shippers SMS"
+                                    class="w-full h-full object-cover object-top">
+                            </div>
+                            <p class="text-[11px] font-medium text-sms-navy truncate">04. Quản lý Shippers</p>
+                        </button>
+
+                        <button type="button"
+                            class="sms-thumb rounded-2xl p-2 text-left col-span-2 sm:col-span-1"
+                            data-index="4"
+                            data-img="assets/images/smart-mini%203.png"
+                            data-url="admin.smartministorage.vn/khach-hang"
+                            data-title="05. Quản lý Khách hàng (CRM)"
+                            data-caption="Hệ thống CRM lưu trữ hồ sơ khách hàng, địa chỉ giao nhận và lịch sử tham gia dịch vụ tại Đà Nẵng.">
+                            <div class="aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-1.5">
+                                <img src="assets/images/smart-mini%203.png" alt="Quản lý khách hàng CRM"
+                                    class="w-full h-full object-cover object-top">
+                            </div>
+                            <p class="text-[11px] font-medium text-sms-navy truncate">05. Quản lý Khách hàng</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bottom CTA -->
+                <div class="mt-12 text-center reveal-up">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-3">
+                        <a href="/"
+                            class="px-6 py-3 rounded-full bg-white text-sms-navy font-semibold text-sm border border-sms-border hover:bg-slate-50 transition-colors inline-flex items-center gap-2">
+                            <i class="fas fa-arrow-left text-xs"></i>
+                            <span>Quay lại Portfolio</span>
+                        </a>
+                        <a href="/#lien-he"
+                            class="px-6 py-3 rounded-full text-white font-semibold text-sm shadow-lg shadow-sms-navy/20 hover:opacity-95 transition-opacity inline-flex items-center gap-2"
+                            style="background: linear-gradient(135deg, #072A60, #0A2E6B, #109868);">
+                            <span>Liên hệ với tôi</span>
+                            <i class="fas fa-paper-plane text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="py-8 bg-sms-deep text-center text-slate-400 text-xs border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4">
+            &copy; 2026 Trần Thị Hồng Ánh. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Floating Back To Top Button -->
+    <button id="backToTop" type="button" aria-label="Lên đầu trang"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full text-white shadow-lg shadow-sms-navy/30 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300"
+        style="background: linear-gradient(135deg, #072A60, #109868);">
+        <i class="fas fa-arrow-up text-sm"></i>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Activate Hero blocks immediately
+            document.querySelectorAll('#tong-quan .reveal-up').forEach(function (el) {
+                el.classList.add('active');
+            });
+
+            // Scroll reveal
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-up').forEach(function (el) {
+                if (!el.classList.contains('active')) {
+                    observer.observe(el);
+                }
+            });
+
+            // Sticky navbar & Back-to-top
+            var navbar = document.getElementById('navbar-case');
+            var backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 32) {
+                    navbar.classList.add('navbar-case-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-case-scrolled');
+                }
+
+                if (window.scrollY > 400) {
+                    backToTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+                } else {
+                    backToTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+                }
+            });
+
+            backToTop.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Interactive Prototype Showcase
+            var thumbs = Array.from(document.querySelectorAll('#smsShowcase .sms-thumb'));
+            var mainImg = document.getElementById('smsMainImg');
+            var urlEl = document.getElementById('smsUrl');
+            var openFullEl = document.getElementById('smsOpenFull');
+            var titleEl = document.getElementById('smsSlideTitle');
+            var captionEl = document.getElementById('smsSlideCaption');
+            var counterEl = document.getElementById('smsCounter');
+            var prevBtn = document.getElementById('smsPrev');
+            var nextBtn = document.getElementById('smsNext');
+            var currentIndex = 0;
+
+            function setSlide(index) {
+                if (!thumbs.length) return;
+                currentIndex = (index + thumbs.length) % thumbs.length;
+                var activeThumb = thumbs[currentIndex];
+
+                thumbs.forEach(function (btn, idx) {
+                    btn.classList.toggle('is-active', idx === currentIndex);
+                });
+
+                var imgSrc = activeThumb.getAttribute('data-img');
+                var imgUrl = activeThumb.getAttribute('data-url');
+                var slideTitle = activeThumb.getAttribute('data-title');
+                var slideCaption = activeThumb.getAttribute('data-caption');
+
+                mainImg.src = imgSrc;
+                mainImg.alt = slideTitle;
+                urlEl.textContent = imgUrl;
+                openFullEl.href = imgSrc;
+                titleEl.textContent = slideTitle;
+                captionEl.textContent = slideCaption;
+                counterEl.textContent = (currentIndex + 1) + ' / ' + thumbs.length;
+            }
+
+            thumbs.forEach(function (btn, idx) {
+                btn.addEventListener('click', function () {
+                    setSlide(idx);
+                });
+            });
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function () {
+                    setSlide(currentIndex - 1);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function () {
+                    setSlide(currentIndex + 1);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
